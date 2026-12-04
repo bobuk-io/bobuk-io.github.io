@@ -390,6 +390,18 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.7.29 explains that a broken config.json is never overwritten in every locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  for (const locale of locales) {
+    const page = await html(pathFor(locale, 'apps/ting'));
+    assert.ok(page.includes('Ting 0.7.29'), `${locale}: missing Ting 0.7.29 on apps/ting`);
+    const support = await html(pathFor(locale, 'apps/ting/support'));
+    for (const text of ['Ting 0.7.29', 'config.json', 'ting-micro check-config', 'io.bobuk.ting']) {
+      assert.ok(support.includes(text), `${locale}: missing ${text} on apps/ting/support`);
+    }
+  }
+});
+
 test('Ting 0.7.28 and Splash Finish 0.3.19 explain brew trust for Homebrew updates in every locale', async () => {
   const apps = [['ting', 'Ting 0.7.28', 'brew trust --cask bobuk-io/tap/ting'], ['splash-finish', '0.3.19', 'brew trust --cask bobuk-io/tap/splash-finish']];
   for (const [slug, release, trustCask] of apps) {
