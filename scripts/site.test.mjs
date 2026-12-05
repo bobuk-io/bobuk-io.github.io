@@ -390,6 +390,16 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.7.30 announces Emojja and the Micro-app Gallery in every locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  for (const locale of locales) {
+    const page = await html(pathFor(locale, 'apps/ting'));
+    for (const text of ['Ting 0.7.30', 'Emojja', 'Browse Gallery']) {
+      assert.ok(page.includes(text), `${locale}: missing ${text} on apps/ting`);
+    }
+  }
+});
+
 test('Ting 0.7.29 explains that a broken config.json is never overwritten in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   for (const locale of locales) {
