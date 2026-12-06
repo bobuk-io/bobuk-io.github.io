@@ -390,6 +390,18 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.7.31 announces meeting servers and redrawn output in every locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  for (const locale of locales) {
+    const page = await html(pathFor(locale, 'apps/ting'));
+    for (const text of ['Ting 0.7.31', 'Meeting servers', 'output.terminal']) {
+      assert.ok(page.includes(text), `${locale}: missing ${text} on apps/ting`);
+    }
+    const support = await html(pathFor(locale, 'apps/ting/support'));
+    assert.ok(support.includes('Ting 0.7.31'), `${locale}: missing Ting 0.7.31 on apps/ting/support`);
+  }
+});
+
 test('Ting 0.7.30 announces Emojja and the Micro-app Gallery in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   for (const locale of locales) {
