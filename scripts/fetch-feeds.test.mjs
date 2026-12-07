@@ -93,6 +93,7 @@ const refusals = [
   ['an empty body', { status: 200, body: '' }, /not XML/],
   ['no sparkle:version', { status: 200, body: feed('ting', { version: '' }) }, /no sparkle:version/],
   ['a foreign enclosure', { status: 200, body: feed('ting', { url: 'https://evil.example/bobuk-io/ting/releases/download/v1.2.3/Ting.zip' }) }, /outside https:\/\/github\.com\/bobuk-io\/ting\/releases\/download\//],
+  ['an empty enclosure url', { status: 200, body: feed('ting', { url: '' }) }, /outside/],
   ['an enclosure of another repository', { status: 200, body: feed('ting', { url: 'https://github.com/bobuk-io/lowkey/releases/download/v1/x.zip' }) }, /outside/],
 ];
 

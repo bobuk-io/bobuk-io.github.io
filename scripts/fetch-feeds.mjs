@@ -24,7 +24,7 @@ function checkFeed(body, repoName) {
   if (!urls.length) return 'no enclosure';
   const prefix = `https://github.com/bobuk-io/${repoName}/releases/download/`;
   const foreign = urls.find(url => !url.startsWith(prefix));
-  if (foreign) return `enclosure ${foreign} is outside ${prefix}`;
+  if (foreign !== undefined) return `enclosure ${JSON.stringify(foreign)} is outside ${prefix}`;
   return null;
 }
 
