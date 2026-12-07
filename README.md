@@ -49,7 +49,10 @@ swift scripts/capture-windows.swift <pid или имя процесса> <пре
 
 Сайт работает на сервере oranges.team, в статическом стеке Sigma Stacks `/stacks/bobuk-io` (файл `static.toml`, без контейнера). Файлы лежат в `/stacks/bobuk-io/data/public`, но прокси Sigma отдаёт не их, а опубликованную копию в `/stacks/sigma/proxy/sites/bobuk-io`. Копию обновляет `/stacks/sigma/bin/ss-static sync bobuk-io`: пока её не запустили, сайт показывает прошлую публикацию. Сертификаты для `bobuk.io` и `www.bobuk.io` выпускает прокси (HTTP-01). DNS — A-запись `bobuk.io` в Cloudflare без проксирования; `*.bobuk.io` — CNAME на `bobuk.io`.
 
-Публикация — вручную с Mac, нужен SSH-доступ к `oranges.team`:
+Публиковать можно двумя путями:
+
+- **CM Deploy на oranges** — скрипт запускается на самом сервере: `dist/` копируется локально, затем `ss-static sync`. SSH не нужен.
+- **`npm run deploy` с Mac** — файлы уходят на `oranges.team` по rsync и SSH, нужен SSH-доступ.
 
 ```sh
 npm run deploy
@@ -59,11 +62,11 @@ npm run deploy
 
 1. проверяет публичность репозиториев (`npm run sync:github`);
 2. собирает сайт с `SITE_URL=https://bobuk.io` и запускает тесты;
-3. копирует `dist/` через `rsync --delete` в `data/public` стека;
-4. публикует копию через SSH: `ss-static sync bobuk-io`, если в стеке есть `static.toml`. Стеку на Compose (без `static.toml`) этот шаг не нужен;
-5. проверяет, что `/`, `/ru/`, `/uk/` и `sitemap.xml` отвечают HTTP 200.
+3. выбирает режим и печатает его одной строкой. Если каталог `DEPLOY_PATH` существует (запуск на oranges), режим `local`: `rsync -a --delete --delay-updates dist/` в этот каталог, без ssh. Иначе режим `ssh`: тот же rsync на `DEPLOY_HOST:DEPLOY_PATH`;
+4. публикует копию: `ss-static sync bobuk-io`, если в стеке есть `static.toml` (локально — напрямую, в режиме ssh — через `ssh`, он нужен только при запуске с Mac). Стеку на Compose (без `static.toml`) этот шаг не нужен;
+5. проверяет, что `/`, `/ru/`, `/uk/` и `sitemap.xml` отвечают HTTP 200; иначе скрипт завершается с кодом 1.
 
-Перезапуск не нужен. Другой сервер, путь или стек: `DEPLOY_HOST`, `DEPLOY_PATH` и `DEPLOY_STACK`.
+Перезапуск не нужен. Настройки через переменные окружения: `DEPLOY_HOST` (сервер, по умолчанию `oranges.team`), `DEPLOY_PATH` (по умолчанию `/stacks/bobuk-io/data/public/`), `DEPLOY_STACK` (по умолчанию `bobuk-io`), `DEPLOY_STACK_DIR` (каталог стека с `static.toml`, по умолчанию `/stacks/$DEPLOY_STACK`) и `SS_STATIC` (по умолчанию `/stacks/sigma/bin/ss-static`). Тест скрипта со стабами — `scripts/deploy.test.mjs`, он не трогает сервер.
 
 Ответ 200 ещё не значит, что новая версия на сайте: проверьте новый факт на живой странице, для релиза Ting — версию в `https://bobuk.io/apps/ting/appcast.xml`. `Scripts/release_next.sh` приложений делает это сам и падает, если фид не обновился. Если сайт показывает старое, а в `data/public` уже новые файлы, выполните на сервере `/stacks/sigma/bin/ss-static sync bobuk-io`.
 

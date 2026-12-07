@@ -9,15 +9,27 @@ SITE_URL=https://bobuk.io
 DEPLOY_HOST=${DEPLOY_HOST:-oranges.team}
 DEPLOY_PATH=${DEPLOY_PATH:-/stacks/bobuk-io/data/public/}
 DEPLOY_STACK=${DEPLOY_STACK:-bobuk-io}
+SS_STATIC=${SS_STATIC:-/stacks/sigma/bin/ss-static}
+DEPLOY_STACK_DIR=${DEPLOY_STACK_DIR:-/stacks/$DEPLOY_STACK}
 
 npm run sync:github
 SITE_URL=$SITE_URL ASTRO_TELEMETRY_DISABLED=1 npm run build
 npm test
-rsync -a --delete --delay-updates dist/ "$DEPLOY_HOST:$DEPLOY_PATH"
-# Without this the proxy keeps serving the previous publish of a static stack.
+# Without the sync the proxy keeps serving the previous publish of a static stack.
 # A Compose stack (no static.toml) serves data/public directly and needs nothing.
-# The login shell there is fish, so the check runs in an explicit sh.
-ssh "$DEPLOY_HOST" "sh -c 'if [ -f /stacks/$DEPLOY_STACK/static.toml ]; then /stacks/sigma/bin/ss-static sync $DEPLOY_STACK; fi'"
+if [ -d "$DEPLOY_PATH" ]; then
+  # Running on the server itself (CM Deploy on oranges): copy locally, no ssh.
+  echo "deploy mode: local, target $DEPLOY_PATH"
+  rsync -a --delete --delay-updates dist/ "$DEPLOY_PATH"
+  if [ -f "$DEPLOY_STACK_DIR/static.toml" ]; then
+    "$SS_STATIC" sync "$DEPLOY_STACK"
+  fi
+else
+  echo "deploy mode: ssh, target $DEPLOY_HOST:$DEPLOY_PATH"
+  rsync -a --delete --delay-updates dist/ "$DEPLOY_HOST:$DEPLOY_PATH"
+  # The login shell there is fish, so the check runs in an explicit sh.
+  ssh "$DEPLOY_HOST" "sh -c 'if [ -f $DEPLOY_STACK_DIR/static.toml ]; then $SS_STATIC sync $DEPLOY_STACK; fi'"
+fi
 
 status=0
 for path in / /ru/ /uk/ /sitemap.xml; do
