@@ -15,7 +15,8 @@
       "Antigravity",
       "pi",
       "OMP"
-    ]
+    ],
+    "feed": true
   },
   {
     "slug": "hascs",
@@ -39,7 +40,8 @@
     "icon": "/images/ting-icon.png",
     "accent": "#E7BB74",
     "socialImage": "/images/ting.png",
-    "companions": []
+    "companions": [],
+    "feed": true
   },
   {
     "slug": "lowkey",

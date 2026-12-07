@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 .DS_Store
+public/apps/ting/appcast.xml
+public/apps/splash-finish/appcast.xml

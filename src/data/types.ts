@@ -38,6 +38,8 @@ export interface App {
   /** PNG used for social previews and structured data; falls back to the icon. */
   socialImage?: string;
   appStoreUrl?: string;
+  /** The site serves its Sparkle feed at /apps/<slug>/appcast.xml, taken at build time from the latest GitHub release (scripts/fetch-feeds.mjs). */
+  feed?: boolean;
   companions: string[];
   translations: Record<Locale, AppCopy>;
 }

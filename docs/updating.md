@@ -30,7 +30,7 @@
 
 | Что | Где |
 | --- | --- |
-| Список приложений: slug, репозиторий, имя, иконка, цвет окна (`accent`), превью, «Работает с» | `src/data/catalog.json` |
+| Список приложений: slug, репозиторий, имя, иконка, цвет окна (`accent`), превью, «Работает с», фид Sparkle (`feed`) | `src/data/catalog.json` |
 | Тексты приложения на трёх языках, включая подписи к скриншотам | `src/data/apps/<slug>.ts` (тип `AppCopy` в `src/data/types.ts`) |
 | Общий интерфейс сайта (меню, кнопки, требования `macOS 14+ · Apple silicon and Intel`) | `src/i18n.ts` |
 | Иконки и превью для соцсетей | `public/images/<slug>-icon.png`, `public/images/<slug>.png` |
@@ -52,22 +52,22 @@ Slug — постоянный адрес `/apps/<slug>/`, его нельзя м
 3. Обновите или добавьте проверку релиза в `scripts/site.test.mjs` по образцу существующих (`Splash Finish 0.3.12 documents Rex setup…`, `Ting documents release…`): ключевые факты нового релиза должны быть на всех трёх языках.
 4. Опубликуйте (раздел «Публикация»). Сообщение коммита: `docs(<slug>): announce <версия> <суть>`, например `docs(ting): announce 0.3.3 quieter ting`.
 
+### Фиды обновлений Sparkle
+
+Сайт раздаёт фид Sparkle у приложений с `"feed": true` в `catalog.json` (сейчас Ting и Splash Finish) по адресу `https://bobuk.io/apps/<slug>/appcast.xml`. Фидов нет в git: файлы `public/apps/<slug>/appcast.xml` в `.gitignore`, их кладёт сборка.
+
+- Первый шаг `npm run build` — `scripts/fetch-feeds.mjs`. Для каждого приложения с `feed` он удаляет старый `public/apps/<slug>/appcast.xml` и скачивает `https://github.com/bobuk-io/<repoName>/releases/latest/download/appcast.xml` — фид последнего релиза на GitHub. Сборка падает, если ответ не 200, тело не XML, в нём нет `sparkle:version` или адрес архива (`enclosure`) лежит вне `https://github.com/bobuk-io/<repoName>/releases/download/`. Поэтому сборке нужна сеть до GitHub. Переменная `FEEDS_BASE_URL` заменяет `https://github.com` (её использует `scripts/fetch-feeds.test.mjs` с локальным сервером).
+- Фид появляется в GitHub-релизе приложения: его подписывает и публикует Deploy приложения («Выложить» в CM). Сайт он не трогает. После релиза приложения опубликуйте сайт его Deploy: `cm deploy landing`. Сборка возьмёт новый фид.
+- `npm run deploy` после публикации проверяет каждый фид: `https://bobuk.io/apps/<slug>/appcast.xml` должен ответить 200 и содержать тот же `sparkle:version`, что `dist/apps/<slug>/appcast.xml`. Иначе деплой падает. Если там старая сборка, а файлы в `data/public` новые, прокси Sigma отдаёт прошлую публикацию: выполните на oranges.team `/stacks/sigma/bin/ss-static sync bobuk-io` (подробнее — README, раздел «Деплой»).
+- Не правьте `appcast.xml` руками и не кладите его в git: он подписан ключом Sparkle вместе с архивом. Проверки `… feed …` в `scripts/site.test.mjs` следят, что фиды есть в `dist/` и ссылаются на подписанные архивы GitHub.
+
 ### Фид обновлений Ting
 
-Начиная с версии после 0.6.1, Ting проверяет обновления по адресу `https://bobuk.io/apps/ting/appcast.xml`. Это файл `public/apps/ting/appcast.xml` этого репозитория. Сами архивы лежат в GitHub Releases, и фид ссылается на них.
-
-- Все нативные приложения выпускаются одним набором скриптов `Scripts/release/` (описание — `Scripts/release/README.md` в любом приложении). `Scripts/release_next.sh` сам публикует релиз на GitHub (вместе с `appcast.xml` для Ting 0.6.1 и старше), копирует `dist/appcast.xml` сюда, выполняет `npm run deploy`, коммитит и пушит этот репозиторий и ждёт новую версию в живом фиде. Тексты релиза на сайте закоммитьте до запуска: скрипт требует чистый `main`. Если шаг сайта упал, `Scripts/release/landing.sh` в приложении доделывает его.
-- Не правьте `appcast.xml` руками: он подписан ключом Sparkle вместе с архивом. Копируйте только файл из `dist/` релиза, уже опубликованного на GitHub.
-- Файл должен быть в репозитории: `npm run deploy` делает `rsync --delete`, и файл, положенный на сервер отдельно, удалится. Проверка `Ting update feed…` в `scripts/site.test.mjs` следит, что фид на месте и ссылается на подписанные архивы GitHub.
-- После деплоя проверьте, что `https://bobuk.io/apps/ting/appcast.xml` отвечает HTTP 200 с новой версией. Если там старая версия, а `npm run deploy` прошёл, прокси Sigma отдаёт прошлую публикацию статического стека: выполните на oranges.team `/stacks/sigma/bin/ss-static sync bobuk-io` (подробнее — README, раздел «Деплой»), затем `Scripts/release/landing.sh` в приложении.
+Начиная с версии после 0.6.1, Ting проверяет обновления по адресу `https://bobuk.io/apps/ting/appcast.xml`. Сборка сайта берёт его из последнего релиза `bobuk-io/ting` на GitHub; сами архивы тоже лежат в GitHub Releases, и фид ссылается на них. После релиза Ting выполните `cm deploy landing` и проверьте, что `https://bobuk.io/apps/ting/appcast.xml` показывает ту же сборку (`sparkle:version`), что `appcast.xml` в последнем релизе Ting на GitHub.
 
 ### Фид обновлений Splash Finish
 
-С версии 0.3.13 отдельно установленные копии используют `https://bobuk.io/apps/splash-finish/appcast.xml` — файл `public/apps/splash-finish/appcast.xml`. Копии Homebrew обновляются через Homebrew; Sparkle для них выключен.
-
-`Scripts/release_next.sh` в Splash Finish публикует архив и подписанный фид на GitHub, копирует фид сюда, обновляет cask `bobuk-io/tap/splash-finish`, выполняет `npm run deploy` и проверяет версию по публичному адресу фида — так же, как у Ting. GitHub-копия `appcast.xml` обязательна для версий до 0.3.12 включительно. Архивы остаются на GitHub Releases.
-
-Копируйте только фид уже опубликованного релиза; не редактируйте подписи и адреса архивов вручную. Файл должен оставаться в репозитории, поскольку деплой использует `rsync --delete`.
+С версии 0.3.13 отдельно установленные копии используют `https://bobuk.io/apps/splash-finish/appcast.xml`. Сборка сайта берёт его из последнего релиза `bobuk-io/splash-finish` на GitHub. Версии до 0.3.12 включительно читают фид прямо из GitHub-релиза, поэтому `appcast.xml` там обязателен. Копии Homebrew обновляются через Homebrew; Sparkle для них выключен. Архивы остаются на GitHub Releases. После релиза Splash Finish выполните `cm deploy landing` и проверьте сборку в живом фиде так же, как у Ting.
 
 ## Новое приложение
 
@@ -93,6 +93,7 @@ npm run app:new -- <репозиторий> [--slug <slug>] [--name "<Имя>"] 
 1. Напишите тексты на en, ru и uk по README и release notes: категория, слоган, описание, четыре функции, установка, FAQ, поддержка (диагностика, как безопасно сообщить о проблеме, удаление), privacy (что хранится на Mac, какие сетевые запросы, как удалить данные). Образцы — `src/data/apps/hascs.ts` и `src/data/apps/ting.ts`.
 2. Сделайте не меньше трёх скриншотов (раздел «Скриншоты») и вставьте их в `shots` для каждого языка.
 3. Проверьте в `catalog.json` поле `companions` («Работает с» на главной), `platform` и `accent` — цвет линии над окном приложения. Возьмите его из иконки (по умолчанию янтарный `#E7BB74`) и проверьте, что он отличается от цветов соседних окон.
+   Если приложение обновляется через Sparkle с фидом на bobuk.io (`SUFeedURL` — `https://bobuk.io/apps/<slug>/appcast.xml`), добавьте `"feed": true`. Сборка тогда скачивает `appcast.xml` из последнего релиза репозитория на GitHub, а `npm run deploy` проверяет живой фид (раздел «Фиды обновлений Sparkle»). Пока в GitHub-релизе нет `appcast.xml`, сборка с `feed` падает.
 4. Опубликуйте. Сообщение коммита: `feat(<slug>): add <Имя> to the catalog`.
 
 ## Скриншоты
