@@ -156,6 +156,25 @@ test('Splash Finish release and upgrade instructions are available in every loca
   }
 });
 
+test('Splash Finish 0.4.0 announces answering Claude Code, Codex and MCP questions in the card in every locale', async () => {
+  if (!snapshot.repositories.includes('splash-finish')) return;
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/splash-finish'));
+    for (const text of ['0.4.0', 'ask_choice', 'codex queue']) {
+      assert.ok(app.includes(text), `${locale}: missing ${text}`);
+    }
+    assert.ok(app.includes('AskUserQuestion') || app.includes('--questions on'), `${locale}: missing Claude Code questions`);
+    assert.ok(app.indexOf('0.4.0?') < app.indexOf('0.3.19?'), `${locale}: 0.4.0 must come first`);
+    const support = await html(pathFor(locale, 'apps/splash-finish/support'));
+    for (const text of ['0.4.0', '127.0.0.1']) {
+      assert.ok(support.includes(text), `${locale}: support missing ${text}`);
+    }
+    const privacy = await html(pathFor(locale, 'apps/splash-finish/privacy'));
+    assert.ok(privacy.includes('127.0.0.1'), `${locale}: privacy missing 127.0.0.1`);
+    assert.ok(privacy.includes('ask_choice') || privacy.includes('MCP'), `${locale}: privacy missing ask_choice or MCP`);
+  }
+});
+
 test('Splash Finish 0.3.18 announces Oh My Pi (OMP) and Agterm session links in every locale', async () => {
   if (!snapshot.repositories.includes('splash-finish')) return;
   for (const locale of locales) {
