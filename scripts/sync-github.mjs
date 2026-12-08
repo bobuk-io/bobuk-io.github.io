@@ -5,9 +5,18 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-// Use gh authentication, but accept only explicitly verified public repositories.
-// Credentials stay inside gh and are never written into the snapshot.
-const api = async path => {
+// Only explicitly verified public repositories enter the snapshot (checked below), whichever
+// way the data comes. With a logged-in gh (a developer machine, GitHub Actions with GH_TOKEN)
+// the requests go through `gh api`, and credentials stay inside gh. Without gh or its login
+// (the Deploy on oranges) they go anonymously to the public REST API: everything the snapshot
+// needs is public, and the anonymous limit (60 requests an hour) covers one request for the
+// list plus one per repository.
+// GITHUB_API_URL overrides https://api.github.com and SYNC_GITHUB_OUT the snapshot file (tests).
+const apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, '');
+const viaGh = await execFileAsync('gh', ['auth', 'status', '--hostname', 'github.com'], { timeout: 20000 })
+  .then(() => true, () => false);
+console.log(viaGh ? 'GitHub API via gh.' : 'GitHub API anonymously (gh is not installed or not logged in).');
+const api = viaGh ? async path => {
   try {
     const { stdout } = await execFileAsync('gh', ['api', path], {
       timeout: 20000, maxBuffer: 8 * 1024 * 1024,
@@ -18,7 +27,10 @@ const api = async path => {
     const status = Number(error.stderr?.match(/HTTP (\d{3})/)?.[1]) || 0;
     return { ok: false, status };
   }
-};
+} : path => fetch(`${apiBase}/${path}`, {
+  headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'bobuk-io-landing' },
+  signal: AbortSignal.timeout(20000),
+});
 const repositories = [];
 const pushedAt = {};
 for (let page = 1; ; page++) {
@@ -34,7 +46,7 @@ for (let page = 1; ; page++) {
   }
   if (batch.length < 100) break;
 }
-const target = fileURLToPath(new URL('../src/data/public-repos.json', import.meta.url));
+const target = process.env.SYNC_GITHUB_OUT || fileURLToPath(new URL('../src/data/public-repos.json', import.meta.url));
 const previous = await readFile(target, 'utf8').then(JSON.parse).catch(() => ({}));
 
 // The homepage lists the most recently updated app first: the date of its latest published
