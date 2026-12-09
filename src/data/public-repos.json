@@ -5,6 +5,7 @@
     "BobukKit",
     "HAScS",
     "bobuk-io.github.io",
+    "groundwork",
     "homebrew-tap",
     "lowkey",
     "splash-finish",
@@ -12,12 +13,13 @@
   ],
   "updatedAt": {
     ".github": "2026-11-18T15:00:37Z",
-    "BobukKit": "2026-12-07T18:04:19Z",
+    "BobukKit": "2026-12-08T19:21:46Z",
     "HAScS": "2026-11-22T07:37:39Z",
-    "bobuk-io.github.io": "2026-12-06T22:21:38Z",
-    "homebrew-tap": "2026-12-06T22:21:24Z",
+    "bobuk-io.github.io": "2026-12-08T14:42:17Z",
+    "groundwork": "2026-12-09T23:22:19Z",
+    "homebrew-tap": "2026-12-09T23:22:21Z",
     "lowkey": "2026-12-07T18:14:43Z",
-    "splash-finish": "2026-11-27T18:26:00Z",
+    "splash-finish": "2026-12-09T22:46:13Z",
     "ting": "2026-12-06T22:21:21Z"
   },
   "releases": {
@@ -26,15 +28,20 @@
       "publishedAt": "2026-11-22T07:37:39Z",
       "url": "https://github.com/bobuk-io/HAScS/releases/tag/v0.3.4"
     },
+    "groundwork": {
+      "tag": "v0.1.0",
+      "publishedAt": "2026-12-09T23:22:19Z",
+      "url": "https://github.com/bobuk-io/groundwork/releases/tag/v0.1.0"
+    },
     "lowkey": {
       "tag": "v0.1.4",
       "publishedAt": "2026-12-07T18:14:43Z",
       "url": "https://github.com/bobuk-io/lowkey/releases/tag/v0.1.4"
     },
     "splash-finish": {
-      "tag": "v0.3.19",
-      "publishedAt": "2026-11-27T18:26:00Z",
-      "url": "https://github.com/bobuk-io/splash-finish/releases/tag/v0.3.19"
+      "tag": "v0.4.1",
+      "publishedAt": "2026-12-09T22:46:13Z",
+      "url": "https://github.com/bobuk-io/splash-finish/releases/tag/v0.4.1"
     },
     "ting": {
       "tag": "v0.7.31",

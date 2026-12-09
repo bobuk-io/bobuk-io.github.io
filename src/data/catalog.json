@@ -55,5 +55,16 @@
       "Ting"
     ],
     "socialImage": "/images/lowkey.png"
+  },
+  {
+    "slug": "groundwork",
+    "repoName": "groundwork",
+    "name": "Groundwork",
+    "repo": "https://github.com/bobuk-io/groundwork",
+    "platform": "macOS",
+    "icon": "/images/groundwork-icon.png",
+    "accent": "#F09E36",
+    "companions": [],
+    "socialImage": "/images/groundwork.png"
   }
 ]
