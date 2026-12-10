@@ -1,0 +1,220 @@
+---
+// Interactive code-rendered mini-screencast for flagship bobuk.io apps.
+// Shows a 3-beat replay of the real app workflow using crisp DOM elements (zero third-party
+// media or libraries). Works without JS (shows beat 1), pauses on hover/focus/offscreen, and
+// starts paused under prefers-reduced-motion.
+import type { App } from '../data/apps';
+import { screencasts, groundworkUi } from '../data/screencasts';
+import { ui, localPath } from '../i18n';
+import type { Locale } from '../i18n';
+
+interface Props {
+  app: App;
+  locale: Locale;
+  index: number;
+  version?: string;
+}
+
+const { app, locale, index, version } = Astro.props;
+const t = ui[locale];
+const cast = screencasts[app.slug]?.[locale];
+const gw = groundworkUi[locale];
+const page = localPath(locale, `apps/${app.slug}`);
+const num = String(index + 1).padStart(2, '0');
+---
+{cast && (
+  <article
+    class="window cast-card"
+    style={`--accent: ${app.accent}`}
+    data-screencast={app.slug}
+    data-delay={index * 600}
+    aria-labelledby={`cast-${app.slug}`}
+  >
+    <div class="window-strip cast-strip">
+      <span class="cast-strip-title">
+        <span class="cast-num">{num}</span>
+        <span>{app.name}</span>
+        {version && <span class="mono cast-ver">{version}</span>}
+      </span>
+      <button
+        type="button"
+        class="cast-toggle"
+        data-cast-toggle
+        data-label-pause={t.spotlightPause}
+        data-label-play={t.spotlightPlay}
+        aria-label={t.spotlightPause}
+        aria-pressed="false"
+        hidden
+      >
+        <span class="cast-icon-pause" aria-hidden="true">❚❚</span>
+        <span class="cast-icon-play" aria-hidden="true">▶</span>
+      </button>
+    </div>
+
+    <div class="cast-stage" aria-hidden="true">
+      {app.slug === 'ting' && (
+        <>
+          <div class="cast-frame" data-cast-frame="0" data-active="true">
+            <div class="cast-keybar">
+              <kbd class="cast-kbd lit">Home</kbd>
+              <span class="cast-hint">selecta</span>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-row"><kbd class="cast-key">t<sub>е</sub></kbd><span>Terminal</span></div>
+              <div class="cast-row"><kbd class="cast-key">s<sub>ы</sub></kbd><span>Safari</span></div>
+              <div class="cast-row active"><kbd class="cast-key">w<sub>ц</sub></kbd><span>Web</span><span class="cast-chevron">▸</span></div>
+              <div class="cast-row"><kbd class="cast-key">c<sub>с</sub></kbd><span>Clipbawd</span></div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="1">
+            <div class="cast-keybar">
+              <kbd class="cast-kbd">Home</kbd><span class="cast-sep">›</span><kbd class="cast-kbd">w</kbd><span class="cast-sep">›</span><kbd class="cast-kbd lit">g</kbd>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-row active"><kbd class="cast-key">g<sub>п</sub></kbd><span>GitHub</span><span class="cast-pill">↗</span></div>
+              <div class="cast-row"><kbd class="cast-key">d<sub>в</sub></kbd><span>Docs</span></div>
+              <div class="cast-row"><kbd class="cast-key">l<sub>д</sub></kbd><span>lowkey sites</span></div>
+              <div class="cast-toast">github.com · ting!</div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="2">
+            <div class="cast-keybar">
+              <kbd class="cast-kbd lit">Home ×2</kbd>
+              <span class="cast-hint">launcha</span>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-search"><span class="cast-prompt">›</span><span class="mono">2*(3+4)</span><span class="cast-cursor"></span></div>
+              <div class="cast-row active"><span class="cast-calc">= 14</span><span class="cast-meta">Return ↵</span></div>
+              <div class="cast-row muted-row"><span>System Settings</span><span class="cast-meta">App</span></div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {app.slug === 'splash-finish' && (
+        <>
+          <div class="cast-frame" data-cast-frame="0" data-active="true">
+            <div class="cast-keybar">
+              <span class="cast-hint-group"><span class="cast-dot"></span><span class="cast-hint">Splash Finish · 2</span></span>
+              <kbd class="cast-kbd">⌥⌘S</kbd>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-notif">
+                <div class="cast-notif-head"><strong>Claude Code</strong><span class="cast-ok">Done</span></div>
+                <div class="cast-notif-sub">Tests passed · 42/42</div>
+              </div>
+              <div class="cast-notif active">
+                <div class="cast-notif-head"><strong>Codex</strong><span class="cast-warn">Question</span></div>
+                <div class="cast-notif-sub">Choose rollout plan…</div>
+              </div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="1">
+            <div class="cast-keybar">
+              <span class="cast-hint">Codex · Rollout plan?</span>
+              <kbd class="cast-kbd lit">⌘1</kbd>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-row active"><kbd class="cast-key">⌘1</kbd><span>Canary 10%</span><span class="cast-check">✓</span></div>
+              <div class="cast-row"><kbd class="cast-key">⌘2</kbd><span>Full rollout</span></div>
+              <div class="cast-row"><kbd class="cast-key">⌘3</kbd><span>Hold</span></div>
+              <div class="cast-footbar"><span class="cast-meta">⌘↵ Submit</span></div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="2">
+            <div class="cast-keybar">
+              <span class="cast-hint">Codex</span>
+              <kbd class="cast-kbd lit">⌘↵</kbd>
+            </div>
+            <div class="cast-miniwin cast-center">
+              <div class="cast-resolved">
+                <span class="cast-ok-badge">✓</span>
+                <div>
+                  <strong>Canary 10%</strong>
+                  <span>Sent to Codex · session resumed</span>
+                </div>
+              </div>
+              <div class="cast-return-pill">agterm://session ↗</div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {app.slug === 'groundwork' && (
+        <>
+          <div class="cast-frame" data-cast-frame="0" data-active="true">
+            <div class="cast-keybar">
+              <span class="cast-hint">{gw.remaining}</span>
+              <span class="cast-btn-pill lit">{gw.fix}</span>
+            </div>
+            <div class="cast-miniwin">
+              <div class="cast-row active"><span class="cast-box on">✓</span><span>{gw.spotlight}</span></div>
+              <div class="cast-row"><span class="cast-box on">✓</span><span>{gw.touchId}</span></div>
+              <div class="cast-row"><span class="cast-box on">✓</span><span>{gw.keyRepeat}</span></div>
+              <div class="cast-row muted-row"><span class="cast-box"></span><span>{gw.hiddenFiles}</span></div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="1">
+            <div class="cast-keybar">
+              <span class="cast-hint">{gw.planTitle}</span>
+              <span class="cast-meta">{gw.asYou}</span>
+            </div>
+            <div class="cast-miniwin cast-code">
+              <div class="cast-cmdline"><code>defaults write -g KeyRepeat -int 2</code></div>
+              <div class="cast-cmdline"><code>tmutil addexclusion ~/Library/Caches</code></div>
+              <div class="cast-footbar">
+                <span class="cast-meta">{gw.cancel}</span>
+                <span class="cast-btn-pill lit">{gw.run}</span>
+              </div>
+            </div>
+          </div>
+          <div class="cast-frame" data-cast-frame="2">
+            <div class="cast-keybar">
+              <span class="cast-hint">{gw.adminTitle}</span>
+              <span class="cast-meta">sudo</span>
+            </div>
+            <div class="cast-miniwin cast-term">
+              <div class="cast-termline"><span>$</span> sudo groundwork-admin.sh</div>
+              <div class="cast-termline ok">✓ Spotlight Privacy · 3 folders</div>
+              <div class="cast-termline ok">✓ Touch ID for sudo</div>
+              <div class="cast-termline done">{gw.done}</div>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+
+    <div class="cast-steps" role="group" aria-label={app.name}>
+      {cast.steps.map((step, i) => (
+        <button
+          type="button"
+          class="cast-step"
+          data-cast-step={i}
+          aria-current={i === 0 ? 'true' : undefined}
+          aria-label={`${t.spotlightStep(i + 1, cast.steps.length)}: ${step.label}`}
+        >
+          <span class="cast-bar" aria-hidden="true"><span></span></span>
+          <span class="cast-step-label">{step.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <p class="cast-caption" data-cast-caption>{cast.steps[0].caption}</p>
+    <div class="cast-captions-data" hidden>
+      {cast.steps.map((step, i) => <span data-caption-index={i}>{step.caption}</span>)}
+    </div>
+
+    <div class="cast-footer">
+      <a class="cast-app-link" href={`#app-${app.slug}`}>
+        <img src={app.icon} width="28" height="28" alt="" loading="eager" />
+        <span>
+          <strong id={`cast-${app.slug}`}>{app.name}</strong>
+          <small>{cast.summary}</small>
+        </span>
+      </a>
+      <a class="cast-open" href={page} aria-label={`${app.name} — ${t.spotlightDetails}`}>
+        {t.spotlightDetails}<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </article>
+)}

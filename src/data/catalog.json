@@ -1,5 +1,18 @@
 [
   {
+    "slug": "ting",
+    "repoName": "ting",
+    "name": "Ting",
+    "repo": "https://github.com/bobuk-io/ting",
+    "platform": "macOS",
+    "icon": "/images/ting-icon.png",
+    "accent": "#E7BB74",
+    "socialImage": "/images/ting.png",
+    "companions": [],
+    "feed": true,
+    "featured": true
+  },
+  {
     "slug": "splash-finish",
     "repoName": "splash-finish",
     "name": "Splash Finish",
@@ -16,32 +29,20 @@
       "pi",
       "OMP"
     ],
-    "feed": true
+    "feed": true,
+    "featured": true
   },
   {
-    "slug": "hascs",
-    "repoName": "HAScS",
-    "name": "HAScS",
-    "repo": "https://github.com/bobuk-io/HAScS",
+    "slug": "groundwork",
+    "repoName": "groundwork",
+    "name": "Groundwork",
+    "repo": "https://github.com/bobuk-io/groundwork",
     "platform": "macOS",
-    "icon": "/images/hascs-icon.png",
-    "accent": "#8C7BE0",
-    "socialImage": "/images/hascs.png",
-    "companions": [
-      "Home Assistant"
-    ]
-  },
-  {
-    "slug": "ting",
-    "repoName": "ting",
-    "name": "Ting",
-    "repo": "https://github.com/bobuk-io/ting",
-    "platform": "macOS",
-    "icon": "/images/ting-icon.png",
-    "accent": "#E7BB74",
-    "socialImage": "/images/ting.png",
+    "icon": "/images/groundwork-icon.png",
+    "accent": "#F09E36",
     "companions": [],
-    "feed": true
+    "socialImage": "/images/groundwork.png",
+    "featured": true
   },
   {
     "slug": "lowkey",
@@ -57,14 +58,16 @@
     "socialImage": "/images/lowkey.png"
   },
   {
-    "slug": "groundwork",
-    "repoName": "groundwork",
-    "name": "Groundwork",
-    "repo": "https://github.com/bobuk-io/groundwork",
+    "slug": "hascs",
+    "repoName": "HAScS",
+    "name": "HAScS",
+    "repo": "https://github.com/bobuk-io/HAScS",
     "platform": "macOS",
-    "icon": "/images/groundwork-icon.png",
-    "accent": "#F09E36",
-    "companions": [],
-    "socialImage": "/images/groundwork.png"
+    "icon": "/images/hascs-icon.png",
+    "accent": "#8C7BE0",
+    "socialImage": "/images/hascs.png",
+    "companions": [
+      "Home Assistant"
+    ]
   }
 ]

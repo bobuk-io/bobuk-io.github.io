@@ -16,11 +16,10 @@ const orphans = Object.keys(copies).filter(path => !catalogEntries.some(entry =>
 if (orphans.length) throw new Error(`No catalog.json entry for ${orphans.join(', ')}.`);
 
 const publicNames = new Set<string>(publicRepos.repositories);
-// Latest published release per repository (last push if it has none), from `npm run sync:github`.
-const updatedAt: Record<string, string | undefined> = publicRepos.updatedAt;
-const updated = (app: App) => Date.parse(updatedAt[app.repoName] ?? '') || 0;
-/** Public apps, most recently updated first; the catalog.json order breaks ties (the sort is stable). */
-export const apps = catalog.filter(app => publicNames.has(app.repoName)).sort((a, b) => updated(b) - updated(a));
+/** Public apps in priority order as curated in catalog.json (most important first). */
+export const apps = catalog.filter(app => publicNames.has(app.repoName));
+/** Flagship public apps highlighted in the homepage mini-screencast showcase. */
+export const featuredApps = apps.filter(app => app.featured);
 
 export interface Release { app: App; version: string; publishedAt: string; url: string; }
 const releaseSnapshot: Record<string, { tag: string; publishedAt: string; url: string } | undefined> = (publicRepos as { releases?: Record<string, { tag: string; publishedAt: string; url: string }> }).releases ?? {};

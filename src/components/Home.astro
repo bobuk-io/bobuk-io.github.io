@@ -1,11 +1,13 @@
 ---
 // The homepage is a desk of app windows, drawn like BobukKit's ChromeWindow: an accent line in the
 // app's color, a strip with its name, then the content. Everything comes from data:
-// - apps: catalog.json + src/data/apps/<slug>.ts, newest release first (npm run sync:github);
-// - the newest app gets the wide window; the others pair up, and an unpaired last one widens;
-// - "Latest releases" lists each app's latest GitHub release from the same sync.
+// - featuredApps: curated flagship apps shown as interactive mini-screencasts above the catalog;
+// - apps: catalog.json + src/data/apps/<slug>.ts, ordered by importance (catalog.json order);
+// - the top flagship app gets the wide window; the others pair up, and an unpaired last one widens;
+// - "Latest releases" lists each app's latest GitHub release, newest first (npm run sync:github).
+import MiniScreencast from './MiniScreencast.astro';
 import ShotCarousel from './ShotCarousel.astro';
-import { apps, releases } from '../data/apps';
+import { apps, featuredApps, releases } from '../data/apps';
 import { ui, localPath } from '../i18n';
 import type { Locale } from '../i18n';
 const { locale } = Astro.props as { locale: Locale };
@@ -16,8 +18,25 @@ const versionOf = (repoName: string) => releases.find(release => release.app.rep
 <section class="intro wrap">
   <p class="eyebrow"><span class="small-line"></span>{t.eyebrow}</p>
   <h1>{t.hero} <span class="soft">{t.heroSoft}</span></h1>
-  <div class="intro-bottom"><p>{t.intro}<br /><span class="requirements">{t.requirements}</span></p><a class="text-link" href="#apps">{t.findApp}<span aria-hidden="true">↓</span></a></div>
+  <div class="intro-bottom">
+    <p>{t.intro}<br /><span class="requirements">{t.requirements}</span></p>
+    <a class="text-link" href="#apps">{t.findApp}<span aria-hidden="true">↓</span></a>
+  </div>
 </section>
+
+{featuredApps.length > 0 && (
+  <section class="spotlight wrap" aria-labelledby="spotlight-title">
+    <div class="section-head">
+      <p class="eyebrow"><span class="small-line"></span>{t.spotlightEyebrow}</p>
+      <h2 id="spotlight-title">{t.spotlightTitle}</h2>
+    </div>
+    <div class="spotlight-grid">
+      {featuredApps.map((app, index) => (
+        <MiniScreencast app={app} locale={locale} index={index} version={versionOf(app.repoName)} />
+      ))}
+    </div>
+  </section>
+)}
 
 <section id="apps" class="desk wrap" aria-labelledby="apps-title">
   <h2 id="apps-title" class="visually-hidden">{t.apps}</h2>
@@ -48,3 +67,112 @@ const versionOf = (repoName: string) => releases.find(release => release.app.rep
   {t.principles.map((p, i) => <div class="window tile" style={`--accent: ${['#E7BB74', '#3E8C86', '#8C7BE0'][i % 3]}`}><div class="window-strip"><span>{p.label}</span></div><div class="tile-body"><h3>{p.title}</h3><p>{p.text}</p></div></div>)}
   <div class="window tile closing light" style="--accent: #885500"><div class="tile-body"><div><h2>{t.closing}</h2><p>{t.closingText}</p></div><a class="button" href={localPath(locale, 'support')}>{t.contact}<span aria-hidden="true">↗</span></a></div></div>
 </section>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STEP_MS = 3200;
+
+  document.querySelectorAll<HTMLElement>('[data-screencast]').forEach(card => {
+    const frames = Array.from(card.querySelectorAll<HTMLElement>('[data-cast-frame]'));
+    const steps = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-cast-step]'));
+    const captionEl = card.querySelector<HTMLElement>('[data-cast-caption]');
+    const captions = Array.from(card.querySelectorAll<HTMLElement>('[data-caption-index]')).map(el => el.textContent ?? '');
+    const toggle = card.querySelector<HTMLButtonElement>('[data-cast-toggle]');
+    if (!frames.length || !steps.length) return;
+
+    let current = 0;
+    let userPaused = reduceMotion.matches;
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+    let timer: number | undefined;
+    const initialDelay = Number(card.dataset.delay ?? 0);
+
+    const isRunning = () => !userPaused && !hovering && !focused && visible && !document.hidden && !reduceMotion.matches;
+
+    const syncToggle = () => {
+      if (!toggle) return;
+      toggle.hidden = false;
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.setAttribute('aria-label', userPaused ? (toggle.dataset.labelPlay ?? 'Play') : (toggle.dataset.labelPause ?? 'Pause'));
+      card.dataset.playing = String(isRunning());
+    };
+
+    const show = (next: number) => {
+      current = ((next % frames.length) + frames.length) % frames.length;
+      frames.forEach((f, i) => { f.dataset.active = String(i === current); });
+      steps.forEach((btn, i) => {
+        if (i === current) {
+          btn.setAttribute('aria-current', 'true');
+          // Restart the CSS progress animation cleanly on the active step.
+          const bar = btn.querySelector<HTMLElement>('.cast-bar > span');
+          if (bar) {
+            bar.style.animation = 'none';
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          }
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+      if (captionEl && captions[current]) captionEl.textContent = captions[current];
+    };
+
+    const stop = () => {
+      if (timer !== undefined) { window.clearTimeout(timer); timer = undefined; }
+      card.dataset.playing = 'false';
+    };
+
+    const schedule = (ms = STEP_MS) => {
+      stop();
+      if (!isRunning()) return;
+      card.dataset.playing = 'true';
+      timer = window.setTimeout(() => {
+        show(current + 1);
+        schedule(STEP_MS);
+      }, ms);
+    };
+
+    steps.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        show(i);
+        schedule(STEP_MS);
+      });
+    });
+
+    toggle?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncToggle();
+      if (isRunning()) schedule(STEP_MS);
+      else stop();
+    });
+
+    card.addEventListener('mouseenter', () => { hovering = true; stop(); });
+    card.addEventListener('mouseleave', () => { hovering = false; schedule(STEP_MS); });
+    card.addEventListener('focusin', () => { focused = true; stop(); });
+    card.addEventListener('focusout', e => {
+      if (!card.contains(e.relatedTarget as Node | null)) { focused = false; schedule(STEP_MS); }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else schedule(STEP_MS);
+    });
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) { userPaused = true; stop(); }
+      syncToggle();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        visible = entries.some(entry => entry.isIntersecting);
+        if (visible) schedule(STEP_MS);
+        else stop();
+      }, { threshold: 0.25 });
+      io.observe(card);
+    }
+
+    show(0);
+    syncToggle();
+    if (isRunning()) schedule(STEP_MS + initialDelay);
+  });
+</script>

@@ -8,7 +8,8 @@ export function localPath(locale: Locale, path = '') {
 const en = {
   siteTitle: 'Small apps for things that matter', siteDescription: 'Independent bobuk.io apps with public source code. Made for real tasks, without the noise.',
   skip: 'Skip to content', home: 'Home', apps: 'Apps', support: 'Support', code: 'Source code', language: 'Language',
-  eyebrow: 'Independent apps. Public source code.', hero: 'Less noise.', heroSoft: 'More of your own work.', intro: 'Small tools that solve a specific problem. Made with respect for your time.', findApp: 'Find your app', catalog: 'public catalog',
+  eyebrow: 'Independent apps. Public source code.', hero: 'Less noise.', heroSoft: 'More of your own work.', intro: 'Small tools that solve a specific problem. Made with respect for your time.', findApp: 'All apps', catalog: 'public catalog',
+  spotlightEyebrow: 'In motion', spotlightTitle: 'Flagship tools at a glance', spotlightPause: 'Pause preview', spotlightPlay: 'Play preview', spotlightDetails: 'Details', spotlightStep: (n: number, total: number) => `Step ${n} of ${total}`,
   explore: 'Take a look', install: 'Install', requirements: 'macOS 14+ · Apple silicon and Intel', companions: 'Works with', onMac: 'On your Mac', screenshots: 'screenshots', prevShot: 'Previous screenshot', nextShot: 'Next screenshot', shotOf: (n: number, total: number) => `Screenshot ${n} of ${total}`,
   principles: [
     { label: '01 / Focused', title: 'One thing. Done well.', text: 'Not an everything app. A useful tool that fits into an ordinary day.' },
@@ -26,7 +27,8 @@ type UI = typeof en;
 const ru: UI = {
   siteTitle: 'Небольшие приложения для больших дел', siteDescription: 'Независимые приложения bobuk.io с публичным исходным кодом. Сделаны для реальных задач, без лишнего шума.',
   skip: 'К содержимому', home: 'Главная', apps: 'Приложения', support: 'Поддержка', code: 'Исходный код', language: 'Язык',
-  eyebrow: 'Независимые приложения с публичным кодом', hero: 'Меньше шума.', heroSoft: 'Больше своего дела.', intro: 'Небольшие инструменты, которые решают конкретную задачу. Сделаны с вниманием к вашему времени.', findApp: 'Найти своё приложение', catalog: 'публичный каталог',
+  eyebrow: 'Независимые приложения с публичным кодом', hero: 'Меньше шума.', heroSoft: 'Больше своего дела.', intro: 'Небольшие инструменты, которые решают конкретную задачу. Сделаны с вниманием к вашему времени.', findApp: 'Все приложения', catalog: 'публичный каталог',
+  spotlightEyebrow: 'В действии', spotlightTitle: 'Главные инструменты в работе', spotlightPause: 'Пауза', spotlightPlay: 'Воспроизвести', spotlightDetails: 'Подробнее', spotlightStep: (n: number, total: number) => `Шаг ${n} из ${total}`,
   explore: 'Посмотреть', install: 'Установить', requirements: 'macOS 14+ · Apple silicon и Intel', companions: 'В компании с', onMac: 'На вашем Mac', screenshots: 'скриншоты', prevShot: 'Предыдущий скриншот', nextShot: 'Следующий скриншот', shotOf: (n: number, total: number) => `Скриншот ${n} из ${total}`,
   principles: [
     { label: '01 / По делу', title: 'Инструмент для конкретной задачи.', text: 'Не универсальный трансформер на все случаи жизни, а компактный инструмент, которому есть место в повседневности.' },
@@ -43,7 +45,8 @@ const ru: UI = {
 const uk: UI = {
   siteTitle: 'Невеликі застосунки для важливих справ', siteDescription: 'Незалежні застосунки bobuk.io з публічним вихідним кодом. Для справжніх завдань, без зайвого шуму.',
   skip: 'До вмісту', home: 'Головна', apps: 'Застосунки', support: 'Підтримка', code: 'Вихідний код', language: 'Мова',
-  eyebrow: 'Незалежні застосунки з публічним кодом', hero: 'Менше шуму.', heroSoft: 'Більше власної справи.', intro: 'Невеликі інструменти, що розв’язують конкретне завдання. Створені з повагою до вашого часу.', findApp: 'Знайти свій застосунок', catalog: 'публічний каталог',
+  eyebrow: 'Незалежні застосунки з публічним кодом', hero: 'Менше шуму.', heroSoft: 'Більше власної справи.', intro: 'Невеликі інструменти, що розв’язують конкретне завдання. Створені з повагою до вашого часу.', findApp: 'Усі застосунки', catalog: 'публічний каталог',
+  spotlightEyebrow: 'У дії', spotlightTitle: 'Головні інструменти в роботі', spotlightPause: 'Пауза', spotlightPlay: 'Відтворити', spotlightDetails: 'Докладніше', spotlightStep: (n: number, total: number) => `Крок ${n} з ${total}`,
   explore: 'Ознайомитися', install: 'Встановити', requirements: 'macOS 14+ · Apple silicon та Intel', companions: 'Працює разом із', onMac: 'На вашому Mac', screenshots: 'знімки екрана', prevShot: 'Попередній знімок екрана', nextShot: 'Наступний знімок екрана', shotOf: (n: number, total: number) => `Знімок екрана ${n} з ${total}`,
   principles: [
     { label: '01 / По суті', title: 'Інструмент для конкретної справи.', text: 'Не універсальний трансформер на всі випадки життя, а компактний інструмент, якому є місце у повсякденні.' },

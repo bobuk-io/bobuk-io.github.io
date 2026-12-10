@@ -40,6 +40,8 @@ export interface App {
   appStoreUrl?: string;
   /** The site serves its Sparkle feed at /apps/<slug>/appcast.xml, taken at build time from the latest GitHub release (scripts/fetch-feeds.mjs). */
   feed?: boolean;
+  /** Shown in the homepage mini-screencast showcase above the full catalog. */
+  featured?: boolean;
   companions: string[];
   translations: Record<Locale, AppCopy>;
 }
