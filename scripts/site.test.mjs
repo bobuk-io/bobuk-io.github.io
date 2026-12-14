@@ -304,6 +304,12 @@ test('lowkey 0.1.5 announces navigate and read in every locale', async () => {
     for (const text of ['navigate URL', 'read [--json]']) {
       assert.ok(guide.includes(text), `${locale}: lowkeyctl guide missing ${text}`);
     }
+    const since = { en: 'Starting with lowkey 0.1.5', ru: 'Начиная с lowkey 0.1.5', uk: 'Починаючи з lowkey 0.1.5' }[locale];
+    for (const command of ['navigate URL', 'read [--json] [--timeout SECONDS]']) {
+      const row = guide.split('<tr').find(part => part.includes(`>${command}<`));
+      assert.ok(row, `${locale}: lowkeyctl guide has no row for ${command}`);
+      assert.ok(row.includes(since), `${locale}: lowkeyctl ${command} row missing "${since}"`);
+    }
   }
 });
 
