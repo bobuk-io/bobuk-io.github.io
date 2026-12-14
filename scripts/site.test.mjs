@@ -289,6 +289,24 @@ test('HAScS 0.3.3 announces shared localized hints in every locale', async () =>
   }
 });
 
+test('lowkey 0.1.5 announces navigate and read in every locale', async () => {
+  if (!snapshot.repositories.includes('lowkey')) return;
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/lowkey'));
+    const support = await html(pathFor(locale, 'apps/lowkey/support'));
+    const guide = await html(pathFor(locale, 'apps/lowkey/lowkeyctl'));
+    for (const text of ['lowkey 0.1.5', 'navigate', 'BobukKit 0.17.3']) {
+      assert.ok(app.includes(text), `${locale}: lowkey missing ${text}`);
+    }
+    for (const text of ['lowkey 0.1.5', 'navigate', 'read --json']) {
+      assert.ok(support.includes(text), `${locale}: lowkey support missing ${text}`);
+    }
+    for (const text of ['navigate URL', 'read [--json]']) {
+      assert.ok(guide.includes(text), `${locale}: lowkeyctl guide missing ${text}`);
+    }
+  }
+});
+
 test('lowkey 0.1.4 announces the Save as PDF button and the Q glyph in every locale', async () => {
   if (!snapshot.repositories.includes('lowkey')) return;
   for (const locale of locales) {
