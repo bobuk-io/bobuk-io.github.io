@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 5,
-  "time": "2026-12-16T21:29:39Z",
+  "seq": 6,
+  "time": "2026-12-16T21:29:42Z",
   "session": "lowkey016-02-run-513",
   "agent": "cm",
   "branch": "cm/lowkey016-02",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git status --short; npm ci 2>&1 | tail -2; (npm run build && npm test) 2>&…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; npm test 2>&1 | grep -E \"0.1.6|fail [1-9]\"; git status --short; git commit…",
   "data": {
     "request": "lowkey016",
     "ticket": "lowkey016#02",
     "run": 513,
     "role": "work",
     "turn": 1,
-    "call": 4,
+    "call": 5,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git status --short; npm ci 2>&1 | tail -2; (npm run build && npm test) 2>&1 | tail -25"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; npm test 2>&1 | grep -E \"0.1.6|fail [1-9]\"; git status --short; git commit -qam \"docs(lowkey): announce 0.1.6 js and list…"
   },
   "snapshot": null,
   "tree": "c69bcb23ee402dc100add2e4b468d6b0cfa3b050",
