@@ -5,4 +5,12 @@ created = "2026-12-16T18:19:25Z"
 base = "651dfcb291c83bb488bee5fab9d0ecb0755487fe"
 status = "open"
 head = "5f819d820998efd9eb1ed7c43819472b8897c06f"
+ready_head = "5f819d820998efd9eb1ed7c43819472b8897c06f"
 external_id = "r195#01"
+
+[[revisions]]
+n = 1
+head = "5f819d820998efd9eb1ed7c43819472b8897c06f"
+base = "651dfcb291c83bb488bee5fab9d0ecb0755487fe"
+time = "2026-12-16T18:19:29Z"
+desc = "57e060786cef462e"
