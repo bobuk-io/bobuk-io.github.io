@@ -289,6 +289,28 @@ test('HAScS 0.3.3 announces shared localized hints in every locale', async () =>
   }
 });
 
+test('lowkey 0.1.6 announces js and list-frames in every locale', async () => {
+  if (!snapshot.repositories.includes('lowkey')) return;
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/lowkey'));
+    const support = await html(pathFor(locale, 'apps/lowkey/support'));
+    const guide = await html(pathFor(locale, 'apps/lowkey/lowkeyctl'));
+    for (const [name, page, extra] of [['lowkey', app, []], ['lowkey support', support, ['js']]]) {
+      for (const text of ['lowkey 0.1.6', 'list-frames', 'Allow scripts from lowkeyctl', ...extra]) {
+        assert.ok(page.includes(text), `${locale}: ${name} missing ${text}`);
+      }
+      assert.ok(page.indexOf('lowkey 0.1.6') < page.indexOf('lowkey 0.1.5'), `${locale}: ${name} lists 0.1.5 before 0.1.6`);
+    }
+    const since = { en: 'Starting with lowkey 0.1.6', ru: 'Начиная с lowkey 0.1.6', uk: 'Починаючи з lowkey 0.1.6' }[locale];
+    for (const command of ['js CODE [--timeout MS] [--frame N] [--json]', 'list-frames [--json]']) {
+      const row = guide.split('<tr').find(part => part.includes(`>${command}<`));
+      assert.ok(row, `${locale}: lowkeyctl guide has no row for ${command}`);
+      assert.ok(row.includes(since), `${locale}: lowkeyctl ${command} row missing "${since}"`);
+      assert.ok(row.includes('Allow scripts from lowkeyctl'), `${locale}: lowkeyctl ${command} row missing the switch name`);
+    }
+  }
+});
+
 test('lowkey 0.1.5 announces navigate and read in every locale', async () => {
   if (!snapshot.repositories.includes('lowkey')) return;
   for (const locale of locales) {
