@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 5,
-  "time": "2026-12-16T18:26:03Z",
+  "seq": 6,
+  "time": "2026-12-16T18:26:06Z",
   "session": "r195-02-run-489",
   "agent": "cm",
   "branch": "cm/r195-02",
   "type": "tool",
-  "summary": "shell git log -3 --format='%an <%ae> | %cn <%ce>'",
+  "summary": "shell git -c user.name=\"Grigory Bakunov\" -c user.email=\"bobuk@rubedo.cloud\" commit -qam \"spruce: put lockfile merge rul…",
   "data": {
     "request": "r195",
     "ticket": "r195#02",
     "run": 489,
     "role": "work",
     "turn": 1,
-    "call": 4,
+    "call": 5,
     "tool": "shell",
-    "args": "git log -3 --format='%an <%ae> | %cn <%ce>'"
+    "args": "git -c user.name=\"Grigory Bakunov\" -c user.email=\"bobuk@rubedo.cloud\" commit -qam \"spruce: put lockfile merge rules after the wildcard rules in .gitattributes"
   },
   "snapshot": null,
   "tree": "b54583c59404dfcbaa31a3494ecc923ee14331fc",
