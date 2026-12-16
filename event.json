@@ -1,23 +1,23 @@
 {
   "format": 1,
-  "seq": 2,
-  "time": "2026-12-16T18:25:59Z",
+  "seq": 3,
+  "time": "2026-12-16T18:26:01Z",
   "session": "r195-02-run-489",
   "agent": "cm",
   "branch": "cm/r195-02",
   "type": "tool",
-  "summary": "shell cat -n .gitattributes; git check-attr merge package-lock.json src/x.json",
+  "summary": "shell { sed -n '8,25p' .gitattributes; sed -n '1,7p' .gitattributes; } > /tmp/ga.$$ && mv /tmp/ga.$$ .gitattributes && …",
   "data": {
     "request": "r195",
     "ticket": "r195#02",
     "run": 489,
     "role": "work",
     "turn": 1,
-    "call": 1,
+    "call": 2,
     "tool": "shell",
-    "args": "cat -n .gitattributes; git check-attr merge package-lock.json src/x.json"
+    "args": "{ sed -n '8,25p' .gitattributes; sed -n '1,7p' .gitattributes; } > /tmp/ga.$$ && mv /tmp/ga.$$ .gitattributes && cat -n .gitattributes && git check-attr merge p…"
   },
   "snapshot": null,
-  "tree": "ccd3be4f4884c8e72b9a9d40007fe1b0933e6217",
-  "changed": false
+  "tree": "b54583c59404dfcbaa31a3494ecc923ee14331fc",
+  "changed": true
 }
