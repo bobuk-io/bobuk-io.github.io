@@ -3,9 +3,11 @@ name = "cm/lowkey016-02"
 author = "CM"
 created = "2026-12-16T21:32:08Z"
 base = "0b78986e957638b44b1382eeb400357037604b27"
-status = "open"
+status = "merged"
 head = "b4443818f1e24ebd5a645a9c7d309123eb6c636e"
 ready_head = "b4443818f1e24ebd5a645a9c7d309123eb6c636e"
+merged_as = "051fe101bb24d2c4fb09322f59fabe5deaa5fbe2"
+merged_by = "CM"
 external_id = "lowkey016#02"
 
 [[revisions]]
