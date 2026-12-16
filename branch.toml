@@ -1,0 +1,8 @@
+format = 1
+name = "cm/r195-02"
+author = "CM"
+created = "2026-12-16T18:26:50Z"
+base = "7f44d44c4d5f9ac16f02d42627d76da1de92f9ea"
+status = "open"
+head = "022fea1255cf631843bae90c3518a184e2d4f498"
+external_id = "r195#02"
