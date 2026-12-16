@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 7,
-  "time": "2026-12-16T21:29:44Z",
+  "seq": 8,
+  "time": "2026-12-16T21:29:51Z",
   "session": "lowkey016-02-run-513",
   "agent": "cm",
   "branch": "cm/lowkey016-02",
-  "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"Claude\" -c user.email=\"noreply@anthropic.com\" commit -qa…",
+  "type": "turn",
+  "summary": "The landing site now announces lowkey 0.1.6 (js and list-frames) in en, ru and uk. It is committed on `cm/lowkey016-02`…",
   "data": {
     "request": "lowkey016",
     "ticket": "lowkey016#02",
     "run": 513,
     "role": "work",
     "turn": 1,
-    "call": 6,
-    "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"Claude\" -c user.email=\"noreply@anthropic.com\" commit -qam \"docs(lowkey): announce 0.1.6 js and list-fra…"
+    "call": 0,
+    "tool": null,
+    "reply": "## Done\nThe landing site now announces lowkey 0.1.6 (js and list-frames) in en, ru and uk. It is committed on `cm/lowkey016-02` as 8e7492e. I did not push or deploy.\n\n## Result\nopen: dist/apps/lowkey/index.html\nopen: dist/apps/lowkey/support/index.html\nopen: dist/apps/lowkey/lowkeyctl/index.html\nI did not open the built pages in a browser. The new test reads them from `dist/` for all three locales.\n\n## Criteria\n- FAQ entry `lowkey 0.1.6` and release section `lowkey 0.1.6: js and list-frames` in en, ru and uk, above the 0.1.5 ones: met. The new test checks the order on both pages.\n- Copy facts match `docs/releases/v0.1.6.md`: met.\n  - The switch is off by default.\n  - When it is on, any local process of the session can run JavaScript with the site's sign-in.\n  - Alexander Ruliov is thanked for pull request #3.\n  - Settings, saved sites, profiles and input history from 0.1.5 stay compatible.\n- Guide rows `js CODE [--timeout MS] [--frame N] [--json]` and `list-frames [--json]` after the `read` row, with the locale's \"Starting with lowkey 0.1.6\" text and the switch name: met. The new test checks both.\n- \"Allow scripts from lowkeyctl\" stays in English in all three locales: met.\n- The page does not say 0.1.6 can be downloaded or is out now: met. The copy only describes the commands. I did not run a text search for such phrases.\n- New test `lowkey 0.1.6 announces js and list-frames in every locale`, above the 0.1.5 test: met. It ran and passed.\n\n## Changes\n- `src/data/apps/lowkey.ts`: one FAQ entry and one support section per locale.\n- `src/data/guides/lowkey.ts`: two command rows.\n- `scripts/site.test.mjs`: the new test. It checks the page text and the 0.1.6-before-0.1.5 order on `apps/lowkey` and `apps/lowkey/support`. It also checks `js` on the support page. It checks the two guide rows on `apps/lowkey/lowkeyctl`.\n\n## Verified\n- `npm ci` was needed first, because `astro` was not installed in this slot.\n- `npm run build && npm test`: build passed, 90 tests passed, 0 fail"
   },
   "snapshot": null,
   "tree": "c69bcb23ee402dc100add2e4b468d6b0cfa3b050",
