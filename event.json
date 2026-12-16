@@ -1,23 +1,23 @@
 {
   "format": 1,
-  "seq": 3,
-  "time": "2026-12-16T18:26:01Z",
+  "seq": 4,
+  "time": "2026-12-16T18:26:02Z",
   "session": "r195-02-run-489",
   "agent": "cm",
   "branch": "cm/r195-02",
   "type": "tool",
-  "summary": "shell { sed -n '8,25p' .gitattributes; sed -n '1,7p' .gitattributes; } > /tmp/ga.$$ && mv /tmp/ga.$$ .gitattributes && …",
+  "summary": "shell git commit -qam \"spruce: put lockfile merge rules after the wildcard rules in .gitattributes",
   "data": {
     "request": "r195",
     "ticket": "r195#02",
     "run": 489,
     "role": "work",
     "turn": 1,
-    "call": 2,
+    "call": 3,
     "tool": "shell",
-    "args": "{ sed -n '8,25p' .gitattributes; sed -n '1,7p' .gitattributes; } > /tmp/ga.$$ && mv /tmp/ga.$$ .gitattributes && cat -n .gitattributes && git check-attr merge p…"
+    "args": "git commit -qam \"spruce: put lockfile merge rules after the wildcard rules in .gitattributes"
   },
   "snapshot": null,
   "tree": "b54583c59404dfcbaa31a3494ecc923ee14331fc",
-  "changed": true
+  "changed": false
 }
