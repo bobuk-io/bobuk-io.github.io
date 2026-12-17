@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 7,
-  "time": "2026-12-17T18:03:41Z",
+  "seq": 8,
+  "time": "2026-12-17T18:03:47Z",
   "session": "ting0736-02-run-575",
   "agent": "cm",
   "branch": "cm/ting0736-02",
-  "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=CM -c user.email=cm@localhost commit -qam \"docs(ting): an…",
+  "type": "turn",
+  "summary": "Ting 0.7.36 (Add Reminder) is announced on the Ting page and its support page in en, ru and uk. A new test covers all t…",
   "data": {
     "request": "ting0736",
     "ticket": "ting0736#02",
     "run": 575,
     "role": "work",
     "turn": 1,
-    "call": 6,
-    "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=CM -c user.email=cm@localhost commit -qam \"docs(ting): announce 0.7.36 Add Reminder (en, ru, uk)"
+    "call": 0,
+    "tool": null,
+    "reply": "## Done\nTing 0.7.36 (Add Reminder) is announced on the Ting page and its support page in en, ru and uk. A new test covers all three locales. Committed on `cm/ting0736-02` as b05a665. I did not push or deploy.\n\n## Result\nopen: dist/apps/ting/index.html\nopen: dist/ru/apps/ting/index.html\nopen: dist/uk/apps/ting/index.html\nopen: dist/apps/ting/support/index.html\nopen: dist/ru/apps/ting/support/index.html\nopen: dist/uk/apps/ting/support/index.html\n\n## Criteria\n- **Features item (met):** The first features item in each locale is «Ting 0.7.36: Add Reminder». It says to type a title, review it, and Continue adds a reminder with no date to the default Apple Reminders list. It names the Automation permission for Reminders and thanks Serhiy Zabolotnyy. The built HTML for all three locales contains the title.\n- **Support section (met):** The first support section in each locale is «Ting 0.7.36: Add Reminder and compatibility», or its ru/uk equivalent. It says settings, bindings, micro-apps and history are compatible with 0.7.35. It says the gallery's Add Reminder also works in Ting 0.7.29 and later, and that the new Automation prompt text comes with 0.7.36.\n- **Test (met):** «Ting 0.7.36 announces Add Reminder in every locale» is modelled on the 0.7.35 test. It checks 'Ting 0.7.36' and 'Add Reminder' on `apps/ting`, and 'Ting 0.7.36' on `apps/ting/support`, in every locale.\n- **Build and tests (met):** `npm run build && npm test` passed, with 92 of 92 tests passing.\n- **Changed pages (met):** I grepped the built HTML of all six pages for the new titles. I did not view them in a browser.\n- **Diff scope (met):** The diff touches only `src/data/apps/ting.ts` and `scripts/site.test.mjs`.\n\n## Changes\n- `src/data/apps/ting.ts`: one new features item and one new support section per locale (6 lines).\n- `scripts/site.test.mjs`: the new 0.7.36 test (12 lines).\n\n## Verified\n- `npm ci`: needed first, because `astro` was not installed in this slot.\n- `npm run build && npm test`: build pass"
   },
   "snapshot": null,
   "tree": "0a6fd5f4084cc03228fd4b23c18d7a6d009b297c",
