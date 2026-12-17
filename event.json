@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 2,
-  "time": "2026-12-17T18:03:18Z",
+  "seq": 3,
+  "time": "2026-12-17T18:03:19Z",
   "session": "ting0736-02-run-575",
   "agent": "cm",
   "branch": "cm/ting0736-02",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.7.3…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; sed -n 20,24p src/data/apps/ting.ts | cut -c1-120; sed -n 94,97p src/data/…",
   "data": {
     "request": "ting0736",
     "ticket": "ting0736#02",
     "run": 575,
     "role": "work",
     "turn": 1,
-    "call": 1,
+    "call": 2,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.7.36.md; git show HEAD~1 --stat | head; git log --…"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; sed -n 20,24p src/data/apps/ting.ts | cut -c1-120; sed -n 94,97p src/data/apps/ting.ts | cut -c1-200; sed -n 468,485p scr…"
   },
   "snapshot": null,
   "tree": "0baa2ecca1f1b86d9fbfab117bf2d11dc9b77baa",
