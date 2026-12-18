@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 8,
-  "time": "2026-12-18T07:00:36Z",
+  "seq": 9,
+  "time": "2026-12-18T07:00:43Z",
   "session": "ting0737-02-run-591",
   "agent": "cm",
   "branch": "cm/ting0737-02",
-  "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"CM Worker\" -c user.email=\"worker@cm.local\" commit -qm \"d…",
+  "type": "turn",
+  "summary": "The Ting page now announces 0.7.37 (Switch Window and window layouts) in en, ru and uk. The permissions FAQ and the Pri…",
   "data": {
     "request": "ting0737",
     "ticket": "ting0737#02",
     "run": 591,
     "role": "work",
     "turn": 1,
-    "call": 7,
-    "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"CM Worker\" -c user.email=\"worker@cm.local\" commit -qm \"docs(ting): announce 0.7.37 switch window and la…"
+    "call": 0,
+    "tool": null,
+    "reply": "## Done\nThe Ting page now announces 0.7.37 (Switch Window and window layouts) in en, ru and uk. The permissions FAQ and the Privacy «Permissions» paragraph are updated in all three. The new test passes. The commit is `62ca201`. I did not deploy or push, and I did not retake screenshots.\n\n## Result\n- open: dist/apps/ting/index.html\n- open: dist/apps/ting/support/index.html\n- open: dist/apps/ting/privacy/index.html\n- open: dist/ru/apps/ting/index.html\n- open: dist/ru/apps/ting/support/index.html\n- open: dist/ru/apps/ting/privacy/index.html\n- open: dist/uk/apps/ting/index.html\n- open: dist/uk/apps/ting/support/index.html\n\n## Criteria\n- **Features item, first in each locale:** met. Evidence: the build shows one «Ting 0.7.37» on each apps/ting page, and the test checks it comes before 0.7.36.\n- **Support section, first in each locale:** met. It says settings are compatible with 0.7.36 and warns that 0.7.36 drops the layouts, the Switch Window hotkey and launcha's Open windows setting on save. The test checks it comes before 0.7.36.\n- **FAQ rewrite:** met. The old opening sentence is gone from all three locales, and the test checks that. The new text says the leader needs neither permission, launcha searches open windows only with Accessibility, Switch Window and layouts need Accessibility, and Screen Recording is not needed.\n- **Privacy «Permissions» paragraph:** met. «Switch Window» appears on each privacy page. The paragraph also says titles stay in memory only, and names «Screen Recording», «запись экрана» and «запис екрана».\n- **New test in `scripts/site.test.mjs`:** met. It also checks `apps/ting/privacy` inside the new test block. `npm test` ran 93 tests with 93 passing.\n- **Commit message:** met.\n\n## Changes\n- `src/data/apps/ting.ts`: new features item, new support section, FAQ rewrite and the privacy sentence, in en, ru and uk.\n- `scripts/site.test.mjs`: the test «Ting 0.7.37 announces Switch Window and window layouts in every locale».\n\n## Verified\n- `npm ci` and"
   },
   "snapshot": null,
   "tree": "113a43b45ef3d1789d7b6b88547074ec30938598",
