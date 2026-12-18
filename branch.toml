@@ -3,9 +3,11 @@ name = "cm/r264-01"
 author = "CM"
 created = "2026-12-18T07:06:01Z"
 base = "fdb1ed6c8cade414659d452bbd0a8aecd662bfe4"
-status = "open"
+status = "merged"
 head = "bdb77f08bf60b5de3e5d0c02e9957c7f3c0a5480"
 ready_head = "bdb77f08bf60b5de3e5d0c02e9957c7f3c0a5480"
+merged_as = "19f8d91d45dce755f59c7a0c9caff2294acc9212"
+merged_by = "CM"
 external_id = "r264#01"
 
 [[revisions]]
