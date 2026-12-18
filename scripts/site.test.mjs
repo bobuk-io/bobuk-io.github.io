@@ -469,6 +469,30 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.7.37 announces Switch Window and window layouts in every locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const oldFaq = {
+    en: 'The leader and launcha need no Accessibility or Input Monitoring access.',
+    ru: 'Для ведущей клавиши и launcha универсальный доступ и мониторинг ввода не нужны.',
+    uk: 'Для початкової клавіші й launcha доступність і моніторинг вводу не потрібні.',
+  };
+  const screenRecording = { en: 'screen recording', ru: 'запись экрана', uk: 'запис екрана' };
+  for (const locale of locales) {
+    const page = await html(pathFor(locale, 'apps/ting'));
+    for (const text of ['Ting 0.7.37', 'Switch Window']) {
+      assert.ok(page.includes(text), `${locale}: missing ${text} on apps/ting`);
+    }
+    assert.ok(page.indexOf('Ting 0.7.37') < page.indexOf('Ting 0.7.36'), `${locale}: 0.7.37 must come before 0.7.36 on apps/ting`);
+    assert.ok(!page.includes(oldFaq[locale]), `${locale}: old permissions FAQ sentence is still on apps/ting`);
+    const support = await html(pathFor(locale, 'apps/ting/support'));
+    assert.ok(support.includes('Ting 0.7.37'), `${locale}: missing Ting 0.7.37 on apps/ting/support`);
+    assert.ok(support.indexOf('Ting 0.7.37') < support.indexOf('Ting 0.7.36'), `${locale}: 0.7.37 must come before 0.7.36 on apps/ting/support`);
+    const privacy = await html(pathFor(locale, 'apps/ting/privacy'));
+    assert.ok(privacy.includes('Switch Window'), `${locale}: missing Switch Window on apps/ting/privacy`);
+    assert.ok(privacy.toLowerCase().includes(screenRecording[locale]), `${locale}: missing Screen Recording on apps/ting/privacy`);
+  }
+});
+
 test('Ting 0.7.36 announces Add Reminder in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   for (const locale of locales) {

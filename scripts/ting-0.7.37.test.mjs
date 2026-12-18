@@ -7,11 +7,11 @@ const dist = new URL('../dist/', import.meta.url);
 const html = path => readFile(new URL('.' + path + 'index.html', dist), 'utf8');
 const pathFor = (locale, route) => `/${locale === 'en' ? '' : locale + '/'}${route}/`;
 
-test('Ting 0.7.37 announces Switch Window and window layouts in every locale', async () => {
+test('Ting 0.7.37 from the update feed is on both Ting pages above 0.7.36 in every locale', async () => {
   for (const locale of ['en', 'ru', 'uk']) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
-      const facts = route === 'apps/ting' ? ['Save Current Windows', 'Open windows'] : ['launcha.windows', 'windowManagement.layouts'];
+      const facts = route === 'apps/ting' ? ['Save Current Windows', 'Open windows'] : ['Open windows'];
       for (const text of ['>Ting 0.7.37:', 'Switch Window', ...facts]) {
         assert.ok(page.includes(text), `${locale}: missing ${text} on ${route}`);
       }
