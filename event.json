@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 7,
-  "time": "2026-12-18T07:00:35Z",
+  "seq": 8,
+  "time": "2026-12-18T07:00:36Z",
   "session": "ting0737-02-run-591",
   "agent": "cm",
   "branch": "cm/ting0737-02",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; for l in \"\" ru/ uk/; do for p in apps/ting apps/ting/support apps/ting/pri…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"CM Worker\" -c user.email=\"worker@cm.local\" commit -qm \"d…",
   "data": {
     "request": "ting0737",
     "ticket": "ting0737#02",
     "run": 591,
     "role": "work",
     "turn": 1,
-    "call": 6,
+    "call": 7,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; for l in \"\" ru/ uk/; do for p in apps/ting apps/ting/support apps/ting/privacy; do f=dist/$l$p/index.html; echo \"$f 37:$(…"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=\"CM Worker\" -c user.email=\"worker@cm.local\" commit -qm \"docs(ting): announce 0.7.37 switch window and la…"
   },
   "snapshot": null,
   "tree": "113a43b45ef3d1789d7b6b88547074ec30938598",
