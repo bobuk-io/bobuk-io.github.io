@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 8,
-  "time": "2026-12-18T07:07:54Z",
+  "seq": 9,
+  "time": "2026-12-18T07:07:57Z",
   "session": "ting0737-03-run-593",
   "agent": "cm",
   "branch": "cm/ting0737-03",
   "type": "tool",
-  "summary": "shell for l in ru uk; do sed -e 's/<[^>]*>/\\n/g' $l/apps/ting/privacy/index.html | grep 'Switch Window' | grep -oE 'Swi…",
+  "summary": "shell ss -ltnp 2>/dev/null | grep 4917; P=$(ss -ltnp | grep 4917 | grep -oP 'pid=\\K[0-9]+'); [ -n \"$P\" ] && ps -o pid,a…",
   "data": {
     "request": "ting0737",
     "ticket": "ting0737#03",
     "run": 593,
     "role": "work",
     "turn": 1,
-    "call": 7,
+    "call": 8,
     "tool": "shell",
-    "args": "for l in ru uk; do sed -e 's/<[^>]*>/\\n/g' $l/apps/ting/privacy/index.html | grep 'Switch Window' | grep -oE 'Switch Window[^.]*\\.[^.]*\\.' ; done; grep -n '0.7.…"
+    "args": "ss -ltnp 2>/dev/null | grep 4917; P=$(ss -ltnp | grep 4917 | grep -oP 'pid=\\K[0-9]+'); [ -n \"$P\" ] && ps -o pid,args -p $P && kill $P; sleep 1; ss -ltn | grep -…"
   },
   "snapshot": null,
   "tree": "113a43b45ef3d1789d7b6b88547074ec30938598",
