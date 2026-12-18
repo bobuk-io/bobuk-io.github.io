@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 15,
-  "time": "2026-12-18T07:04:09Z",
+  "seq": 16,
+  "time": "2026-12-18T07:04:19Z",
   "session": "r264-01-run-592",
   "agent": "cm",
   "branch": "cm/r264-01",
-  "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=CM -c user.email=cm@localhost commit -q -m \"docs(ting): a…",
+  "type": "turn",
+  "summary": "I fixed the failed landing deploy. Ting 0.7.37 had been published, so its update feed on GitHub now reports version 0.7…",
   "data": {
     "request": "r264",
     "ticket": "r264#01",
     "run": 592,
     "role": "work",
     "turn": 1,
-    "call": 14,
-    "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git -c user.name=CM -c user.email=cm@localhost commit -q -m \"docs(ting): announce 0.7.37 Switch Window and window layouts…"
+    "call": 0,
+    "tool": null,
+    "reply": "## Done\nI fixed the failed landing deploy. Ting 0.7.37 had been published, so its update feed on GitHub now reports version 0.7.37 (build 52). But no landing Ticket was made for that release, so the Ting pages never mentioned 0.7.37 and the deploy's check stopped it. I added the 0.7.37 announcement to the Ting pages in all three languages, using Ting's `docs/releases/v0.7.37.md` and README. I committed it on `cm/r264-01`. Nothing was pushed or deployed.\n\n## Result\nopen: scripts/ting-0.7.37.test.mjs\nopen: src/data/apps/ting.ts\nopen: dist/apps/ting/support/index.html\n\n## Criteria\n- **1. Met.** The failing check, `Ting announces the version in its update feed in every locale` (`scripts/site.test.mjs:1021`), now passes against the real 0.7.37 feed fetched by `npm run build`. Without my copy change it fails the same way as in the deploy log.\n- **2. Met.** The cause was in this repository: the 0.7.37 copy was missing from `src/data/apps/ting.ts`. It is fixed there.\n\n## Changes\n- **`src/data/apps/ting.ts`** (en, ru, uk):\n  - A new item at the top of the feature list, \"Ting 0.7.37: Switch Window and window layouts\". It covers Switch Window, open windows in launcha, apps on another Space, and saving and restoring window layouts (credit to Serhiy Zabolotnyy).\n  - A new section on the support page about the Accessibility permission, privacy, and compatibility with 0.7.36: going back to 0.7.36 and saving settings drops the saved layouts.\n  - The permissions FAQ answer and the Permissions section now say that Switch Window and open windows in launcha need Accessibility, not Screen Recording, and that window titles are never stored.\n- **`scripts/ting-0.7.37.test.mjs`** (new): checks both Ting pages in all three languages for the 0.7.37 heading and its key facts, and that 0.7.37 comes before 0.7.36.\n- **`package.json`**: `npm test` now runs the new test file.\n\n## Verified\n- `npm ci`: exit 0. There were no `node_modules` in the slot; `astro` was missing before this.\n- `npm run buil"
   },
   "snapshot": null,
   "tree": "fe950244f31d08a9a1cf8f43ecfcb23d0e768739",
