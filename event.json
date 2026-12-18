@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 13,
-  "time": "2026-12-18T07:04:03Z",
+  "seq": 14,
+  "time": "2026-12-18T07:04:06Z",
   "session": "r264-01-run-592",
   "agent": "cm",
   "branch": "cm/r264-01",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git stash push -m r264-proof -- src/data/apps/ting.ts >/dev/null; SHA=$(gi…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; git add package.json src/data/apps/ting.ts scripts/ting-0.7.37.test.mjs; g…",
   "data": {
     "request": "r264",
     "ticket": "r264#01",
     "run": 592,
     "role": "work",
     "turn": 1,
-    "call": 12,
+    "call": 13,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git stash push -m r264-proof -- src/data/apps/ting.ts >/dev/null; SHA=$(git stash list --format='%H %gs' | grep r264-proo…"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; git add package.json src/data/apps/ting.ts scripts/ting-0.7.37.test.mjs; git status --short; git commit -q -m \"docs(ting)…"
   },
   "snapshot": null,
   "tree": "fe950244f31d08a9a1cf8f43ecfcb23d0e768739",
