@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 2,
-  "time": "2026-12-18T07:07:13Z",
+  "seq": 3,
+  "time": "2026-12-18T07:07:21Z",
   "session": "ting0737-03-run-593",
   "agent": "cm",
   "branch": "cm/ting0737-03",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0 && git log --oneline -3 && ls && cat package.json | head -30 && (npm run bu…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci 2>&1 | tail -3 && npm run build 2>&1 | tail -15 && npm test 2>&1 …",
   "data": {
     "request": "ting0737",
     "ticket": "ting0737#03",
     "run": 593,
     "role": "work",
     "turn": 1,
-    "call": 1,
+    "call": 2,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0 && git log --oneline -3 && ls && cat package.json | head -30 && (npm run build 2>&1 | tail -25)"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci 2>&1 | tail -3 && npm run build 2>&1 | tail -15 && npm test 2>&1 | tail -12; git status --short"
   },
   "snapshot": null,
   "tree": "113a43b45ef3d1789d7b6b88547074ec30938598",
