@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 8,
-  "time": "2026-12-19T23:20:42Z",
+  "seq": 9,
+  "time": "2026-12-19T23:20:47Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell sed -n 150,162p src/data/apps/ting.ts; sed -n 300,312p src/data/apps/ting.ts | cut -c1-300; sed -n 450,463p src/d…",
+  "summary": "shell git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:README.md | grep -n -i \"widga\\|poppa\\|openai\\|local api\\|lo…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 7,
+    "call": 8,
     "tool": "shell",
-    "args": "sed -n 150,162p src/data/apps/ting.ts; sed -n 300,312p src/data/apps/ting.ts | cut -c1-300; sed -n 450,463p src/data/apps/ting.ts | cut -c1-300"
+    "args": "git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:README.md | grep -n -i \"widga\\|poppa\\|openai\\|local api\\|local network\\|toast\" | cut -c1-400"
   },
   "snapshot": null,
   "tree": "75624575d879dc721fbc548c2f39d81a0189defd",
