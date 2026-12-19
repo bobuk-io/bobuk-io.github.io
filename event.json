@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 19,
-  "time": "2026-12-19T23:22:45Z",
+  "seq": 20,
+  "time": "2026-12-19T23:22:49Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell for l in \"\" ru/ uk/; do grep -o \"<h[1-4][^>]*>[^<]*0\\.8\\.0[^<]*</h[1-4]>\" dist/${l}apps/ting/index.html dist/${l}…",
+  "summary": "shell git add scripts/site.test.mjs src/data/apps/ting.ts src/data/guides/ting.ts && git commit -q -F - <<'EOF'",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 18,
+    "call": 19,
     "tool": "shell",
-    "args": "for l in \"\" ru/ uk/; do grep -o \"<h[1-4][^>]*>[^<]*0\\.8\\.0[^<]*</h[1-4]>\" dist/${l}apps/ting/index.html dist/${l}apps/ting/support/index.html dist/${l}apps/ting…"
+    "args": "git add scripts/site.test.mjs src/data/apps/ting.ts src/data/guides/ting.ts && git commit -q -F - <<'EOF'"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
