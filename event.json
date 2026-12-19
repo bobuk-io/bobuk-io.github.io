@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 15,
-  "time": "2026-12-19T23:22:19Z",
+  "seq": 16,
+  "time": "2026-12-19T23:22:28Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0 && (npm run build > /tmp/ting080/build.log 2>&1; echo build=$?; tail -5 /tm…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci > /tmp/ting080/ci.log 2>&1; echo ci=$?; tail -3 /tmp/ting080/ci.l…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 14,
+    "call": 15,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0 && (npm run build > /tmp/ting080/build.log 2>&1; echo build=$?; tail -5 /tmp/ting080/build.log) && npm test > /tmp/ting080…"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci > /tmp/ting080/ci.log 2>&1; echo ci=$?; tail -3 /tmp/ting080/ci.log; npm run build > /tmp/ting080/build.log 2>&1…"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
