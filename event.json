@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 17,
-  "time": "2026-12-19T23:22:30Z",
+  "seq": 18,
+  "time": "2026-12-19T23:22:42Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell grep -E \"^ℹ (tests|pass|fail)|0\\.8\\.0|✖\" /tmp/ting080/test.log | head; grep -i \"warn\\|error\" /tmp/ting080/build.l…",
+  "summary": "shell cat > /tmp/ting080/check.mjs <<'EOF'",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 16,
+    "call": 17,
     "tool": "shell",
-    "args": "grep -E \"^ℹ (tests|pass|fail)|0\\.8\\.0|✖\" /tmp/ting080/test.log | head; grep -i \"warn\\|error\" /tmp/ting080/build.log | head -5"
+    "args": "cat > /tmp/ting080/check.mjs <<'EOF'"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
