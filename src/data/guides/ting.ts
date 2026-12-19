@@ -267,6 +267,15 @@ const guides: Record<Locale, Guide> = {
         'Both answers can be read later as ${steps.ID} when the step has an id. Esc cancels the whole run, answers are not remembered, and waiting pauses execution timeouts, including in libraries. These steps require the Ting panel: ting-micro check validates them, but ting-micro run rejects the file before any step runs.',
         { code: code.interaction },
       ] },
+      { id: 'completion', title: 'Ting 0.7.38: when a run finishes', blocks: [
+        'Starting with Ting 0.7.38, a run that ends with “Copied”, “No output” or, with `running_panel: toast`, the ✓ confirms it once:',
+        { list: [
+          'Quick run, 3 seconds of execution or less: a confirmation toast. It waits for your next pointer movement, click or key press, then stays 3 seconds.',
+          'Longer run, more than 3 seconds of execution: one notification in Notification Center with the micro-app’s name and the short status (“Done” for the ✓), sent the same way as the `notify` step.',
+          'Notifications for Ting turned off, or permission not yet granted: the same toast instead. Ting never asks for notification permission for this.',
+        ] },
+        'Execution time leaves out the parameter panel and waiting for your answers to `ask` and `choose`, with either Running panel setting. A cancelled run shows nothing. Errors stay in their panels; “Not pasted. The result is on the clipboard.” is a warning toast that stays 6 seconds, and the result stays on the clipboard.',
+      ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: Clipbawd history', blocks: [
         'Use ${clipboard[-1]} for the newest entry, ${clipboard[-2]} for the preceding entry and ${clipboard[-3]} for the third newest. Only negative integers are accepted. Use the full ${clipboard[-1]} syntax, not $clipboard[-1].',
         'Starting with Ting 0.7.17, Settings has searchable sidebar navigation. Micro-app errors, the folder, Copy Agent Prompt and Accessibility move to Settings › Micro-apps; the menu command moves to Tools › Copy Agent Prompt. Clipbawd gains opt-in history between launches, with defaults of 100 entries, 50 MiB and 30 days. History snapshots can include videos; video entries fail explicitly in text templates, like images.',
@@ -419,6 +428,15 @@ const guides: Record<Locale, Guide> = {
         'Если указан id, ответ доступен позже как ${steps.ID}. Esc отменяет весь запуск. Ответы не запоминаются; ожидание приостанавливает таймауты выполнения, в том числе внутри библиотек. Нужна панель Ting: ting-micro check проверяет такие файлы, но ting-micro run отклоняет их до выполнения первого шага.',
         { code: code.interaction },
       ] },
+      { id: 'completion', title: 'Ting 0.7.38: когда запуск закончился', blocks: [
+        'Начиная с Ting 0.7.38 запуск, который закончился с «Copied», «No output» или, при `running_panel: toast`, с ✓, подтверждается один раз:',
+        { list: [
+          'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение. Он ждёт следующего движения указателя, щелчка или нажатия клавиши и после этого держится 3 секунды.',
+          'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений с именем микро-приложения и коротким статусом («Done» для ✓). Оно отправляется так же, как шаг `notify`.',
+          'Уведомления для Ting выключены или разрешение ещё не дано: вместо уведомления тот же тост. Разрешение на уведомления Ting ради этого никогда не запрашивает.',
+        ] },
+        'Время выполнения не включает панель параметров и ожидание ваших ответов в `ask` и `choose`, при любой настройке Running panel. Отменённый запуск ничего не показывает. Ошибки остаются в своих панелях; «Not pasted. The result is on the clipboard.» — тост-предупреждение на 6 секунд, а результат остаётся в буфере обмена.',
+      ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: история Clipbawd', blocks: [
         'Используйте ${clipboard[-1]} для последней записи, ${clipboard[-2]} для предыдущей и ${clipboard[-3]} для третьей с конца. Допустимы только отрицательные целые числа. Нужна полная запись ${clipboard[-1]}, а не $clipboard[-1].',
         'Начиная с Ting 0.7.17 в Settings есть боковая навигация и поиск. Ошибки микро-приложений, папка, Copy Agent Prompt и универсальный доступ перенесены в Settings › Micro-apps; команда меню — в Tools › Copy Agent Prompt. Clipbawd может хранить историю между запусками по желанию: по умолчанию 100 записей, 50 MiB и 30 дней. Снимки истории могут содержать видео; текстовые шаблоны явно отклоняют такие записи, как и изображения.',
@@ -570,6 +588,15 @@ const guides: Record<Locale, Guide> = {
         '`ask` запитує текст у потрібному місці сценарію. Він приймає default (зі змінними), placeholder, multiline та required. За замовчуванням поле порожнє, обов’язкове й однорядкове. Для редагування попереднього виводу явно вкажіть default: ${input}. Return продовжує; з multiline: true він додає рядок, а Command-Return продовжує.',
         'Якщо вказано id, відповідь доступна пізніше як ${steps.ID}. Esc скасовує весь запуск. Відповіді не запам’ятовуються; очікування призупиняє таймаути виконання, зокрема всередині бібліотек. Потрібна панель Ting: ting-micro check перевіряє такі файли, але ting-micro run відхиляє їх до виконання першого кроку.',
         { code: code.interaction },
+      ] },
+      { id: 'completion', title: 'Ting 0.7.38: коли запуск завершився', blocks: [
+        'Починаючи з Ting 0.7.38 запуск, що завершився з «Copied», «No output» або, з `running_panel: toast`, з ✓, підтверджується один раз:',
+        { list: [
+          'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження. Він чекає наступного руху вказівника, клацання чи натискання клавіші й після цього тримається 3 секунди.',
+          'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень з назвою мікрозастосунку та коротким статусом («Done» для ✓). Воно надсилається так само, як крок `notify`.',
+          'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост. Дозволу на сповіщення Ting заради цього ніколи не запитує.',
+        ] },
+        'Час виконання не включає панель параметрів і очікування ваших відповідей в `ask` та `choose`, за будь-якого налаштування Running panel. Скасований запуск нічого не показує. Помилки лишаються у своїх панелях; «Not pasted. The result is on the clipboard.» — тост-попередження на 6 секунд, а результат лишається в буфері обміну.',
       ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: історія Clipbawd', blocks: [
         'Використовуйте ${clipboard[-1]} для найновішого запису, ${clipboard[-2]} для попереднього та ${clipboard[-3]} для третього з кінця. Дозволені лише від’ємні цілі числа. Потрібен повний запис ${clipboard[-1]}, а не $clipboard[-1].',
