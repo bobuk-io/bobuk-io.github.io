@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 20,
-  "time": "2026-12-19T23:22:49Z",
+  "seq": 21,
+  "time": "2026-12-19T23:22:50Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell git add scripts/site.test.mjs src/data/apps/ting.ts src/data/guides/ting.ts && git commit -q -F - <<'EOF'",
+  "summary": "shell git log -5 --format='%an <%ae>' | sort | uniq -c",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 19,
+    "call": 20,
     "tool": "shell",
-    "args": "git add scripts/site.test.mjs src/data/apps/ting.ts src/data/guides/ting.ts && git commit -q -F - <<'EOF'"
+    "args": "git log -5 --format='%an <%ae>' | sort | uniq -c"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
