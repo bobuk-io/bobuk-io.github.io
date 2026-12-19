@@ -469,6 +469,44 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.7.38 documents micro-app completion toasts and notifications in every guide locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const cases = {
+    en: {
+      version: 'Starting with Ting 0.7.38',
+      toast: 'Quick run, 3 seconds of execution or less: a confirmation toast',
+      notification: 'Longer run, more than 3 seconds of execution: one notification in Notification Center',
+      fallback: 'Notifications for Ting turned off, or permission not yet granted: the same toast instead',
+      waits: 'Execution time leaves out the parameter panel and waiting for your answers',
+    },
+    ru: {
+      version: 'Начиная с Ting 0.7.38',
+      toast: 'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение',
+      notification: 'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений',
+      fallback: 'Уведомления для Ting выключены или разрешение ещё не дано: вместо уведомления тот же тост',
+      waits: 'Время выполнения не включает панель параметров и ожидание ваших ответов',
+    },
+    uk: {
+      version: 'Починаючи з Ting 0.7.38',
+      toast: 'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження',
+      notification: 'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень',
+      fallback: 'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост',
+      waits: 'Час виконання не включає панель параметрів і очікування ваших відповідей',
+    },
+  };
+  for (const locale of locales) {
+    const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
+    assert.ok(guide.includes('id="completion"'), `${locale}: missing the completion section`);
+    assert.ok(guide.includes('Ting 0.7.38:'), `${locale}: missing the 0.7.38 section title`);
+    for (const [name, text] of Object.entries(cases[locale])) {
+      assert.ok(guide.includes(text), `${locale}: missing the ${name} case in the completion guide`);
+    }
+    for (const text of ['Copied', 'No output', 'running_panel: toast', 'Done', 'notify']) {
+      assert.ok(guide.includes(text), `${locale}: missing ${text} in the completion guide`);
+    }
+  }
+});
+
 test('Ting 0.7.37 announces Switch Window and window layouts in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const oldFaq = {
