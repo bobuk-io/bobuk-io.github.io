@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 2,
-  "time": "2026-12-19T23:20:22Z",
+  "seq": 3,
+  "time": "2026-12-19T23:20:25Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell cat docs/updating.md | head -150 && cm note list 2>&1 | tail -20 && git -C /home/bobuk/cm/eed9eca0/repos/r9.git l…",
+  "summary": "shell git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.8.0.md; echo ======; git -C /home/bobuk/cm…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 1,
+    "call": 2,
     "tool": "shell",
-    "args": "cat docs/updating.md | head -150 && cm note list 2>&1 | tail -20 && git -C /home/bobuk/cm/eed9eca0/repos/r9.git log --oneline -5 main && git -C /home/bobuk/cm/e…"
+    "args": "git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.8.0.md; echo ======; git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/…"
   },
   "snapshot": null,
   "tree": "75624575d879dc721fbc548c2f39d81a0189defd",
