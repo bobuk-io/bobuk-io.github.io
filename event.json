@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 4,
-  "time": "2026-12-19T23:20:26Z",
+  "seq": 5,
+  "time": "2026-12-19T23:20:28Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell wc -l src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.test.mjs && grep -n \"0\\.7\\.3[78]\" src/data/apps/…",
+  "summary": "shell sed -n 1,40p src/data/apps/ting.ts; sed -n 85,110p src/data/apps/ting.ts; sed -n 440,560p scripts/site.test.mjs; …",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 3,
+    "call": 4,
     "tool": "shell",
-    "args": "wc -l src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.test.mjs && grep -n \"0\\.7\\.3[78]\" src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.te…"
+    "args": "sed -n 1,40p src/data/apps/ting.ts; sed -n 85,110p src/data/apps/ting.ts; sed -n 440,560p scripts/site.test.mjs; sed -n 262,290p src/data/guides/ting.ts"
   },
   "snapshot": null,
   "tree": "75624575d879dc721fbc548c2f39d81a0189defd",
