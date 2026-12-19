@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 16,
-  "time": "2026-12-19T23:22:28Z",
+  "seq": 17,
+  "time": "2026-12-19T23:22:30Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci > /tmp/ting080/ci.log 2>&1; echo ci=$?; tail -3 /tmp/ting080/ci.l…",
+  "summary": "shell grep -E \"^ℹ (tests|pass|fail)|0\\.8\\.0|✖\" /tmp/ting080/test.log | head; grep -i \"warn\\|error\" /tmp/ting080/build.l…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 15,
+    "call": 16,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0 && npm ci > /tmp/ting080/ci.log 2>&1; echo ci=$?; tail -3 /tmp/ting080/ci.log; npm run build > /tmp/ting080/build.log 2>&1…"
+    "args": "grep -E \"^ℹ (tests|pass|fail)|0\\.8\\.0|✖\" /tmp/ting080/test.log | head; grep -i \"warn\\|error\" /tmp/ting080/build.log | head -5"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
