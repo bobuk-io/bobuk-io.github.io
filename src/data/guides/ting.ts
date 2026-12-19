@@ -267,8 +267,8 @@ const guides: Record<Locale, Guide> = {
         'Both answers can be read later as ${steps.ID} when the step has an id. Esc cancels the whole run, answers are not remembered, and waiting pauses execution timeouts, including in libraries. These steps require the Ting panel: ting-micro check validates them, but ting-micro run rejects the file before any step runs.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.7.38: when a run finishes', blocks: [
-        'Starting with Ting 0.7.38, a run that ends with “Copied”, “No output” or, with `running_panel: toast`, the ✓ confirms it once:',
+      { id: 'completion', title: 'Ting 0.8.0: when a run finishes', blocks: [
+        'Starting with Ting 0.8.0, a run that ends with “Copied”, “No output” or, with `running_panel: toast`, the ✓ confirms it once:',
         { list: [
           'Quick run, 3 seconds of execution or less: a confirmation toast. It waits for your next pointer movement, click or key press, then stays 3 seconds.',
           'Longer run, more than 3 seconds of execution: one notification in Notification Center with the micro-app’s name and the short status (“Done” for the ✓), sent the same way as the `notify` step.',
@@ -428,8 +428,8 @@ const guides: Record<Locale, Guide> = {
         'Если указан id, ответ доступен позже как ${steps.ID}. Esc отменяет весь запуск. Ответы не запоминаются; ожидание приостанавливает таймауты выполнения, в том числе внутри библиотек. Нужна панель Ting: ting-micro check проверяет такие файлы, но ting-micro run отклоняет их до выполнения первого шага.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.7.38: когда запуск закончился', blocks: [
-        'Начиная с Ting 0.7.38 запуск, который закончился с «Copied», «No output» или, при `running_panel: toast`, с ✓, подтверждается один раз:',
+      { id: 'completion', title: 'Ting 0.8.0: когда запуск закончился', blocks: [
+        'Начиная с Ting 0.8.0 запуск, который закончился с «Copied», «No output» или, при `running_panel: toast`, с ✓, подтверждается один раз:',
         { list: [
           'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение. Он ждёт следующего движения указателя, щелчка или нажатия клавиши и после этого держится 3 секунды.',
           'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений с именем микро-приложения и коротким статусом («Done» для ✓). Оно отправляется так же, как шаг `notify`.',
@@ -589,8 +589,8 @@ const guides: Record<Locale, Guide> = {
         'Якщо вказано id, відповідь доступна пізніше як ${steps.ID}. Esc скасовує весь запуск. Відповіді не запам’ятовуються; очікування призупиняє таймаути виконання, зокрема всередині бібліотек. Потрібна панель Ting: ting-micro check перевіряє такі файли, але ting-micro run відхиляє їх до виконання першого кроку.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.7.38: коли запуск завершився', blocks: [
-        'Починаючи з Ting 0.7.38 запуск, що завершився з «Copied», «No output» або, з `running_panel: toast`, з ✓, підтверджується один раз:',
+      { id: 'completion', title: 'Ting 0.8.0: коли запуск завершився', blocks: [
+        'Починаючи з Ting 0.8.0 запуск, що завершився з «Copied», «No output» або, з `running_panel: toast`, з ✓, підтверджується один раз:',
         { list: [
           'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження. Він чекає наступного руху вказівника, клацання чи натискання клавіші й після цього тримається 3 секунди.',
           'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень з назвою мікрозастосунку та коротким статусом («Done» для ✓). Воно надсилається так само, як крок `notify`.',
