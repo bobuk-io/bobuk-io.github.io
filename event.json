@@ -1,23 +1,23 @@
 {
   "format": 1,
-  "seq": 13,
-  "time": "2026-12-19T23:22:01Z",
+  "seq": 14,
+  "time": "2026-12-19T23:22:14Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell sed -i '472,501s/0\\.7\\.38/0.8.0/g' scripts/site.test.mjs && sed -n 470,502p scripts/site.test.mjs | grep -n \"0\\.[…",
+  "summary": "edit scripts/site.test.mjs",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 12,
-    "tool": "shell",
-    "args": "sed -i '472,501s/0\\.7\\.38/0.8.0/g' scripts/site.test.mjs && sed -n 470,502p scripts/site.test.mjs | grep -n \"0\\.[78]\\.\" ; grep -c \"0\\.7\\.38\" scripts/site.test.m…"
+    "call": 13,
+    "tool": "edit",
+    "args": "scripts/site.test.mjs"
   },
   "snapshot": null,
-  "tree": "46852ddf9893641859437d91984567c805dbe490",
+  "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
   "changed": true
 }
