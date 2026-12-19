@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 3,
-  "time": "2026-12-19T23:20:25Z",
+  "seq": 4,
+  "time": "2026-12-19T23:20:26Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.8.0.md; echo ======; git -C /home/bobuk/cm…",
+  "summary": "shell wc -l src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.test.mjs && grep -n \"0\\.7\\.3[78]\" src/data/apps/…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 2,
+    "call": 3,
     "tool": "shell",
-    "args": "git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/v0.8.0.md; echo ======; git -C /home/bobuk/cm/eed9eca0/repos/r9.git show main:docs/releases/…"
+    "args": "wc -l src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.test.mjs && grep -n \"0\\.7\\.3[78]\" src/data/apps/ting.ts src/data/guides/ting.ts scripts/site.te…"
   },
   "snapshot": null,
   "tree": "75624575d879dc721fbc548c2f39d81a0189defd",
