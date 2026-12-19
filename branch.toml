@@ -3,9 +3,11 @@ name = "cm/ting080-02"
 author = "CM"
 created = "2026-12-19T23:23:16Z"
 base = "4c5b542ac0ba774559efb70b4f6e4d88a1d5e29b"
-status = "open"
+status = "merged"
 head = "5f481aaebf7c127bb119c53d07119e639a2c3d08"
 ready_head = "5f481aaebf7c127bb119c53d07119e639a2c3d08"
+merged_as = "34f9b6f5f95cf8c641207b0512db6492b9a4c99b"
+merged_by = "CM <cm@localhost>"
 external_id = "ting080#02"
 
 [[revisions]]
