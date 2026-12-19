@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 23,
-  "time": "2026-12-19T23:22:55Z",
+  "seq": 24,
+  "time": "2026-12-19T23:23:13Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
-  "type": "tool",
-  "summary": "shell git -c user.name=CM -c user.email=cm@localhost commit -q -F - <<'EOF'",
+  "type": "turn",
+  "summary": "I announced Ting 0.8.0 in English, Russian and Ukrainian. The source was Ting main at `3c8fc6f`: `version.env` 0.8.0 bu…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 22,
-    "tool": "shell",
-    "args": "git -c user.name=CM -c user.email=cm@localhost commit -q -F - <<'EOF'"
+    "call": 0,
+    "tool": null,
+    "reply": "## Done\nI announced Ting 0.8.0 in English, Russian and Ukrainian. The source was Ting main at `3c8fc6f`: `version.env` 0.8.0 build 53, `docs/releases/v0.8.0.md` and `README.md`. The Ting Ticket's note confirms that 0.8.0 is the first release with late completion notifications, so the micro-app guide now says 0.8.0 where it said 0.7.38. Committed as `5f481aa` on `cm/ting080-02`. Nothing was pushed or deployed. Publishing goes through «Выложить».\n\n## Result\nopen: src/data/apps/ting.ts\nopen: src/data/guides/ting.ts\nopen: scripts/site.test.mjs\nopen: dist/apps/ting/index.html\nopen: dist/ru/apps/ting/support/index.html\nopen: dist/uk/apps/ting/micro-apps/index.html\n\n## Criteria\n- **0.8.0 first in features, en/ru/uk — met.** The built pages show `<h2>Ting 0.8.0: Chatta over an API, Poppa, Widga and toasts that wait</h2>` (and the ru and uk versions) above 0.7.37. It covers direct OpenAI-compatible Chatta, Configure Ting's Local API model, Poppa, Widga, the running toast and completion notifications, toasts that wait for you, and Settings forms staying centered. Credits match the notes.\n- **0.8.0 support section above 0.7.37, en/ru/uk — met.** It covers Chatta API setup, the HTTP/HTTPS rules, Local Network access, the Keychain key, the Configure Ting Local API model, Widga's safety notes and `ting-widgets check`, completion notifications, and the compatibility warning about going back to 0.7.37.\n- **Completion guide heading and opening sentence from 0.7.38 to 0.8.0 in all three locales — met.** The built micro-app guides show `Ting 0.8.0: when a run finishes`, `когда запуск закончился` and `коли запуск завершився`. `0.7.38` no longer appears in the guide or the tests.\n- **Existing guide test updated — met.** Renamed to `Ting 0.8.0 documents micro-app completion toasts and notifications in every guide locale`. Both expectations (the version line and the section title) and the assertion message now say 0.8.0. The notification-behaviour assertions are unchanged.\n- **New test `T"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
