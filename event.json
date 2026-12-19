@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 7,
-  "time": "2026-12-19T21:41:30Z",
+  "seq": 8,
+  "time": "2026-12-19T21:41:33Z",
   "session": "toastidle-03-run-624",
   "agent": "cm",
   "branch": "cm/toastidle-03",
   "type": "tool",
-  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; R=/home/bobuk/cm/eed9eca0/repos/r9.git; git -C $R show --stat 8da83de | he…",
+  "summary": "shell cd /home/bobuk/cm/eed9eca0/slots/r6/0; R=/home/bobuk/cm/eed9eca0/repos/r9.git; git -C $R show main:docs/releases/…",
   "data": {
     "request": "toastidle",
     "ticket": "toastidle#03",
     "run": 624,
     "role": "work",
     "turn": 1,
-    "call": 6,
+    "call": 7,
     "tool": "shell",
-    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; R=/home/bobuk/cm/eed9eca0/repos/r9.git; git -C $R show --stat 8da83de | head -40; git -C $R ls-tree --name-only main docs…"
+    "args": "cd /home/bobuk/cm/eed9eca0/slots/r6/0; R=/home/bobuk/cm/eed9eca0/repos/r9.git; git -C $R show main:docs/releases/v0.7.37.md | head -30; git -C $R show 8da83de -…"
   },
   "snapshot": null,
   "tree": "c81acccc72325a30c042db6421b4e234392fa6d0",
