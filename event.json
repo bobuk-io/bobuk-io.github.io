@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 18,
-  "time": "2026-12-19T23:22:42Z",
+  "seq": 19,
+  "time": "2026-12-19T23:22:45Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell cat > /tmp/ting080/check.mjs <<'EOF'",
+  "summary": "shell for l in \"\" ru/ uk/; do grep -o \"<h[1-4][^>]*>[^<]*0\\.8\\.0[^<]*</h[1-4]>\" dist/${l}apps/ting/index.html dist/${l}…",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 17,
+    "call": 18,
     "tool": "shell",
-    "args": "cat > /tmp/ting080/check.mjs <<'EOF'"
+    "args": "for l in \"\" ru/ uk/; do grep -o \"<h[1-4][^>]*>[^<]*0\\.8\\.0[^<]*</h[1-4]>\" dist/${l}apps/ting/index.html dist/${l}apps/ting/support/index.html dist/${l}apps/ting…"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
