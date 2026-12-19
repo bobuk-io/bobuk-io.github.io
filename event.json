@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 22,
-  "time": "2026-12-19T23:22:52Z",
+  "seq": 23,
+  "time": "2026-12-19T23:22:55Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell git log -1 --format='%an <%ae>' e94612c",
+  "summary": "shell git -c user.name=CM -c user.email=cm@localhost commit -q -F - <<'EOF'",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 21,
+    "call": 22,
     "tool": "shell",
-    "args": "git log -1 --format='%an <%ae>' e94612c"
+    "args": "git -c user.name=CM -c user.email=cm@localhost commit -q -F - <<'EOF'"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
