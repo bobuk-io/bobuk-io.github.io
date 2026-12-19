@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "seq": 21,
-  "time": "2026-12-19T23:22:50Z",
+  "seq": 22,
+  "time": "2026-12-19T23:22:52Z",
   "session": "ting080-02-run-632",
   "agent": "cm",
   "branch": "cm/ting080-02",
   "type": "tool",
-  "summary": "shell git log -5 --format='%an <%ae>' | sort | uniq -c",
+  "summary": "shell git log -1 --format='%an <%ae>' e94612c",
   "data": {
     "request": "ting080",
     "ticket": "ting080#02",
     "run": 632,
     "role": "work",
     "turn": 1,
-    "call": 20,
+    "call": 21,
     "tool": "shell",
-    "args": "git log -5 --format='%an <%ae>' | sort | uniq -c"
+    "args": "git log -1 --format='%an <%ae>' e94612c"
   },
   "snapshot": null,
   "tree": "7d1fcf2b85637382adb23efea11bc2df8531d849",
