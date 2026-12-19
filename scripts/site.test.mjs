@@ -469,25 +469,55 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
-test('Ting 0.7.38 documents micro-app completion toasts and notifications in every guide locale', async () => {
+test('Ting 0.8.0 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const announcement = 'Ting 0.8.0';
+  const shared = ['Chatta', 'Configure Ting', 'Poppa', 'Widga', 'Local API model', 'OpenAI-compatible API'];
+  const facts = {
+    'apps/ting': {
+      en: ['Apply Change', 'Fire Poppa', 'Use Widga', 'running_panel: toast', 'system notification', 'Settings forms stay centered'],
+      ru: ['OpenAI-совместимым API', 'Apply Change', 'Fire Poppa', 'Use Widga', 'running_panel: toast', 'системным уведомлением', 'формы Settings остаются по центру'],
+      uk: ['OpenAI-сумісним API', 'Apply Change', 'Fire Poppa', 'Use Widga', 'running_panel: toast', 'системним сповіщенням', 'форми Settings залишаються по центру'],
+    },
+    'apps/ting/support': {
+      en: ['Local Network access', 'ting-widgets check', 'one system notification', 'chatta.openAICompatible', 'Do not go back to 0.7.37'],
+      ru: ['доступ к локальной сети', 'ting-widgets check', 'одно системное уведомление', 'chatta.openAICompatible', 'Не возвращайтесь на 0.7.37'],
+      uk: ['доступ до локальної мережі', 'ting-widgets check', 'одне системне сповіщення', 'chatta.openAICompatible', 'Не повертайтеся на 0.7.37'],
+    },
+  };
+  for (const locale of locales) {
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf(`${announcement}:`);
+      const previous = page.indexOf('Ting 0.7.37:');
+      assert.ok(current >= 0 && previous > current, `${locale}: ${announcement} must come before Ting 0.7.37 on ${route}`);
+      const block = page.slice(current, previous);
+      for (const text of [...shared, ...facts[route][locale]]) {
+        assert.ok(block.includes(text), `${locale}: missing ${text} in the ${announcement} announcement on ${route}`);
+      }
+    }
+  }
+});
+
+test('Ting 0.8.0 documents micro-app completion toasts and notifications in every guide locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const cases = {
     en: {
-      version: 'Starting with Ting 0.7.38',
+      version: 'Starting with Ting 0.8.0',
       toast: 'Quick run, 3 seconds of execution or less: a confirmation toast',
       notification: 'Longer run, more than 3 seconds of execution: one notification in Notification Center',
       fallback: 'Notifications for Ting turned off, or permission not yet granted: the same toast instead',
       waits: 'Execution time leaves out the parameter panel and waiting for your answers',
     },
     ru: {
-      version: 'Начиная с Ting 0.7.38',
+      version: 'Начиная с Ting 0.8.0',
       toast: 'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение',
       notification: 'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений',
       fallback: 'Уведомления для Ting выключены или разрешение ещё не дано: вместо уведомления тот же тост',
       waits: 'Время выполнения не включает панель параметров и ожидание ваших ответов',
     },
     uk: {
-      version: 'Починаючи з Ting 0.7.38',
+      version: 'Починаючи з Ting 0.8.0',
       toast: 'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження',
       notification: 'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень',
       fallback: 'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост',
@@ -497,7 +527,7 @@ test('Ting 0.7.38 documents micro-app completion toasts and notifications in eve
   for (const locale of locales) {
     const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
     assert.ok(guide.includes('id="completion"'), `${locale}: missing the completion section`);
-    assert.ok(guide.includes('Ting 0.7.38:'), `${locale}: missing the 0.7.38 section title`);
+    assert.ok(guide.includes('Ting 0.8.0:'), `${locale}: missing the 0.8.0 section title`);
     for (const [name, text] of Object.entries(cases[locale])) {
       assert.ok(guide.includes(text), `${locale}: missing the ${name} case in the completion guide`);
     }
