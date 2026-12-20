@@ -537,6 +537,67 @@ test('Ting 0.8.0 documents micro-app completion toasts and notifications in ever
   }
 });
 
+test('Ting micro-apps guide documents kept panels after focus loss in every locale', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const cases = {
+    en: {
+      limits: 'whole seconds from 0 to 180, default 0',
+      off: 'At 0 focus loss works as before',
+      memory: 'Ting keeps that one flow in memory',
+      quiet: 'without showing a window or taking focus',
+      fields: 'typed form values, a typed answer and the selected choice stay',
+      restore: 'press the same micro-app hotkey, or the launcha hotkey',
+      noRestart: 'without restarting the run or opening launcha',
+      reset: 'the next focus loss starts a full new interval',
+      timeout: 'shows the partial output with the timeout note',
+      expiry: 'When the time runs out, or another micro-app starts, the kept flow is dropped',
+      close: 'Esc, ⌘W and the close button close the panel without keeping it',
+      approval: 'An approval panel always closes on focus loss, and the run is not approved',
+    },
+    ru: {
+      limits: 'целое число секунд от 0 до 180, по умолчанию 0',
+      off: 'При 0 потеря фокуса работает как раньше',
+      memory: 'Ting держит в памяти этот один сценарий',
+      quiet: 'не показывая окно и не забирая фокус',
+      fields: 'введённые значения формы, набранный ответ и выбранный вариант сохраняются',
+      restore: 'нажмите ту же горячую клавишу микро-приложения либо горячую клавишу launcha',
+      noRestart: 'без перезапуска и без открытия launcha',
+      reset: 'следующая потеря фокуса начинает полный новый интервал',
+      timeout: 'панель показывает частичный вывод с пометкой о таймауте',
+      expiry: 'Когда время вышло или запустилось другое микро-приложение, сохранённый сценарий сбрасывается',
+      close: 'Esc, ⌘W и кнопка закрытия закрывают панель, не сохраняя её',
+      approval: 'Панель одобрения при потере фокуса всегда закрывается, и запуск не одобряется',
+    },
+    uk: {
+      limits: 'ціле число секунд від 0 до 180, за замовчуванням 0',
+      off: 'При 0 втрата фокуса працює як раніше',
+      memory: 'Ting тримає в пам’яті цей один сценарій',
+      quiet: 'не показуючи вікно й не забираючи фокус',
+      fields: 'введені значення форми, набрана відповідь і вибраний варіант зберігаються',
+      restore: 'натисніть ту саму гарячу клавішу мікрозастосунку або гарячу клавішу launcha',
+      noRestart: 'без перезапуску й без відкриття launcha',
+      reset: 'наступна втрата фокуса починає повний новий інтервал',
+      timeout: 'панель показує частковий вивід із позначкою про таймаут',
+      expiry: 'Коли час минув або запустився інший мікрозастосунок, збережений сценарій скидається',
+      close: 'Esc, ⌘W і кнопка закриття закривають панель, не зберігаючи її',
+      approval: 'Панель схвалення при втраті фокуса завжди закривається, і запуск не схвалюється',
+    },
+  };
+  for (const locale of locales) {
+    const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
+    assert.ok(guide.includes('id="keep-panels"'), `${locale}: missing the kept panels section`);
+    for (const text of ['Settings › Micro-apps › Result panel and limits › Keep panel after focus loss', 'microApps.keepPanelsFor', 'timeout']) {
+      assert.ok(guide.includes(text), `${locale}: missing ${text} in the kept panels guide`);
+    }
+    for (const [name, text] of Object.entries(cases[locale])) {
+      assert.ok(guide.includes(text), `${locale}: missing the ${name} rule in the kept panels guide`);
+    }
+    const section = guide.slice(guide.indexOf('id="keep-panels"'), guide.indexOf('id="clipboard-history"'));
+    assert.ok(section.length > 0, `${locale}: kept panels section is not before Clipbawd history`);
+    assert.doesNotMatch(section, /Ting \d+\.\d+/, `${locale}: kept panels section must not announce a release`);
+  }
+});
+
 test('Ting 0.7.37 announces Switch Window and window layouts in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const oldFaq = {
