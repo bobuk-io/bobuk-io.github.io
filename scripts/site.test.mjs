@@ -560,7 +560,7 @@ test('Ting micro-apps guide documents kept panels after focus loss in every loca
       memory: 'Ting держит в памяти этот один сценарий',
       quiet: 'не показывая окно и не забирая фокус',
       fields: 'введённые значения формы, набранный ответ и выбранный вариант сохраняются',
-      restore: 'нажмите ту же горячую клавишу микро-приложения либо горячую клавишу launcha',
+      restore: 'нажмите ту же горячую клавишу микро-приложения либо вызовите launcha',
       noRestart: 'без перезапуска и без открытия launcha',
       reset: 'следующая потеря фокуса начинает полный новый интервал',
       timeout: 'панель показывает частичный вывод с пометкой о таймауте',
@@ -574,7 +574,7 @@ test('Ting micro-apps guide documents kept panels after focus loss in every loca
       memory: 'Ting тримає в пам’яті цей один сценарій',
       quiet: 'не показуючи вікно й не забираючи фокус',
       fields: 'введені значення форми, набрана відповідь і вибраний варіант зберігаються',
-      restore: 'натисніть ту саму гарячу клавішу мікрозастосунку або гарячу клавішу launcha',
+      restore: 'натисніть ту саму гарячу клавішу мікрозастосунку або викличте launcha',
       noRestart: 'без перезапуску й без відкриття launcha',
       reset: 'наступна втрата фокуса починає повний новий інтервал',
       timeout: 'панель показує частковий вивід із позначкою про таймаут',
@@ -595,6 +595,11 @@ test('Ting micro-apps guide documents kept panels after focus loss in every loca
     const section = guide.slice(guide.indexOf('id="keep-panels"'), guide.indexOf('id="clipboard-history"'));
     assert.ok(section.length > 0, `${locale}: kept panels section is not before Clipbawd history`);
     assert.doesNotMatch(section, /Ting \d+\.\d+/, `${locale}: kept panels section must not announce a release`);
+    if (locale !== 'en') {
+      const leaderTerm = { ru: { wrong: /лидер/i, right: 'ведущ' }, uk: { wrong: /лідер/i, right: 'початков' } }[locale];
+      assert.doesNotMatch(guide, leaderTerm.wrong, `${locale}: the micro-apps guide must call the leader key by the site term`);
+      assert.ok(section.includes(leaderTerm.right), `${locale}: kept panels section must name the leader key «${leaderTerm.right}…»`);
+    }
   }
 });
 
