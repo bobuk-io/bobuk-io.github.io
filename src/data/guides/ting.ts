@@ -276,6 +276,20 @@ const guides: Record<Locale, Guide> = {
         ] },
         'Execution time leaves out the parameter panel and waiting for your answers to `ask` and `choose`, with either Running panel setting. A cancelled run shows nothing. Errors stay in their panels; “Not pasted. The result is on the clipboard.” is a warning toast that stays 6 seconds, and the result stays on the clipboard.',
       ] },
+      { id: 'keep-panels', title: 'Keep a panel after focus loss', blocks: [
+        'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss sets how long a micro-app panel stays alive after you click elsewhere. In the config file it is `microApps.keepPanelsFor`: whole seconds from 0 to 180, default 0; values outside the range are clamped. The stepper moves in 5-second steps and shows Off at 0.',
+        'At 0 focus loss works as before: a form, question or result panel closes, and a running micro-app keeps running and brings its result to the front.',
+        'Above 0 the Running, result, form and question panels hide instead, and Ting keeps that one flow in memory:',
+        { list: [
+          'The run goes on and keeps collecting its output. A question or the result arrives without showing a window or taking focus.',
+          'The result, typed form values, a typed answer and the selected choice stay as they were.',
+          'To return, press the same micro-app hotkey, or the launcha hotkey, the leader double tap or Open launcha: the kept panel shows again as it is now, without restarting the run or opening launcha.',
+          'The countdown stops when the panel returns; the next focus loss starts a full new interval.',
+          'The micro-app’s own `timeout` still stops the run; its panel then shows the partial output with the timeout note.',
+          'When the time runs out, or another micro-app starts, the kept flow is dropped: its run stops and an open question is cancelled.',
+        ] },
+        'Esc, ⌘W and the close button close the panel without keeping it. An approval panel always closes on focus loss, and the run is not approved. A result that goes only to the clipboard or the app is delivered as before and ends the kept flow. Kept panels are never saved to disk.',
+      ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: Clipbawd history', blocks: [
         'Use ${clipboard[-1]} for the newest entry, ${clipboard[-2]} for the preceding entry and ${clipboard[-3]} for the third newest. Only negative integers are accepted. Use the full ${clipboard[-1]} syntax, not $clipboard[-1].',
         'Starting with Ting 0.7.17, Settings has searchable sidebar navigation. Micro-app errors, the folder, Copy Agent Prompt and Accessibility move to Settings › Micro-apps; the menu command moves to Tools › Copy Agent Prompt. Clipbawd gains opt-in history between launches, with defaults of 100 entries, 50 MiB and 30 days. History snapshots can include videos; video entries fail explicitly in text templates, like images.',
@@ -437,6 +451,20 @@ const guides: Record<Locale, Guide> = {
         ] },
         'Время выполнения не включает панель параметров и ожидание ваших ответов в `ask` и `choose`, при любой настройке Running panel. Отменённый запуск ничего не показывает. Ошибки остаются в своих панелях; «Not pasted. The result is on the clipboard.» — тост-предупреждение на 6 секунд, а результат остаётся в буфере обмена.',
       ] },
+      { id: 'keep-panels', title: 'Панель после потери фокуса', blocks: [
+        'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задаёт, сколько панель микро-приложения живёт после щелчка в другом месте. В файле настроек это `microApps.keepPanelsFor`: целое число секунд от 0 до 180, по умолчанию 0; значения вне диапазона приводятся к границе. Переключатель меняет значение шагами по 5 секунд и при 0 показывает Off.',
+        'При 0 потеря фокуса работает как раньше: панель формы, вопроса или результата закрывается, а запущенное микро-приложение продолжает работу и выводит результат на передний план.',
+        'Больше 0 — панели Running, результата, формы и вопроса вместо этого скрываются, и Ting держит в памяти этот один сценарий:',
+        { list: [
+          'Запуск продолжается и копит вывод. Вопрос или результат приходит, не показывая окно и не забирая фокус.',
+          'Результат, введённые значения формы, набранный ответ и выбранный вариант сохраняются.',
+          'Чтобы вернуться, нажмите ту же горячую клавишу микро-приложения либо горячую клавишу launcha, двойное нажатие лидера или Open launcha: сохранённая панель снова появится в текущем состоянии, без перезапуска и без открытия launcha.',
+          'Когда панель возвращается, отсчёт останавливается; следующая потеря фокуса начинает полный новый интервал.',
+          'Собственный `timeout` микро-приложения по-прежнему останавливает запуск; тогда панель показывает частичный вывод с пометкой о таймауте.',
+          'Когда время вышло или запустилось другое микро-приложение, сохранённый сценарий сбрасывается: запуск останавливается, а открытый вопрос отменяется.',
+        ] },
+        'Esc, ⌘W и кнопка закрытия закрывают панель, не сохраняя её. Панель одобрения при потере фокуса всегда закрывается, и запуск не одобряется. Результат, который идёт только в буфер обмена или в приложение, доставляется как раньше и завершает сохранённый сценарий. Сохранённые панели никогда не записываются на диск.',
+      ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: история Clipbawd', blocks: [
         'Используйте ${clipboard[-1]} для последней записи, ${clipboard[-2]} для предыдущей и ${clipboard[-3]} для третьей с конца. Допустимы только отрицательные целые числа. Нужна полная запись ${clipboard[-1]}, а не $clipboard[-1].',
         'Начиная с Ting 0.7.17 в Settings есть боковая навигация и поиск. Ошибки микро-приложений, папка, Copy Agent Prompt и универсальный доступ перенесены в Settings › Micro-apps; команда меню — в Tools › Copy Agent Prompt. Clipbawd может хранить историю между запусками по желанию: по умолчанию 100 записей, 50 MiB и 30 дней. Снимки истории могут содержать видео; текстовые шаблоны явно отклоняют такие записи, как и изображения.',
@@ -597,6 +625,20 @@ const guides: Record<Locale, Guide> = {
           'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост. Дозволу на сповіщення Ting заради цього ніколи не запитує.',
         ] },
         'Час виконання не включає панель параметрів і очікування ваших відповідей в `ask` та `choose`, за будь-якого налаштування Running panel. Скасований запуск нічого не показує. Помилки лишаються у своїх панелях; «Not pasted. The result is on the clipboard.» — тост-попередження на 6 секунд, а результат лишається в буфері обміну.',
+      ] },
+      { id: 'keep-panels', title: 'Панель після втрати фокуса', blocks: [
+        'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задає, скільки панель мікрозастосунку живе після клацання деінде. У файлі налаштувань це `microApps.keepPanelsFor`: ціле число секунд від 0 до 180, за замовчуванням 0; значення поза діапазоном зводяться до межі. Перемикач змінює значення кроками по 5 секунд і при 0 показує Off.',
+        'При 0 втрата фокуса працює як раніше: панель форми, запитання чи результату закривається, а запущений мікрозастосунок продовжує роботу й виводить результат на передній план.',
+        'Більше 0 — панелі Running, результату, форми й запитання натомість ховаються, і Ting тримає в пам’яті цей один сценарій:',
+        { list: [
+          'Запуск триває й накопичує вивід. Запитання чи результат приходить, не показуючи вікно й не забираючи фокус.',
+          'Результат, введені значення форми, набрана відповідь і вибраний варіант зберігаються.',
+          'Щоб повернутися, натисніть ту саму гарячу клавішу мікрозастосунку або гарячу клавішу launcha, подвійне натискання лідера чи Open launcha: збережена панель знову з’явиться в поточному стані, без перезапуску й без відкриття launcha.',
+          'Коли панель повертається, відлік зупиняється; наступна втрата фокуса починає повний новий інтервал.',
+          'Власний `timeout` мікрозастосунку й надалі зупиняє запуск; тоді панель показує частковий вивід із позначкою про таймаут.',
+          'Коли час минув або запустився інший мікрозастосунок, збережений сценарій скидається: запуск зупиняється, а відкрите запитання скасовується.',
+        ] },
+        'Esc, ⌘W і кнопка закриття закривають панель, не зберігаючи її. Панель схвалення при втраті фокуса завжди закривається, і запуск не схвалюється. Результат, що йде лише в буфер обміну чи в застосунок, доставляється як раніше й завершує збережений сценарій. Збережені панелі ніколи не записуються на диск.',
       ] },
       { id: 'clipboard-history', title: 'Ting 0.7.6: історія Clipbawd', blocks: [
         'Використовуйте ${clipboard[-1]} для найновішого запису, ${clipboard[-2]} для попереднього та ${clipboard[-3]} для третього з кінця. Дозволені лише від’ємні цілі числа. Потрібен повний запис ${clipboard[-1]}, а не $clipboard[-1].',
