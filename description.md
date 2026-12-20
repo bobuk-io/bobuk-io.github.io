@@ -1,0 +1,1 @@
+lowkey and HAScS install with Homebrew (bobuk-io/tap/lowkey, bobuk-io/tap/hascs) in en, ru and uk
