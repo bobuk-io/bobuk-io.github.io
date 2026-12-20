@@ -1,0 +1,8 @@
+format = 1
+name = "cm/keeppanels-02"
+author = "CM"
+created = "2026-12-20T04:07:00Z"
+base = "18009f953b46d02cf812ec28962ba7ad35e0194f"
+status = "open"
+head = "dca5bf9ab59ddd6c5abbd31816169537ab5b3a22"
+external_id = "keeppanels#02"
