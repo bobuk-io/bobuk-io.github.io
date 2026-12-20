@@ -21,7 +21,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Stay in this profile', text: 'Command-Shift-L opens a URL or alias in the exact current window and profile, including sign-in windows. Later links follow the normal policy. Some identity providers still block embedded browsers.' },
       { title: 'A place in your workflow', text: 'Use lowkey://alias/open and lowkey://alias/toggle from launchers such as Ting. Hide a site without closing its page. Tint follows the page color; Page, System, Light and Dark modes and custom palettes remain available.' },
     ],
-    installNote: 'Recent releases add full-document PDF export from the page menu and lowkeyctl save-pdf, plus page-colored window strips in Tint mode. Download the universal ZIP for Apple Silicon and Intel. No automatic updater or Homebrew cask.',
+    installNote: 'Recent releases add full-document PDF export from the page menu and lowkeyctl save-pdf, plus page-colored window strips in Tint mode. Download the universal ZIP for Apple Silicon and Intel. No automatic updater. With Homebrew: brew install --cask bobuk-io/tap/lowkey.',
     steps: [
       { title: 'Download and install', text: 'Download the universal ZIP from GitHub Releases, unzip it and move lowkey.app to /Applications. Official releases are Developer ID signed, notarized and stapled, with SHA-256 checksums.' },
       { title: 'Add your sites', text: 'Open lowkey, press Command-comma and add an alias, optional title and start URL in Settings. Each site gets its own profile. Command-L opens the alias or an address.' },
@@ -72,7 +72,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Остаться в этом профиле', text: 'Command-Shift-L открывает адрес или алиас в текущем окне и том же профиле, в том числе в окне авторизации. Последующие ссылки подчиняются обычным правилам. Некоторые провайдеры всё равно блокируют встроенные браузеры.' },
       { title: 'В вашем рабочем процессе', text: 'Вызывайте lowkey://alias/open и lowkey://alias/toggle из лаунчера, например Ting. Скрывайте сайт, не закрывая страницу. Tint подстраивается под цвет страницы; доступны также Page, System, Light, Dark и свои палитры.' },
     ],
-    installNote: 'Недавние версии сохраняют весь документ в PDF через меню страницы и lowkeyctl save-pdf. Режим Tint окрашивает полосу окна в цвет страницы. Скачайте универсальный ZIP для Apple Silicon и Intel. Автообновления и Homebrew cask нет.',
+    installNote: 'Недавние версии сохраняют весь документ в PDF через меню страницы и lowkeyctl save-pdf. Режим Tint окрашивает полосу окна в цвет страницы. Скачайте универсальный ZIP для Apple Silicon и Intel. Автообновления нет. Через Homebrew: brew install --cask bobuk-io/tap/lowkey.',
     steps: [
       { title: 'Скачайте и установите', text: 'Скачайте универсальный ZIP из GitHub Releases, распакуйте и перенесите lowkey.app в /Applications. Официальные сборки подписаны Developer ID, нотарифицированы Apple и содержат stapled-билет. В релизе есть SHA-256.' },
       { title: 'Добавьте сайты', text: 'Откройте lowkey и нажмите Command-запятая. В Settings задайте алиас, необязательное название и начальный адрес. Каждый сайт получит свой профиль. Command-L открывает алиас или адрес.' },
@@ -123,7 +123,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Залишитися в цьому профілі', text: 'Command-Shift-L відкриває адресу або аліас у поточному вікні та тому самому профілі, зокрема у вікні авторизації. Подальші посилання дотримуються звичайних правил. Деякі провайдери все одно блокують вбудовані браузери.' },
       { title: 'У вашому робочому процесі', text: 'Викликайте lowkey://alias/open і lowkey://alias/toggle з лаунчера, наприклад Ting. Приховуйте сайт, не закриваючи сторінку. Tint підлаштовується під колір сторінки; доступні також Page, System, Light, Dark і власні палітри.' },
     ],
-    installNote: 'Нещодавні версії зберігають увесь документ у PDF через меню сторінки та lowkeyctl save-pdf. Режим Tint забарвлює смугу вікна в колір сторінки. Завантажте універсальний ZIP для Apple Silicon та Intel. Автооновлення й Homebrew cask немає.',
+    installNote: 'Нещодавні версії зберігають увесь документ у PDF через меню сторінки та lowkeyctl save-pdf. Режим Tint забарвлює смугу вікна в колір сторінки. Завантажте універсальний ZIP для Apple Silicon та Intel. Автооновлення немає. Через Homebrew: brew install --cask bobuk-io/tap/lowkey.',
     steps: [
       { title: 'Завантажте та встановіть', text: 'Завантажте універсальний ZIP із GitHub Releases, розпакуйте й перенесіть lowkey.app до /Applications. Офіційні збірки підписані Developer ID, нотаризовані Apple та мають stapled-квиток. Реліз містить SHA-256.' },
       { title: 'Додайте сайти', text: 'Відкрийте lowkey та натисніть Command-кома. У Settings задайте аліас, необов’язкову назву й початкову адресу. Кожен сайт отримає власний профіль. Command-L відкриває аліас або адресу.' },

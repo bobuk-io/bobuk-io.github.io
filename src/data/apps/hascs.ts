@@ -18,7 +18,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Your order, remembered', text: 'Drag scenes or use Shift + arrow keys to reorder them. Saved numbers stay stable across restarts.' },
       { title: 'Keychain, not a text file', text: 'Your Home Assistant URL and token are stored in macOS Keychain. The app supports English, Ukrainian, and Russian.' },
     ],
-    installNote: 'Requires a configured Home Assistant instance and a long-lived access token. Up to nine scenes. Scene activation affects real devices.',
+    installNote: 'Requires a configured Home Assistant instance and a long-lived access token. Up to nine scenes. Scene activation affects real devices. With Homebrew: brew install --cask bobuk-io/tap/hascs.',
     steps: [
       { title: 'Download and install', text: 'Open the latest GitHub release, download the universal ZIP, unzip it, and move HAScS.app to /Applications. Official releases include a SHA-256 checksum.' },
       { title: 'Connect Home Assistant', text: 'Open HAScS, right-click the house icon, and choose Settings. Enter your Home Assistant URL and long-lived access token. Prefer HTTPS and a dedicated non-administrator HA user.' },
@@ -63,7 +63,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Ваш порядок сохраняется', text: 'Перетаскивайте сцены или используйте Shift + стрелки. Сохранённые номера стабильны после перезапуска.' },
       { title: 'Keychain, а не текстовый файл', text: 'URL и токен Home Assistant хранятся в Связке ключей macOS. Интерфейс поддерживает английский, украинский и русский.' },
     ],
-    installNote: 'Нужен настроенный Home Assistant и долгоживущий токен доступа. Доступно до девяти сцен. Запуск сцен влияет на реальные устройства.',
+    installNote: 'Нужен настроенный Home Assistant и долгоживущий токен доступа. Доступно до девяти сцен. Запуск сцен влияет на реальные устройства. Через Homebrew: brew install --cask bobuk-io/tap/hascs.',
     steps: [
       { title: 'Скачайте и установите', text: 'Откройте последний релиз на GitHub, скачайте универсальный ZIP, распакуйте и перенесите HAScS.app в /Applications. К официальным релизам прилагается контрольная сумма SHA-256.' },
       { title: 'Подключите Home Assistant', text: 'Откройте HAScS, нажмите правой кнопкой на значок дома и выберите Settings. Укажите URL Home Assistant и долгоживущий токен. Предпочтительны HTTPS и отдельный HA-пользователь без прав администратора.' },
@@ -108,7 +108,7 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Ваш порядок зберігається', text: 'Перетягуйте сцени або використовуйте Shift + стрілки. Збережені номери стабільні після перезапуску.' },
       { title: 'Keychain, а не текстовий файл', text: 'URL і токен Home Assistant зберігаються у В’язці ключів macOS. Інтерфейс підтримує англійську, українську та російську.' },
     ],
-    installNote: 'Потрібен налаштований Home Assistant і довгостроковий токен доступу. Доступно до дев’яти сцен. Запуск сцен впливає на справжні пристрої.',
+    installNote: 'Потрібен налаштований Home Assistant і довгостроковий токен доступу. Доступно до дев’яти сцен. Запуск сцен впливає на справжні пристрої. Через Homebrew: brew install --cask bobuk-io/tap/hascs.',
     steps: [
       { title: 'Завантажте та встановіть', text: 'Відкрийте останній реліз на GitHub, завантажте універсальний ZIP, розпакуйте та перенесіть HAScS.app у /Applications. Офіційні релізи мають контрольну суму SHA-256.' },
       { title: 'Підключіть Home Assistant', text: 'Відкрийте HAScS, натисніть правою кнопкою значок будинку та виберіть Settings. Укажіть URL Home Assistant і довгостроковий токен. Бажано використовувати HTTPS та окремого HA-користувача без прав адміністратора.' },
