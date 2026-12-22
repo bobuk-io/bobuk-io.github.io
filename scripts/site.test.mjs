@@ -469,6 +469,36 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.9.0 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const facts = {
+    'apps/ting': {
+      en: ['Quit Apps', 'Kill Process', 'Use Lingva', 'multiple: true', '180 seconds', 'Pavel Alay and lmn451'],
+      ru: ['Quit Apps', 'Kill Process', 'Use Lingva', 'multiple: true', '180 секунд', 'Pavel Alay и lmn451'],
+      uk: ['Quit Apps', 'Kill Process', 'Use Lingva', 'multiple: true', '180 секунд', 'Pavel Alay і lmn451'],
+    },
+    'apps/ting/support': {
+      en: ['Command-Return', 'microApps.keepPanelsFor', 'Do not go back to 0.8.0'],
+      ru: ['Command-Return', 'microApps.keepPanelsFor', 'Не возвращайтесь на 0.8.0'],
+      uk: ['Command-Return', 'microApps.keepPanelsFor', 'Не повертайтеся на 0.8.0'],
+    },
+  };
+  for (const locale of locales) {
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf('Ting 0.9.0:');
+      const previous = page.indexOf('Ting 0.8.0:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.9.0 must come before Ting 0.8.0 on ${route}`);
+      const block = page.slice(current, previous);
+      for (const text of ['App Gallery', 'Lingva', ...facts[route][locale]]) {
+        assert.ok(block.includes(text), `${locale}: missing ${text} in the Ting 0.9.0 announcement on ${route}`);
+      }
+    }
+    const privacy = await html(pathFor(locale, 'apps/ting/privacy'));
+    assert.ok(privacy.includes('Lingva') && privacy.includes('DeepL'), `${locale}: missing Lingva on the privacy page`);
+  }
+});
+
 test('Ting 0.8.0 announcement leads the app and support pages', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const announcement = 'Ting 0.8.0';
