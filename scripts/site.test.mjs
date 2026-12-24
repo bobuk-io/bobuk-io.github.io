@@ -1400,3 +1400,79 @@ test('Ting search retention', async () => {
     assert.ok(privacyPage.includes(service), `${locale}: translation service disclosure`);
   }
 });
+
+test('Ting Chatta history', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const facts = {
+    en: {
+      since: 'versions after 0.9.1', question: 'Does Chatta keep my conversations?', support: 'Chatta: saved conversations', privacy: 'Chatta history',
+      page: ['Each conversation is separate and saved on this Mac', 'after a restart Chatta reopens the last one', 'searches their titles, questions and answers',
+        '⌘N starts a new chat and keeps the previous one', 'Deletion asks first and cannot be undone', 'Opening or searching a chat sends nothing',
+        'its earlier messages go to the agent or API provider with your question', 'other chats are never included',
+        'asks before it sends an earlier conversation to another agent or API address'],
+      help: ['After a restart Chatta reopens the last chat', 'finds text in titles, questions and answers', 'Delete… asks first, then removes only that chat',
+        'The text received so far stays in its own chat, marked Interrupted', 'Attachments are not saved, only their names',
+        'agrees to send its earlier messages with your next question', 'Another model at the same address does not ask',
+        'prompts you sent since Ting started, not whole conversations', 'Configure Ting and the chatta: steps of micro-apps are not saved'],
+      data: ['the names of attachments', 'Ting does not save the contents of attachments, your API key, reasoning, tool calls or tool approvals', 'Only your user can read the files; they are not encrypted, and your backups include them',
+        'Opening or searching a chat sends nothing', 'an API address gets them with every request, a local ACP agent once', 'Other chats are never included',
+        'Chatta asks for your confirmation first; if you refuse, nothing of that chat is sent', 'may keep its own copy',
+        'removes the file of that chat. It cannot be undone', 'a backup can still hold a deleted chat',
+        'Configure Ting and the chatta: steps of micro-apps are separate', 'Prompt recall with ↑ and ↓ is separate too', 'in memory until you quit Ting'],
+      removal: 'saved Chatta conversations',
+    },
+    ru: {
+      since: 'версиях новее 0.9.1', question: 'Сохраняет ли Chatta мои чаты?', support: 'Chatta: сохранённые чаты', privacy: 'История Chatta',
+      page: ['Каждый чат — отдельный и сохраняется на этом Mac', 'после перезапуска Chatta снова открывает последний', 'ищет по названиям, вопросам и ответам',
+        '⌘N начинает новый чат и сохраняет предыдущий', 'Перед удалением Ting просит подтверждения; отменить удаление нельзя', 'Когда вы открываете чат или ищете в чатах, ничего не отправляется',
+        'его прежние сообщения уходят агенту или API-провайдеру вместе с вашим вопросом', 'другие чаты туда никогда не попадают',
+        'Прежде чем отправить старый чат другому агенту или на другой адрес API, Chatta спрашивает'],
+      help: ['После перезапуска Chatta снова открывает последний чат', 'находит текст в названиях, вопросах и ответах', 'Delete… сначала просит подтверждения, затем удаляет только этот чат',
+        'Уже полученный текст останется в своём чате с пометкой Interrupted', 'Вложения не сохраняются, только их имена',
+        'разрешает отправить прежние сообщения вместе со следующим вопросом', 'О другой модели на том же адресе Chatta не спрашивает',
+        'запросы, отправленные после запуска Ting, а не целые чаты', 'Configure Ting и шаги chatta: в микро-приложениях в историю чатов не сохраняются'],
+      data: ['имена вложений', 'Содержимое вложений, ваш ключ API, рассуждения модели, вызовы инструментов и разрешения на них Ting не сохраняет', 'Читать файлы может только ваша учётная запись; они не зашифрованы и попадают в ваши резервные копии',
+        'Когда вы открываете чат или ищете в чатах, ничего не отправляется', 'на адрес API — с каждым запросом, локальному ACP-агенту — один раз', 'Другие чаты туда никогда не попадают',
+        'Chatta сначала просит подтверждения; если вы откажетесь, из этого чата ничего не отправится', 'может хранить свою копию',
+        'удаляет файл этого чата. Отменить это нельзя', 'в резервной копии удалённый чат может остаться',
+        'Configure Ting и шаги chatta: в микро-приложениях работают отдельно', 'История запросов по ↑ и ↓ — тоже отдельная', 'остаются в памяти, пока вы не закроете Ting'],
+      removal: 'сохранённых чатов Chatta',
+    },
+    uk: {
+      since: 'версіях, новіших за 0.9.1', question: 'Чи зберігає Chatta мої чати?', support: 'Chatta: збережені чати', privacy: 'Історія Chatta',
+      page: ['Кожен чат — окремий і зберігається на цьому Mac', 'після перезапуску Chatta знову відкриває останній', 'шукає в назвах, запитаннях і відповідях',
+        '⌘N починає новий чат і зберігає попередній', 'Перед видаленням Ting просить підтвердження; скасувати видалення не можна', 'Коли ви відкриваєте чат або шукаєте в чатах, нічого не надсилається',
+        'його попередні повідомлення надсилаються агенту або API-провайдеру разом із вашим запитанням', 'інші чати туди ніколи не потрапляють',
+        'Перш ніж надіслати старий чат іншому агенту або на іншу адресу API, Chatta запитує'],
+      help: ['Після перезапуску Chatta знову відкриває останній чат', 'знаходить текст у назвах, запитаннях і відповідях', 'Delete… спочатку просить підтвердження, а потім видаляє лише цей чат',
+        'Уже отриманий текст залишиться у своєму чаті з позначкою Interrupted', 'Вкладення не зберігаються, лише їхні імена',
+        'дозволяє надіслати попередні повідомлення разом із наступним запитанням', 'Про іншу модель на тій самій адресі Chatta не запитує',
+        'запити, надіслані після запуску Ting, а не цілі чати', 'Configure Ting і кроки chatta: у мікрозастосунках до історії чатів не зберігаються'],
+      data: ['імена вкладень', 'Вміст вкладень, ваш ключ API, міркування моделі, виклики інструментів і дозволи на них Ting не зберігає', 'Читати файли може лише ваш обліковий запис; вони не зашифровані й потрапляють до ваших резервних копій',
+        'Коли ви відкриваєте чат або шукаєте в чатах, нічого не надсилається', 'на адресу API — з кожним запитом, локальному ACP-агенту — один раз', 'Інші чати туди ніколи не потрапляють',
+        'Chatta спершу просить підтвердження; якщо ви відмовитеся, з цього чату нічого не надішлеться', 'може зберігати власну копію',
+        'видаляє файл цього чату. Скасувати це не можна', 'в резервній копії видалений чат може залишитися',
+        'Configure Ting і кроки chatta: у мікрозастосунках працюють окремо', 'Історія запитів за ↑ і ↓ — теж окрема', 'залишаються в пам’яті, доки ви не закриєте Ting'],
+      removal: 'збережених чатів Chatta',
+    },
+  };
+  // The control names of the app are English in every locale.
+  const controls = ['⌃⌘S', '⌘N', 'Rename…', 'Delete…'];
+  const prompts = ['Stay', 'Stop and Switch', 'Interrupted', 'Continue with …', 'Use …', 'Don’t Send, New Chat'];
+  for (const locale of locales) {
+    const { since, question, support, privacy, page, help, data, removal } = facts[locale];
+    const parts = [
+      ['apps/ting', question, '</details>', [...controls, ...page]],
+      ['apps/ting/support', support, '</section>', [...controls, ...prompts, ...help]],
+      ['apps/ting/privacy', privacy, '</section>', ['~/Library/Application Support/Ting/chatta-history/', 'Delete…', ...data]],
+    ];
+    for (const [route, heading, end, texts] of parts) {
+      const source = await html(pathFor(locale, route));
+      const start = source.indexOf(heading);
+      assert.ok(start >= 0, `${locale} ${route}: ${heading}`);
+      const block = source.slice(start, source.indexOf(end, start));
+      for (const text of [since, ...texts]) assert.ok(block.includes(text), `${locale} ${route}: ${text}`);
+      if (route !== 'apps/ting') assert.ok(source.includes(removal), `${locale} ${route}: ${removal}`);
+    }
+  }
+});
