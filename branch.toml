@@ -1,0 +1,8 @@
+format = 1
+name = "cm/keepqueries-02"
+author = "CM"
+created = "2026-12-24T05:06:20Z"
+base = "59a4244107faac48c65b4deca71315a792f7ae7a"
+status = "open"
+head = "f077391e1181de1cdbb3a71e25fdf5d121f8223b"
+external_id = "keepqueries#02"
