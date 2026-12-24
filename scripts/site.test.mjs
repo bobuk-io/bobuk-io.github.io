@@ -470,6 +470,29 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.9.2 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const facts = {
+    'apps/ting': ['Scratchpad', 'Chatta', '~/.config/ting/scratchpad.md', 'Reverse'],
+    'apps/ting/support': ['other version', 'UTF-8', '~/.config/ting/scratchpad.md'],
+    'apps/ting/privacy': ['~/.config/ting/scratchpad.md'],
+  };
+  for (const locale of locales) {
+    for (const [route, texts] of Object.entries(facts)) {
+      const page = await html(pathFor(locale, route));
+      if (route.endsWith('privacy')) {
+        for (const text of texts) assert.ok(page.includes(text), `${locale}: missing ${text} on ${route}`);
+        continue;
+      }
+      const current = page.indexOf('Ting 0.9.2:');
+      const previous = page.indexOf('Ting 0.9.1:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.9.2 must come before Ting 0.9.1 on ${route}`);
+      const block = page.slice(current, previous);
+      for (const text of texts) assert.ok(block.includes(text), `${locale}: missing ${text} in the Ting 0.9.2 announcement on ${route}`);
+    }
+  }
+});
+
 test('Ting 0.9.1 announcement leads the app and support pages', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const facts = {
@@ -1405,7 +1428,7 @@ test('Ting Chatta history', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const facts = {
     en: {
-      since: 'versions after 0.9.1', question: 'Does Chatta keep my conversations?', support: 'Chatta: saved conversations', privacy: 'Chatta history',
+      since: 'tarting with 0.9.2', question: 'Does Chatta keep my conversations?', support: 'Chatta: saved conversations', privacy: 'Chatta history',
       page: ['Each conversation is separate and saved on this Mac', 'after a restart Chatta reopens the last one', 'searches their titles, questions and answers',
         '⌘N starts a new chat and keeps the previous one', 'Deletion asks first and cannot be undone', 'Opening or searching a chat sends nothing',
         'its earlier messages go to the agent or API provider with your question', 'other chats are never included',
@@ -1422,7 +1445,7 @@ test('Ting Chatta history', async () => {
       removal: 'saved Chatta conversations',
     },
     ru: {
-      since: 'версиях новее 0.9.1', question: 'Сохраняет ли Chatta мои чаты?', support: 'Chatta: сохранённые чаты', privacy: 'История Chatta',
+      since: 'ачиная с версии 0.9.2', question: 'Сохраняет ли Chatta мои чаты?', support: 'Chatta: сохранённые чаты', privacy: 'История Chatta',
       page: ['Каждый чат — отдельный и сохраняется на этом Mac', 'после перезапуска Chatta снова открывает последний', 'ищет по названиям, вопросам и ответам',
         '⌘N начинает новый чат и сохраняет предыдущий', 'Перед удалением Ting просит подтверждения; отменить удаление нельзя', 'Когда вы открываете чат или ищете в чатах, ничего не отправляется',
         'его прежние сообщения уходят агенту или API-провайдеру вместе с вашим вопросом', 'другие чаты туда никогда не попадают',
@@ -1439,7 +1462,7 @@ test('Ting Chatta history', async () => {
       removal: 'сохранённых чатов Chatta',
     },
     uk: {
-      since: 'версіях, новіших за 0.9.1', question: 'Чи зберігає Chatta мої чати?', support: 'Chatta: збережені чати', privacy: 'Історія Chatta',
+      since: 'очинаючи з версії 0.9.2', question: 'Чи зберігає Chatta мої чати?', support: 'Chatta: збережені чати', privacy: 'Історія Chatta',
       page: ['Кожен чат — окремий і зберігається на цьому Mac', 'після перезапуску Chatta знову відкриває останній', 'шукає в назвах, запитаннях і відповідях',
         '⌘N починає новий чат і зберігає попередній', 'Перед видаленням Ting просить підтвердження; скасувати видалення не можна', 'Коли ви відкриваєте чат або шукаєте в чатах, нічого не надсилається',
         'його попередні повідомлення надсилаються агенту або API-провайдеру разом із вашим запитанням', 'інші чати туди ніколи не потрапляють',
