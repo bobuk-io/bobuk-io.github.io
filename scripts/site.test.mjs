@@ -1274,3 +1274,55 @@ test('app pages show the four newest updates and keep the rest under All updates
     assert.equal(hidden, total > 4, `${locale} ${app.slug}: All updates only for long histories`);
   }
 });
+
+test('Ting search retention', async () => {
+  const facts = {
+    en: {
+      question: 'Can Ting keep my search after a panel closes?', section: 'Searches kept after closing',
+      both: ['launcha, Lingva, Emojja and Clipbawd', 'is Off by default and allows up to 180 seconds', 'in memory only', 'versions after 0.9.0',
+        'Esc, ⌘W, Close and using a result clear that panel’s search at once; a wake or an unlock clears all four',
+        'With the setting Off, Lingva clears its text and translation as soon as it closes', 'Esc always clears them'],
+      page: ['Each panel keeps its own search', 'you click elsewhere, press its hotkey or the leader, or switch to another Ting panel', 'before the time runs out', 'after that the panel opens empty'],
+      privacy: ['each keep their own search', 'a click elsewhere, the panel’s hotkey, the leader or a switch to another Ting panel keeps the search until the time runs out', 'never written to disk',
+        'Clipbawd’s clipboard history has its own storage settings', 'does not change what Lingva sends to DeepL or Google', 'by default clears them when you open Lingva 15 minutes or more later'],
+      service: 'With DeepL or Google it sends the text in its field to that service after each pause in typing',
+    },
+    ru: {
+      question: 'Может ли Ting сохранить поиск после закрытия панели?', section: 'Поиск, сохранённый после закрытия',
+      both: ['launcha, Lingva, Emojja и Clipbawd', 'выключена (Off), максимум — 180 секунд', 'только в памяти', 'версиях новее 0.9.0',
+        'Esc, ⌘W, Close и использование результата сразу стирают поиск этой панели, а выход Mac из сна или разблокировка — поиск всех четырёх',
+        'Если настройка выключена, Lingva стирает текст и перевод сразу при закрытии', 'Esc стирает их всегда'],
+      page: ['Каждая панель хранит свой поиск отдельно', 'щелчка в другом месте, своей горячей клавиши, ведущей клавиши или перехода в другую панель Ting', 'пока время не вышло', 'Когда время вышло, панель открывается пустой'],
+      privacy: ['каждая панель — отдельно', 'при щелчке в другом месте, нажатии горячей клавиши панели или ведущей клавиши и при переходе в другую панель Ting поиск сохраняется, пока не выйдет время', 'никогда не записывается на диск',
+        'У истории буфера обмена Clipbawd свои настройки хранения', 'не меняет и того, что Lingva отправляет в DeepL или Google', 'по умолчанию стираются, когда вы открываете Lingva через 15 минут или позже'],
+      service: 'С DeepL или Google она отправляет текст из своего поля выбранному сервису после каждой паузы в наборе',
+    },
+    uk: {
+      question: 'Чи може Ting зберегти пошук після закриття панелі?', section: 'Пошук, збережений після закриття',
+      both: ['launcha, Lingva, Emojja і Clipbawd', 'вимкнене (Off), максимум — 180 секунд', 'лише в пам’яті', 'версіях, новіших за 0.9.0',
+        'Esc, ⌘W, Close і використання результату одразу стирають пошук цієї панелі, а вихід Mac зі сну або розблокування — пошук усіх чотирьох',
+        'Якщо налаштування вимкнене, Lingva стирає текст і переклад одразу під час закриття', 'Esc стирає їх завжди'],
+      page: ['Кожна панель зберігає свій пошук окремо', 'клацання деінде, свою гарячу клавішу, початкову клавішу або перехід до іншої панелі Ting', 'доки час не вийшов', 'Коли час вийшов, панель відкривається порожньою'],
+      privacy: ['кожна панель — окремо', 'після клацання деінде, натискання гарячої клавіші панелі чи початкової клавіші та переходу до іншої панелі Ting пошук зберігається, доки не вийде час', 'ніколи не записується на диск',
+        'Історія буфера обміну Clipbawd має власні налаштування зберігання', 'не змінює й того, що Lingva надсилає до DeepL або Google', 'за замовчуванням стираються, коли ви відкриваєте Lingva через 15 хвилин або пізніше'],
+      service: 'З DeepL або Google вона надсилає текст зі свого поля вибраному сервісу після кожної паузи в наборі',
+    },
+  };
+  // The text of one answer or section: from its heading to the end of its container.
+  const block = (page, heading, end, label) => {
+    const start = page.indexOf(heading);
+    assert.ok(start >= 0, `${label}: ${heading}`);
+    return page.slice(start, page.indexOf(end, start));
+  };
+  for (const locale of locales) {
+    const { question, section, both, page, privacy, service } = facts[locale];
+    const answer = block(await html(pathFor(locale, 'apps/ting')), question, '</details>', locale);
+    const privacyPage = await html(pathFor(locale, 'apps/ting/privacy'));
+    const retention = block(privacyPage, section, '</section>', locale);
+    for (const [name, text, own] of [['page', answer, page], ['privacy', retention, privacy]]) {
+      for (const fact of ['Settings › General › Keep search after closing', ...both, ...own]) assert.ok(text.includes(fact), `${locale} ${name}: ${fact}`);
+      assert.ok(!text.includes('Chatta'), `${locale} ${name}: Chatta is not covered`);
+    }
+    assert.ok(privacyPage.includes(service), `${locale}: translation service disclosure`);
+  }
+});
