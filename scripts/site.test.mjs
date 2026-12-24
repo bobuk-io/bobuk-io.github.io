@@ -470,6 +470,21 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.9.3 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  for (const locale of locales) {
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf('Ting 0.9.3:');
+      const previous = page.indexOf('Ting 0.9.2:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.9.3 must come before Ting 0.9.2 on ${route}`);
+      assert.ok(page.slice(current, previous).includes('Settings › Chatta'), `${locale}: Ting 0.9.3 on ${route}`);
+    }
+    const privacy = await html(pathFor(locale, 'apps/ting/privacy'));
+    assert.ok(privacy.includes('Chatta Without History'), `${locale}: Chatta Without History on the privacy page`);
+  }
+});
+
 test('Ting 0.9.2 announcement leads the app and support pages', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const facts = {
@@ -1504,7 +1519,7 @@ test('Ting calculation source privacy in every locale', async () => {
   const facts = {
     en: {
       section: 'Clipbawd history',
-      texts: ['versions after 0.9.2', 'a calculator or converter result from launcha', 'shows the expression you typed, such as 1 mi to km, as its source instead of the app in front',
+      texts: ['tarting with 0.9.3', 'a calculator or converter result from launcha', 'shows the expression you typed, such as 1 mi to km, as its source instead of the app in front',
         'The expression stays as long as the history item', 'also on disk, without encryption, when Keep history between launches is on',
         'removing the item, Clear History or turning Use Clipbawd off removes it', 'While Clipbawd is off, the expression is not kept',
         'An excluded app or a private browser window in front does not stop Clipbawd from keeping such a launcha result',
@@ -1514,7 +1529,7 @@ test('Ting calculation source privacy in every locale', async () => {
     },
     ru: {
       section: 'История Clipbawd',
-      texts: ['версиях новее 0.9.2', 'из launcha результат калькулятора или конвертера', 'показывает его источником набранное вами выражение, например 1 mi to km, а не приложение на переднем плане',
+      texts: ['ачиная с версии 0.9.3', 'из launcha результат калькулятора или конвертера', 'показывает его источником набранное вами выражение, например 1 mi to km, а не приложение на переднем плане',
         'Выражение хранится столько же, сколько сама запись истории', 'если включена настройка Keep history between launches — ещё и на диске, без шифрования',
         'удаление записи, Clear History или выключение Use Clipbawd удаляет его', 'Пока Clipbawd выключен, выражение не сохраняется',
         'Исключённое приложение или приватное окно браузера на переднем плане не мешает Clipbawd сохранить такой результат из launcha',
@@ -1524,7 +1539,7 @@ test('Ting calculation source privacy in every locale', async () => {
     },
     uk: {
       section: 'Історія Clipbawd',
-      texts: ['версіях, новіших за 0.9.2', 'з launcha результат калькулятора або конвертера', 'показує його джерелом набраний вами вираз, наприклад 1 mi to km, а не застосунок на передньому плані',
+      texts: ['очинаючи з версії 0.9.3', 'з launcha результат калькулятора або конвертера', 'показує його джерелом набраний вами вираз, наприклад 1 mi to km, а не застосунок на передньому плані',
         'Вираз зберігається стільки ж, скільки сам запис історії', 'якщо ввімкнене налаштування Keep history between launches — ще й на диску, без шифрування',
         'видалення запису, Clear History або вимкнення Use Clipbawd видаляє його', 'Поки Clipbawd вимкнений, вираз не зберігається',
         'Виключений застосунок або приватне вікно браузера на передньому плані не заважає Clipbawd зберегти такий результат із launcha',
