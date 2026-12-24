@@ -267,8 +267,8 @@ const guides: Record<Locale, Guide> = {
         'Both answers can be read later as ${steps.ID} when the step has an id. Esc cancels the whole run, answers are not remembered, and waiting pauses execution timeouts, including in libraries. These steps require the Ting panel: ting-micro check validates them, but ting-micro run rejects the file before any step runs.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Next Ting release: when a run finishes', blocks: [
-        'This is coming in the next release, after Ting 0.9.1. What shows after a successful run depends on the micro-app file, not on how long the run took:',
+      { id: 'completion', title: 'Ting 0.9.1: when a run finishes', blocks: [
+        'Starting with Ting 0.9.1, what shows after a successful run depends on the micro-app file, not on how long the run took:',
         { table: [
           ['File', 'At the end'],
           ['`output` to `clipboard`', 'A “Copied” toast, or “No output” when there is nothing to copy.'],
@@ -285,7 +285,7 @@ const guides: Record<Locale, Guide> = {
           'While the spinner of `running_panel: toast` is on screen, Ting’s other short notifications are held back. The ✓ holds nothing back: warnings and errors show next to it, and those already on screen stay when a run finishes.',
         ] },
         'A cancelled run confirms nothing, and a failed run opens the error panel. “Not pasted. The result is on the clipboard.” is a warning toast that stays 6 seconds after your next input.',
-        'Ting 0.8.0 to 0.9.1 work differently: the confirmation depends on the length of the run, and this setting is not there yet.',
+        'Ting 0.8.0 and 0.9.0 work differently: the confirmation depends on the length of the run, and this setting is not there yet.',
       ] },
       { id: 'keep-panels', title: 'Keep a panel after focus loss', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss sets how long a micro-app panel stays alive after you click elsewhere. In the config file it is `microApps.keepPanelsFor`: whole seconds from 0 to 180, default 0; values outside the range are clamped. The stepper moves in 5-second steps and shows Off at 0.',
@@ -453,8 +453,8 @@ const guides: Record<Locale, Guide> = {
         'Если указан id, ответ доступен позже как ${steps.ID}. Esc отменяет весь запуск. Ответы не запоминаются; ожидание приостанавливает таймауты выполнения, в том числе внутри библиотек. Нужна панель Ting: ting-micro check проверяет такие файлы, но ting-micro run отклоняет их до выполнения первого шага.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Следующий релиз Ting: когда запуск закончился', blocks: [
-        'Это появится в следующем релизе, после Ting 0.9.1. Что показывается после успешного запуска, зависит от файла микро-приложения, а не от длительности запуска:',
+      { id: 'completion', title: 'Ting 0.9.1: когда запуск закончился', blocks: [
+        'Начиная с Ting 0.9.1 то, что показывается после успешного запуска, зависит от файла микро-приложения, а не от длительности запуска:',
         { table: [
           ['Файл', 'В конце'],
           ['`output` в `clipboard`', 'Тост «Copied» или «No output», если копировать нечего.'],
@@ -471,7 +471,7 @@ const guides: Record<Locale, Guide> = {
           'Пока на экране спиннер `running_panel: toast`, другие короткие уведомления Ting придерживаются. ✓ ничего не придерживает: предупреждения и ошибки показываются рядом с ним, а те, что уже на экране, остаются после окончания запуска.',
         ] },
         'Отменённый запуск ничего не подтверждает, а запуск с ошибкой открывает панель ошибки. «Not pasted. The result is on the clipboard.» — тост-предупреждение, который держится 6 секунд после вашего следующего действия.',
-        'Ting с 0.8.0 по 0.9.1 работает иначе: подтверждение зависит от длительности запуска, а этой настройки ещё нет.',
+        'Ting 0.8.0 и 0.9.0 работает иначе: подтверждение зависит от длительности запуска, а этой настройки ещё нет.',
       ] },
       { id: 'keep-panels', title: 'Панель после потери фокуса', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задаёт, сколько панель микро-приложения живёт после щелчка в другом месте. В файле настроек это `microApps.keepPanelsFor`: целое число секунд от 0 до 180, по умолчанию 0; значения вне диапазона приводятся к границе. Переключатель меняет значение шагами по 5 секунд и при 0 показывает Off.',
@@ -639,8 +639,8 @@ const guides: Record<Locale, Guide> = {
         'Якщо вказано id, відповідь доступна пізніше як ${steps.ID}. Esc скасовує весь запуск. Відповіді не запам’ятовуються; очікування призупиняє таймаути виконання, зокрема всередині бібліотек. Потрібна панель Ting: ting-micro check перевіряє такі файли, але ting-micro run відхиляє їх до виконання першого кроку.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Наступний реліз Ting: коли запуск завершився', blocks: [
-        'Це з’явиться в наступному релізі, після Ting 0.9.1. Що показується після успішного запуску, залежить від файлу мікрозастосунку, а не від тривалості запуску:',
+      { id: 'completion', title: 'Ting 0.9.1: коли запуск завершився', blocks: [
+        'Починаючи з Ting 0.9.1 те, що показується після успішного запуску, залежить від файлу мікрозастосунку, а не від тривалості запуску:',
         { table: [
           ['Файл', 'Наприкінці'],
           ['`output` у `clipboard`', 'Тост «Copied» або «No output», якщо копіювати нічого.'],
@@ -657,7 +657,7 @@ const guides: Record<Locale, Guide> = {
           'Поки на екрані спінер `running_panel: toast`, інші короткі сповіщення Ting притримуються. ✓ нічого не притримує: попередження й помилки показуються поруч із ним, а ті, що вже на екрані, лишаються після завершення запуску.',
         ] },
         'Скасований запуск нічого не підтверджує, а запуск із помилкою відкриває панель помилки. «Not pasted. The result is on the clipboard.» — тост-попередження, що тримається 6 секунд після вашої наступної дії.',
-        'Ting від 0.8.0 до 0.9.1 працює інакше: підтвердження залежить від тривалості запуску, а цього налаштування ще немає.',
+        'Ting 0.8.0 і 0.9.0 працює інакше: підтвердження залежить від тривалості запуску, а цього налаштування ще немає.',
       ] },
       { id: 'keep-panels', title: 'Панель після втрати фокуса', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задає, скільки панель мікрозастосунку живе після клацання деінде. У файлі налаштувань це `microApps.keepPanelsFor`: ціле число секунд від 0 до 180, за замовчуванням 0; значення поза діапазоном зводяться до межі. Перемикач змінює значення кроками по 5 секунд і при 0 показує Off.',

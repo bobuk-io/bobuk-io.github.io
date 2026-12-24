@@ -469,6 +469,34 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.9.1 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  const facts = {
+    'apps/ting': {
+      en: ['Kill Process', 'Quit Apps', 'Command-9', 'Keep search after closing', 'Keep final toast on screen', '180 seconds', 'Trash'],
+      ru: ['Kill Process', 'Quit Apps', 'Command-9', 'Keep search after closing', 'Keep final toast on screen', '180 секунд', 'Корзину'],
+      uk: ['Kill Process', 'Quit Apps', 'Command-9', 'Keep search after closing', 'Keep final toast on screen', '180 секунд', 'Смітника'],
+    },
+    'apps/ting/support': {
+      en: ['administrator password', 'keepSearchFor', '~/.config/ting/micro/', 'Trash'],
+      ru: ['пароль администратора', 'keepSearchFor', '~/.config/ting/micro/', 'Корзину'],
+      uk: ['пароль адміністратора', 'keepSearchFor', '~/.config/ting/micro/', 'Смітника'],
+    },
+  };
+  for (const locale of locales) {
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf('Ting 0.9.1:');
+      const previous = page.indexOf('Ting 0.9.0:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.9.1 must come before Ting 0.9.0 on ${route}`);
+      const block = page.slice(current, previous);
+      for (const text of ['Uninstall Application', ...facts[route][locale]]) {
+        assert.ok(block.includes(text), `${locale}: missing ${text} in the Ting 0.9.1 announcement on ${route}`);
+      }
+    }
+  }
+});
+
 test('Ting 0.9.0 announcement leads the app and support pages', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   const facts = {
@@ -529,12 +557,12 @@ test('Ting 0.8.0 announcement leads the app and support pages', async () => {
   }
 });
 
-test('Ting micro-app completion toasts for the next release in every locale', async () => {
+test('Ting micro-app completion toasts of 0.9.1 in every locale', async () => {
   // Facts: README "When a run finishes" and FORMAT.md "How a run ends" of bobuk-io/ting.
   const cases = {
     en: {
-      title: 'Next Ting release: when a run finishes',
-      release: 'coming in the next release, after Ting 0.9.1',
+      title: 'Ting 0.9.1: when a run finishes',
+      release: 'Starting with Ting 0.9.1',
       anyLength: 'depends on the micro-app file, not on how long the run took',
       copied: 'A “Copied” toast, or “No output” when there is nothing to copy.',
       pasted: 'The pasted text and no toast, or “No output” when there is nothing to paste.',
@@ -551,8 +579,8 @@ test('Ting micro-app completion toasts for the next release in every locale', as
       alongside: 'The ✓ holds nothing back: warnings and errors show next to it',
     },
     ru: {
-      title: 'Следующий релиз Ting: когда запуск закончился',
-      release: 'появится в следующем релизе, после Ting 0.9.1',
+      title: 'Ting 0.9.1: когда запуск закончился',
+      release: 'Начиная с Ting 0.9.1',
       anyLength: 'зависит от файла микро-приложения, а не от длительности запуска',
       copied: 'Тост «Copied» или «No output», если копировать нечего.',
       pasted: 'Вставленный текст без тоста или «No output», если вставлять нечего.',
@@ -569,8 +597,8 @@ test('Ting micro-app completion toasts for the next release in every locale', as
       alongside: '✓ ничего не придерживает: предупреждения и ошибки показываются рядом с ним',
     },
     uk: {
-      title: 'Наступний реліз Ting: коли запуск завершився',
-      release: 'з’явиться в наступному релізі, після Ting 0.9.1',
+      title: 'Ting 0.9.1: коли запуск завершився',
+      release: 'Починаючи з Ting 0.9.1',
       anyLength: 'залежить від файлу мікрозастосунку, а не від тривалості запуску',
       copied: 'Тост «Copied» або «No output», якщо копіювати нічого.',
       pasted: 'Вставлений текст без тосту або «No output», якщо вставляти нічого.',
