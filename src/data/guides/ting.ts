@@ -267,14 +267,25 @@ const guides: Record<Locale, Guide> = {
         'Both answers can be read later as ${steps.ID} when the step has an id. Esc cancels the whole run, answers are not remembered, and waiting pauses execution timeouts, including in libraries. These steps require the Ting panel: ting-micro check validates them, but ting-micro run rejects the file before any step runs.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.8.0: when a run finishes', blocks: [
-        'Starting with Ting 0.8.0, a run that ends with “Copied”, “No output” or, with `running_panel: toast`, the ✓ confirms it once:',
-        { list: [
-          'Quick run, 3 seconds of execution or less: a confirmation toast. It waits for your next pointer movement, click or key press, then stays 3 seconds.',
-          'Longer run, more than 3 seconds of execution: one notification in Notification Center with the micro-app’s name and the short status (“Done” for the ✓), sent the same way as the `notify` step.',
-          'Notifications for Ting turned off, or permission not yet granted: the same toast instead. Ting never asks for notification permission for this.',
+      { id: 'completion', title: 'Next Ting release: when a run finishes', blocks: [
+        'This is coming in the next release, after Ting 0.9.1. What shows after a successful run depends on the micro-app file, not on how long the run took:',
+        { table: [
+          ['File', 'At the end'],
+          ['`output` to `clipboard`', 'A “Copied” toast, or “No output” when there is nothing to copy.'],
+          ['`output` to `app` only', 'The pasted text and no toast, or “No output” when there is nothing to paste.'],
+          ['`running_panel: toast`, no `output`', 'The spinner turns into a ✓.'],
+          ['Default Running panel, no `output`', 'Nothing: the run ends silently.'],
+          ['`output` to `panel`', 'The result panel, no toast.'],
         ] },
-        'Execution time leaves out the parameter panel and waiting for your answers to `ask` and `choose`, with either Running panel setting. A cancelled run shows nothing. Errors stay in their panels; “Not pasted. The result is on the clipboard.” is a warning toast that stays 6 seconds, and the result stays on the clipboard.',
+        'A banner notification comes only from a `notify` step. Long runs no longer get an automatic entry in Notification Center; to get one, make `notify` the last step.',
+        'Settings › Micro-apps › Result panel and limits › Keep final toast on screen sets how long the ✓, “Copied” and “No output” stay. In the config file it is `microApps.keepToastsFor`: whole seconds from 0 to 30, default 3. The countdown starts at your next pointer movement, click or key press.',
+        { list: [
+          'At 0 (Off) none of these final toasts show. The spinner, warnings and errors still do.',
+          'A copy you make by hand in a panel always shows an ordinary “Copied” toast, even at 0: Return in a result, or Command-Return on an option with `copy`.',
+          'While the spinner of `running_panel: toast` is on screen, Ting’s other short notifications are held back. The ✓ holds nothing back: warnings and errors show next to it, and those already on screen stay when a run finishes.',
+        ] },
+        'A cancelled run confirms nothing, and a failed run opens the error panel. “Not pasted. The result is on the clipboard.” is a warning toast that stays 6 seconds after your next input.',
+        'Ting 0.8.0 to 0.9.1 work differently: the confirmation depends on the length of the run, and this setting is not there yet.',
       ] },
       { id: 'keep-panels', title: 'Keep a panel after focus loss', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss sets how long a micro-app panel stays alive after you click elsewhere. In the config file it is `microApps.keepPanelsFor`: whole seconds from 0 to 180, default 0; values outside the range are clamped. The stepper moves in 5-second steps and shows Off at 0.',
@@ -442,14 +453,25 @@ const guides: Record<Locale, Guide> = {
         'Если указан id, ответ доступен позже как ${steps.ID}. Esc отменяет весь запуск. Ответы не запоминаются; ожидание приостанавливает таймауты выполнения, в том числе внутри библиотек. Нужна панель Ting: ting-micro check проверяет такие файлы, но ting-micro run отклоняет их до выполнения первого шага.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.8.0: когда запуск закончился', blocks: [
-        'Начиная с Ting 0.8.0 запуск, который закончился с «Copied», «No output» или, при `running_panel: toast`, с ✓, подтверждается один раз:',
-        { list: [
-          'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение. Он ждёт следующего движения указателя, щелчка или нажатия клавиши и после этого держится 3 секунды.',
-          'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений с именем микро-приложения и коротким статусом («Done» для ✓). Оно отправляется так же, как шаг `notify`.',
-          'Уведомления для Ting выключены или разрешение ещё не дано: вместо уведомления тот же тост. Разрешение на уведомления Ting ради этого никогда не запрашивает.',
+      { id: 'completion', title: 'Следующий релиз Ting: когда запуск закончился', blocks: [
+        'Это появится в следующем релизе, после Ting 0.9.1. Что показывается после успешного запуска, зависит от файла микро-приложения, а не от длительности запуска:',
+        { table: [
+          ['Файл', 'В конце'],
+          ['`output` в `clipboard`', 'Тост «Copied» или «No output», если копировать нечего.'],
+          ['`output` только в `app`', 'Вставленный текст без тоста или «No output», если вставлять нечего.'],
+          ['`running_panel: toast`, без `output`', 'Спиннер превращается в ✓.'],
+          ['Обычная панель Running, без `output`', 'Ничего: запуск заканчивается молча.'],
+          ['`output` в `panel`', 'Панель результата, без тоста.'],
         ] },
-        'Время выполнения не включает панель параметров и ожидание ваших ответов в `ask` и `choose`, при любой настройке Running panel. Отменённый запуск ничего не показывает. Ошибки остаются в своих панелях; «Not pasted. The result is on the clipboard.» — тост-предупреждение на 6 секунд, а результат остаётся в буфере обмена.',
+        'Баннер уведомления приходит только от шага `notify`. Долгие запуски больше не создают автоматическую запись в Центре уведомлений; если она нужна, сделайте `notify` последним шагом.',
+        'Settings › Micro-apps › Result panel and limits › Keep final toast on screen задаёт, сколько держатся ✓, «Copied» и «No output». В файле настроек это `microApps.keepToastsFor`: целое число секунд от 0 до 30, по умолчанию 3. Отсчёт начинается со следующего движения указателя, щелчка или нажатия клавиши.',
+        { list: [
+          'При 0 (Off) эти финальные тосты не показываются. Спиннер, предупреждения и ошибки остаются.',
+          'Копирование вручную в панели всегда показывает обычный тост «Copied», даже при 0: Return в результате или Command-Return на варианте с `copy`.',
+          'Пока на экране спиннер `running_panel: toast`, другие короткие уведомления Ting придерживаются. ✓ ничего не придерживает: предупреждения и ошибки показываются рядом с ним, а те, что уже на экране, остаются после окончания запуска.',
+        ] },
+        'Отменённый запуск ничего не подтверждает, а запуск с ошибкой открывает панель ошибки. «Not pasted. The result is on the clipboard.» — тост-предупреждение, который держится 6 секунд после вашего следующего действия.',
+        'Ting с 0.8.0 по 0.9.1 работает иначе: подтверждение зависит от длительности запуска, а этой настройки ещё нет.',
       ] },
       { id: 'keep-panels', title: 'Панель после потери фокуса', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задаёт, сколько панель микро-приложения живёт после щелчка в другом месте. В файле настроек это `microApps.keepPanelsFor`: целое число секунд от 0 до 180, по умолчанию 0; значения вне диапазона приводятся к границе. Переключатель меняет значение шагами по 5 секунд и при 0 показывает Off.',
@@ -617,14 +639,25 @@ const guides: Record<Locale, Guide> = {
         'Якщо вказано id, відповідь доступна пізніше як ${steps.ID}. Esc скасовує весь запуск. Відповіді не запам’ятовуються; очікування призупиняє таймаути виконання, зокрема всередині бібліотек. Потрібна панель Ting: ting-micro check перевіряє такі файли, але ting-micro run відхиляє їх до виконання першого кроку.',
         { code: code.interaction },
       ] },
-      { id: 'completion', title: 'Ting 0.8.0: коли запуск завершився', blocks: [
-        'Починаючи з Ting 0.8.0 запуск, що завершився з «Copied», «No output» або, з `running_panel: toast`, з ✓, підтверджується один раз:',
-        { list: [
-          'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження. Він чекає наступного руху вказівника, клацання чи натискання клавіші й після цього тримається 3 секунди.',
-          'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень з назвою мікрозастосунку та коротким статусом («Done» для ✓). Воно надсилається так само, як крок `notify`.',
-          'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост. Дозволу на сповіщення Ting заради цього ніколи не запитує.',
+      { id: 'completion', title: 'Наступний реліз Ting: коли запуск завершився', blocks: [
+        'Це з’явиться в наступному релізі, після Ting 0.9.1. Що показується після успішного запуску, залежить від файлу мікрозастосунку, а не від тривалості запуску:',
+        { table: [
+          ['Файл', 'Наприкінці'],
+          ['`output` у `clipboard`', 'Тост «Copied» або «No output», якщо копіювати нічого.'],
+          ['`output` лише в `app`', 'Вставлений текст без тосту або «No output», якщо вставляти нічого.'],
+          ['`running_panel: toast`, без `output`', 'Спінер перетворюється на ✓.'],
+          ['Звичайна панель Running, без `output`', 'Нічого: запуск завершується мовчки.'],
+          ['`output` у `panel`', 'Панель результату, без тосту.'],
         ] },
-        'Час виконання не включає панель параметрів і очікування ваших відповідей в `ask` та `choose`, за будь-якого налаштування Running panel. Скасований запуск нічого не показує. Помилки лишаються у своїх панелях; «Not pasted. The result is on the clipboard.» — тост-попередження на 6 секунд, а результат лишається в буфері обміну.',
+        'Банер сповіщення надходить лише від кроку `notify`. Довгі запуски більше не створюють автоматичного запису в Центрі сповіщень; якщо він потрібен, зробіть `notify` останнім кроком.',
+        'Settings › Micro-apps › Result panel and limits › Keep final toast on screen задає, скільки тримаються ✓, «Copied» і «No output». У файлі налаштувань це `microApps.keepToastsFor`: ціле число секунд від 0 до 30, за замовчуванням 3. Відлік починається з наступного руху вказівника, клацання чи натискання клавіші.',
+        { list: [
+          'При 0 (Off) ці фінальні тости не показуються. Спінер, попередження й помилки лишаються.',
+          'Копіювання вручну в панелі завжди показує звичайний тост «Copied», навіть при 0: Return у результаті або Command-Return на варіанті з `copy`.',
+          'Поки на екрані спінер `running_panel: toast`, інші короткі сповіщення Ting притримуються. ✓ нічого не притримує: попередження й помилки показуються поруч із ним, а ті, що вже на екрані, лишаються після завершення запуску.',
+        ] },
+        'Скасований запуск нічого не підтверджує, а запуск із помилкою відкриває панель помилки. «Not pasted. The result is on the clipboard.» — тост-попередження, що тримається 6 секунд після вашої наступної дії.',
+        'Ting від 0.8.0 до 0.9.1 працює інакше: підтвердження залежить від тривалості запуску, а цього налаштування ще немає.',
       ] },
       { id: 'keep-panels', title: 'Панель після втрати фокуса', blocks: [
         'Settings › Micro-apps › Result panel and limits › Keep panel after focus loss задає, скільки панель мікрозастосунку живе після клацання деінде. У файлі налаштувань це `microApps.keepPanelsFor`: ціле число секунд від 0 до 180, за замовчуванням 0; значення поза діапазоном зводяться до межі. Перемикач змінює значення кроками по 5 секунд і при 0 показує Off.',

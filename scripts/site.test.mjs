@@ -529,40 +529,83 @@ test('Ting 0.8.0 announcement leads the app and support pages', async () => {
   }
 });
 
-test('Ting 0.8.0 documents micro-app completion toasts and notifications in every guide locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+test('Ting micro-app completion toasts for the next release in every locale', async () => {
+  // Facts: README "When a run finishes" and FORMAT.md "How a run ends" of bobuk-io/ting.
   const cases = {
     en: {
-      version: 'Starting with Ting 0.8.0',
-      toast: 'Quick run, 3 seconds of execution or less: a confirmation toast',
-      notification: 'Longer run, more than 3 seconds of execution: one notification in Notification Center',
-      fallback: 'Notifications for Ting turned off, or permission not yet granted: the same toast instead',
-      waits: 'Execution time leaves out the parameter panel and waiting for your answers',
+      title: 'Next Ting release: when a run finishes',
+      release: 'coming in the next release, after Ting 0.9.1',
+      anyLength: 'depends on the micro-app file, not on how long the run took',
+      copied: 'A “Copied” toast, or “No output” when there is nothing to copy.',
+      pasted: 'The pasted text and no toast, or “No output” when there is nothing to paste.',
+      check: 'The spinner turns into a ✓.',
+      silentDefault: 'Nothing: the run ends silently.',
+      silentResult: 'The result panel, no toast.',
+      notifyOnly: 'A banner notification comes only from a notify step.',
+      noLongRunEntry: 'Long runs no longer get an automatic entry in Notification Center',
+      range: 'whole seconds from 0 to 30, default 3',
+      countdown: 'The countdown starts at your next pointer movement, click or key press.',
+      zero: 'At 0 (Off) none of these final toasts show. The spinner, warnings and errors still do.',
+      manualCopy: 'A copy you make by hand in a panel always shows an ordinary “Copied” toast, even at 0',
+      spinner: 'is on screen, Ting’s other short notifications are held back.',
+      alongside: 'The ✓ holds nothing back: warnings and errors show next to it',
     },
     ru: {
-      version: 'Начиная с Ting 0.8.0',
-      toast: 'Быстрый запуск, не больше 3 секунд выполнения: тост-подтверждение',
-      notification: 'Долгий запуск, больше 3 секунд выполнения: одно уведомление в Центре уведомлений',
-      fallback: 'Уведомления для Ting выключены или разрешение ещё не дано: вместо уведомления тот же тост',
-      waits: 'Время выполнения не включает панель параметров и ожидание ваших ответов',
+      title: 'Следующий релиз Ting: когда запуск закончился',
+      release: 'появится в следующем релизе, после Ting 0.9.1',
+      anyLength: 'зависит от файла микро-приложения, а не от длительности запуска',
+      copied: 'Тост «Copied» или «No output», если копировать нечего.',
+      pasted: 'Вставленный текст без тоста или «No output», если вставлять нечего.',
+      check: 'Спиннер превращается в ✓.',
+      silentDefault: 'Ничего: запуск заканчивается молча.',
+      silentResult: 'Панель результата, без тоста.',
+      notifyOnly: 'Баннер уведомления приходит только от шага notify.',
+      noLongRunEntry: 'Долгие запуски больше не создают автоматическую запись в Центре уведомлений',
+      range: 'целое число секунд от 0 до 30, по умолчанию 3',
+      countdown: 'Отсчёт начинается со следующего движения указателя, щелчка или нажатия клавиши.',
+      zero: 'При 0 (Off) эти финальные тосты не показываются. Спиннер, предупреждения и ошибки остаются.',
+      manualCopy: 'Копирование вручную в панели всегда показывает обычный тост «Copied», даже при 0',
+      spinner: 'другие короткие уведомления Ting придерживаются.',
+      alongside: '✓ ничего не придерживает: предупреждения и ошибки показываются рядом с ним',
     },
     uk: {
-      version: 'Починаючи з Ting 0.8.0',
-      toast: 'Швидкий запуск, не більше 3 секунд виконання: тост-підтвердження',
-      notification: 'Довгий запуск, понад 3 секунди виконання: одне сповіщення в Центрі сповіщень',
-      fallback: 'Сповіщення для Ting вимкнено або дозвіл ще не надано: замість сповіщення той самий тост',
-      waits: 'Час виконання не включає панель параметрів і очікування ваших відповідей',
+      title: 'Наступний реліз Ting: коли запуск завершився',
+      release: 'з’явиться в наступному релізі, після Ting 0.9.1',
+      anyLength: 'залежить від файлу мікрозастосунку, а не від тривалості запуску',
+      copied: 'Тост «Copied» або «No output», якщо копіювати нічого.',
+      pasted: 'Вставлений текст без тосту або «No output», якщо вставляти нічого.',
+      check: 'Спінер перетворюється на ✓.',
+      silentDefault: 'Нічого: запуск завершується мовчки.',
+      silentResult: 'Панель результату, без тосту.',
+      notifyOnly: 'Банер сповіщення надходить лише від кроку notify.',
+      noLongRunEntry: 'Довгі запуски більше не створюють автоматичного запису в Центрі сповіщень',
+      range: 'ціле число секунд від 0 до 30, за замовчуванням 3',
+      countdown: 'Відлік починається з наступного руху вказівника, клацання чи натискання клавіші.',
+      zero: 'При 0 (Off) ці фінальні тости не показуються. Спінер, попередження й помилки лишаються.',
+      manualCopy: 'Копіювання вручну в панелі завжди показує звичайний тост «Copied», навіть при 0',
+      spinner: 'інші короткі сповіщення Ting притримуються.',
+      alongside: '✓ нічого не притримує: попередження й помилки показуються поруч із ним',
     },
+  };
+  // The 0.8.0 rules: a 3-second execution cutoff and an automatic banner after a longer run.
+  const outdated = {
+    en: [/3 seconds of execution/i, /quick run|longer run/i, /(?:more|longer) than 3 seconds|3 seconds or less/i, /one notification in Notification Center/i, /Execution time/i],
+    ru: [/3 секунды? выполнения/i, /быстрый запуск|долгий запуск/i, /(?:не )?(?:больше|дольше) 3 секунд/i, /одно уведомление в Центре уведомлений/i, /Время выполнения/i],
+    uk: [/3 секунди? виконання/i, /швидкий запуск|довгий запуск/i, /(?:не більше|понад|довше) 3 секунд/i, /одне сповіщення в Центрі сповіщень/i, /Час виконання/i],
   };
   for (const locale of locales) {
     const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
-    assert.ok(guide.includes('id="completion"'), `${locale}: missing the completion section`);
-    assert.ok(guide.includes('Ting 0.8.0:'), `${locale}: missing the 0.8.0 section title`);
+    const markup = guide.match(/<section id="completion"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(markup, `${locale}: missing the completion section`);
+    const section = markup.replace(/<[^>]+>/g, '');
     for (const [name, text] of Object.entries(cases[locale])) {
-      assert.ok(guide.includes(text), `${locale}: missing the ${name} case in the completion guide`);
+      assert.ok(section.includes(text), `${locale}: missing the ${name} rule in the completion guide`);
     }
-    for (const text of ['Copied', 'No output', 'running_panel: toast', 'Done', 'notify']) {
-      assert.ok(guide.includes(text), `${locale}: missing ${text} in the completion guide`);
+    for (const text of ['Settings › Micro-apps › Result panel and limits › Keep final toast on screen', 'microApps.keepToastsFor', 'running_panel: toast']) {
+      assert.ok(section.includes(text), `${locale}: missing ${text} in the completion guide`);
+    }
+    for (const pattern of outdated[locale]) {
+      assert.doesNotMatch(section, pattern, `${locale}: the completion guide still describes the 0.8.0 cutoff or automatic banner`);
     }
   }
 });
