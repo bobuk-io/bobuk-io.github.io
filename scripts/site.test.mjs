@@ -1499,3 +1499,47 @@ test('Ting Chatta history', async () => {
     }
   }
 });
+
+test('Ting calculation source privacy in every locale', async () => {
+  const facts = {
+    en: {
+      section: 'Clipbawd history',
+      texts: ['versions after 0.9.2', 'a calculator or converter result from launcha', 'shows the expression you typed, such as 1 mi to km, as its source instead of the app in front',
+        'The expression stays as long as the history item', 'also on disk, without encryption, when Keep history between launches is on',
+        'removing the item, Clear History or turning Use Clipbawd off removes it', 'While Clipbawd is off, the expression is not kept',
+        'An excluded app or a private browser window in front does not stop Clipbawd from keeping such a launcha result',
+        'Secure Keyboard Entry and ignored prefixes of the value still apply',
+        'skips copies marked secret, copies during Secure Keyboard Entry, copies from excluded apps, text with an ignored prefix and copies from private windows it can detect',
+        'Safari private windows are not detected'],
+    },
+    ru: {
+      section: 'История Clipbawd',
+      texts: ['версиях новее 0.9.2', 'из launcha результат калькулятора или конвертера', 'показывает его источником набранное вами выражение, например 1 mi to km, а не приложение на переднем плане',
+        'Выражение хранится столько же, сколько сама запись истории', 'если включена настройка Keep history between launches — ещё и на диске, без шифрования',
+        'удаление записи, Clear History или выключение Use Clipbawd удаляет его', 'Пока Clipbawd выключен, выражение не сохраняется',
+        'Исключённое приложение или приватное окно браузера на переднем плане не мешает Clipbawd сохранить такой результат из launcha',
+        'Secure Keyboard Entry и игнорируемые префиксы значения по-прежнему действуют',
+        'пропускает копии с меткой секрета, копии при Secure Keyboard Entry, копии из исключённых приложений, текст с игнорируемым префиксом и копии из приватных окон, которые может распознать',
+        'Приватные окна Safari не распознаются'],
+    },
+    uk: {
+      section: 'Історія Clipbawd',
+      texts: ['версіях, новіших за 0.9.2', 'з launcha результат калькулятора або конвертера', 'показує його джерелом набраний вами вираз, наприклад 1 mi to km, а не застосунок на передньому плані',
+        'Вираз зберігається стільки ж, скільки сам запис історії', 'якщо ввімкнене налаштування Keep history between launches — ще й на диску, без шифрування',
+        'видалення запису, Clear History або вимкнення Use Clipbawd видаляє його', 'Поки Clipbawd вимкнений, вираз не зберігається',
+        'Виключений застосунок або приватне вікно браузера на передньому плані не заважає Clipbawd зберегти такий результат із launcha',
+        'Secure Keyboard Entry та ігноровані префікси значення й далі діють',
+        'пропускає копії з позначкою секрету, копії під час Secure Keyboard Entry, копії з виключених застосунків, текст з ігнорованим префіксом і копії з приватних вікон, які може розпізнати',
+        'Приватні вікна Safari не розпізнаються'],
+    },
+  };
+  // No skip here: a missing page must fail the test.
+  for (const locale of locales) {
+    const { section, texts } = facts[locale];
+    const page = await html(pathFor(locale, 'apps/ting/privacy'));
+    const start = page.indexOf(section);
+    assert.ok(start >= 0, `${locale}: ${section}`);
+    const block = page.slice(start, page.indexOf('</section>', start));
+    for (const text of texts) assert.ok(block.includes(text), `${locale}: ${text}`);
+  }
+});
