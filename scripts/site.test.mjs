@@ -470,6 +470,19 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.11.0 announcement leads the app and support pages', async () => {
+  if (!snapshot.repositories.includes('ting')) return;
+  for (const locale of locales) {
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf('Ting 0.11.0:');
+      const previous = page.indexOf('Ting 0.10.0:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.11.0 must come before Ting 0.10.0 on ${route}`);
+      assert.ok(page.slice(current, previous).includes('Swap Keyboard Layouts'), `${locale}: Ting 0.11.0 on ${route}`);
+    }
+  }
+});
+
 test('Ting 0.10.0 announcement leads the app and support pages', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   for (const locale of locales) {
