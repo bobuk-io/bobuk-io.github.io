@@ -361,6 +361,24 @@ const guides: Record<Locale, Guide> = {
       { id: 'safety', title: 'Safety', blocks: [
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
+      { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. The views and hidden titles below are coming in the next release and are not released yet.',
+        { table: [
+          ['View', 'Shows'],
+          ['Day', 'The events of one date with useful free gaps.'],
+          ['Week', 'The first view after Ting starts: seven day columns over a time scale, with all-day events in a separate area.'],
+          ['Month', 'A calendar grid with a dot for each event, and the events of the date you pick.'],
+          ['Year', 'All 12 months with the dates that have events marked. Click a date, or press Return, to open it in Day.'],
+        ] },
+        { list: [
+          'Changing the view keeps the date. Back, Forward and Today move the selected day, week, month or year; ← and → move the date by a day.',
+          'Press `H` in the panel or click Titles to hide event titles, locations and calendar names. They stay hidden through view and date changes, refreshes and closing and reopening the panel, until Ting quits. After a restart titles are visible again.',
+          'Hiding works only inside My Schedule: it hides nothing in selecta, Calendar or meeting apps, and Ting does not detect screen sharing.',
+          'Your own status shows as Accepted, Tentative, Pending or Declined when Calendar reports it.',
+          'Travel time is not available: macOS gives apps no public way to read it, and Ting does not guess it.',
+        ] },
+        'The panel is read-only: Ting never creates, edits or deletes events, and it stores no event contents.',
+      ] },
     ],
   },
   ru: {
@@ -547,6 +565,24 @@ const guides: Record<Locale, Guide> = {
       { id: 'safety', title: 'Безопасность', blocks: [
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
+      { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Виды и скрытие названий, описанные ниже, появятся в следующем релизе и ещё не выпущены.',
+        { table: [
+          ['Вид', 'Что показывает'],
+          ['Day', 'События одной даты и полезные свободные окна.'],
+          ['Week', 'Первый вид после запуска Ting: семь колонок дней на шкале времени, события на весь день — в отдельной области.'],
+          ['Month', 'Сетка месяца с точкой на каждое событие и события выбранной даты.'],
+          ['Year', 'Все 12 месяцев с отметками на датах, где есть события. Щёлкните дату или нажмите Return, чтобы открыть её в Day.'],
+        ] },
+        { list: [
+          'При смене вида дата сохраняется. Back, Forward и Today листают выбранный день, неделю, месяц или год; ← и → сдвигают дату на день.',
+          'Нажмите `H` в панели или кнопку Titles, чтобы скрыть названия событий, места и имена календарей. Они остаются скрытыми при смене вида и даты, обновлении, закрытии и повторном открытии панели, пока вы не выйдете из Ting. После перезапуска названия снова видны.',
+          'Скрытие работает только внутри My Schedule: в selecta, Календаре и приложениях для встреч ничего не скрывается, а демонстрацию экрана Ting не распознаёт.',
+          'Ваш статус показан как Accepted, Tentative, Pending или Declined, если его сообщает Календарь.',
+          'Время в пути недоступно: macOS не даёт приложениям открытого способа его прочитать, а Ting его не угадывает.',
+        ] },
+        'Панель только читает календарь: Ting никогда не создаёт, не меняет и не удаляет события и не хранит их содержимое.',
+      ] },
     ],
   },
   uk: {
@@ -732,6 +768,24 @@ const guides: Record<Locale, Guide> = {
       ] },
       { id: 'safety', title: 'Безпека', blocks: [
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
+      ] },
+      { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Вигляди та приховування назв, описані нижче, з’являться в наступному релізі й ще не випущені.',
+        { table: [
+          ['Вигляд', 'Що показує'],
+          ['Day', 'Події однієї дати й корисні вільні проміжки.'],
+          ['Week', 'Перший вигляд після запуску Ting: сім колонок днів на шкалі часу, події на весь день — в окремій області.'],
+          ['Month', 'Сітка місяця з крапкою на кожну подію та події вибраної дати.'],
+          ['Year', 'Усі 12 місяців із позначками на датах, де є події. Клацніть дату або натисніть Return, щоб відкрити її в Day.'],
+        ] },
+        { list: [
+          'Під час зміни вигляду дата зберігається. Back, Forward і Today гортають вибраний день, тиждень, місяць або рік; ← і → зсувають дату на день.',
+          'Натисніть `H` у панелі або кнопку Titles, щоб приховати назви подій, місця та імена календарів. Вони лишаються прихованими під час зміни вигляду й дати, оновлення, закриття та повторного відкриття панелі, доки ви не вийдете з Ting. Після перезапуску назви знову видно.',
+          'Приховування працює лише всередині My Schedule: у selecta, Календарі та застосунках для зустрічей нічого не приховується, а демонстрацію екрана Ting не розпізнає.',
+          'Ваш статус показано як Accepted, Tentative, Pending або Declined, якщо його повідомляє Календар.',
+          'Час у дорозі недоступний: macOS не дає застосункам відкритого способу його прочитати, а Ting його не вгадує.',
+        ] },
+        'Панель лише читає календар: Ting ніколи не створює, не змінює й не видаляє події та не зберігає їхній вміст.',
       ] },
     ],
   },
