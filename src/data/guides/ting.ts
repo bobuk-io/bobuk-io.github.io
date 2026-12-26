@@ -362,7 +362,7 @@ const guides: Record<Locale, Guide> = {
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
       { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
-        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. The views and hidden titles below are coming in the next release and are not released yet.',
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. The views and hidden titles below need Ting 0.10.0 or later.',
         { table: [
           ['View', 'Shows'],
           ['Day', 'The events of one date with useful free gaps.'],
@@ -566,7 +566,7 @@ const guides: Record<Locale, Guide> = {
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
       { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Виды и скрытие названий, описанные ниже, появятся в следующем релизе и ещё не выпущены.',
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Виды и скрытие названий, описанные ниже, работают в Ting 0.10.0 и новее.',
         { table: [
           ['Вид', 'Что показывает'],
           ['Day', 'События одной даты и полезные свободные окна.'],
@@ -770,7 +770,7 @@ const guides: Record<Locale, Guide> = {
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
       ] },
       { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Вигляди та приховування назв, описані нижче, з’являться в наступному релізі й ще не випущені.',
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Вигляди та приховування назв, описані нижче, працюють у Ting 0.10.0 і новіших версіях.',
         { table: [
           ['Вигляд', 'Що показує'],
           ['Day', 'Події однієї дати й корисні вільні проміжки.'],

@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-// My Schedule views and hidden titles, described before their release. Facts come from the README
-// and docs/releases/unreleased.md of bobuk-io/ting. The test reads only the built pages in dist/.
+// My Schedule views and hidden titles, new in Ting 0.10.0. Facts come from the README
+// and docs/releases/v0.10.0.md of bobuk-io/ting. The test reads only the built pages in dist/.
 const dist = new URL('../dist/', import.meta.url);
 const pathFor = (locale, route) => `${locale === 'en' ? '' : locale + '/'}${route}/index.html`;
 const plain = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
@@ -22,8 +22,8 @@ const statuses = /Accepted, Tentative, Pending (or|или|або) Declined/;
 const facts = {
   en: {
     feature: {
-      heading: 'Coming in the next release: My Schedule by day, week, month and year',
-      unreleased: 'Not released yet.', views: 'four views: Day, Week, Month and Year', initial: 'It starts in Week',
+      heading: 'Ting 0.10.0: My Schedule by day, week, month and year',
+      views: 'four views: Day, Week, Month and Year', initial: 'It starts in Week',
       date: 'changing the view keeps the date', navigation: 'Back, Forward and Today move the period',
       year: 'Year shows all 12 months, and a click on a date opens it in Day', control: 'Press H in the panel or click Titles to hide event titles until Ting quits',
       boundary: 'only inside My Schedule: it hides nothing in selecta, Calendar or meeting apps', sharing: 'Ting does not detect screen sharing',
@@ -31,13 +31,13 @@ const facts = {
     },
     faq: {
       heading: 'Can I hide event titles in My Schedule?',
-      unreleased: 'in the next release, which is not out yet', control: 'Press H in the panel, on any keyboard layout, or click Titles.',
+      release: 'starting with 0.10.0', control: 'Press H in the panel, on any keyboard layout, or click Titles.',
       session: 'stay hidden when you change the view or date, refresh, or close and reopen the panel, until Ting quits', restart: 'after a restart they are visible again',
       sharing: 'Ting does not detect screen sharing', boundary: 'nothing is hidden in selecta, Calendar or meeting apps',
     },
     support: {
-      heading: 'My Schedule in the next release: views and hidden titles',
-      unreleased: 'ready but not released yet; the version you can install now does not have them', views: 'Views: Day, Week, Month and Year.',
+      heading: 'Ting 0.10.0: My Schedule views, hidden titles and compatibility',
+      settings: 'on save 0.9.3 drops the Scratchpad padding', views: 'Views: Day, Week, Month and Year.',
       initial: 'After Ting starts, the panel opens in Week', reopen: 'later it opens on today in the view you used last', date: 'Changing the view keeps the date.',
       navigation: 'Back, Forward and Today move the selected day, week, month or year', arrows: '← and → move the date by a day',
       year: 'Year shows all 12 months', open: 'click a date, or press Return, to open it in Day',
@@ -50,7 +50,7 @@ const facts = {
     },
     guide: {
       heading: 'Built into Ting: My Schedule',
-      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', unreleased: 'coming in the next release and are not released yet',
+      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', release: 'need Ting 0.10.0 or later',
       day: 'Day The events of one date with useful free gaps.', week: 'Week The first view after Ting starts: seven day columns', month: 'Month A calendar grid', year: 'Year All 12 months',
       open: 'Click a date, or press Return, to open it in Day', date: 'Changing the view keeps the date.', navigation: 'Back, Forward and Today move the selected day, week, month or year', arrows: '← and → move the date by a day',
       control: 'in the panel or click Titles to hide event titles, locations and calendar names',
@@ -62,8 +62,8 @@ const facts = {
   },
   ru: {
     feature: {
-      heading: 'В следующем релизе: My Schedule по дням, неделям, месяцам и годам',
-      unreleased: 'Ещё не выпущено.', views: 'четыре вида: Day, Week, Month и Year', initial: 'Сначала открывается Week',
+      heading: 'Ting 0.10.0: My Schedule по дням, неделям, месяцам и годам',
+      views: 'четыре вида: Day, Week, Month и Year', initial: 'Сначала открывается Week',
       date: 'при смене вида дата сохраняется', navigation: 'Back, Forward и Today листают период',
       year: 'Year показывает все 12 месяцев, и щелчок по дате открывает её в Day', control: 'Нажмите H в панели или кнопку Titles, чтобы скрыть названия событий до выхода из Ting',
       boundary: 'только внутри My Schedule: в selecta, Календаре и приложениях для встреч ничего не скрывается', sharing: 'демонстрацию экрана Ting не распознаёт',
@@ -71,13 +71,13 @@ const facts = {
     },
     faq: {
       heading: 'Можно ли скрыть названия событий в My Schedule?',
-      unreleased: 'в следующем релизе, который ещё не вышел', control: 'Нажмите H в панели при любой раскладке или кнопку Titles.',
+      release: 'начиная с версии 0.10.0', control: 'Нажмите H в панели при любой раскладке или кнопку Titles.',
       session: 'остаются скрытыми при смене вида и даты, обновлении, закрытии и повторном открытии панели, пока вы не выйдете из Ting', restart: 'после перезапуска они снова видны',
       sharing: 'до демонстрации экрана: Ting её не распознаёт', boundary: 'в selecta, Календаре и приложениях для встреч ничего не скрывается',
     },
     support: {
-      heading: 'My Schedule в следующем релизе: виды и скрытые названия',
-      unreleased: 'готовы, но ещё не выпущены: в версии, которую можно установить сейчас, их нет', views: 'Виды: Day, Week, Month и Year.',
+      heading: 'Ting 0.10.0: виды My Schedule, скрытые названия и совместимость',
+      settings: 'при сохранении 0.9.3 теряет поля Scratchpad', views: 'Виды: Day, Week, Month и Year.',
       initial: 'После запуска Ting панель открывается в виде Week', reopen: 'на сегодняшнем дне в том виде, который вы выбрали последним', date: 'При смене вида дата сохраняется.',
       navigation: 'Back, Forward и Today листают выбранный день, неделю, месяц или год', arrows: '← и → сдвигают дату на день',
       year: 'Year показывает все 12 месяцев', open: 'щёлкните дату или нажмите Return, чтобы открыть её в Day',
@@ -90,7 +90,7 @@ const facts = {
     },
     guide: {
       heading: 'Встроено в Ting: My Schedule',
-      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', unreleased: 'появятся в следующем релизе и ещё не выпущены',
+      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', release: 'работают в Ting 0.10.0 и новее',
       day: 'Day События одной даты и полезные свободные окна.', week: 'Week Первый вид после запуска Ting: семь колонок дней', month: 'Month Сетка месяца', year: 'Year Все 12 месяцев',
       open: 'Щёлкните дату или нажмите Return, чтобы открыть её в Day', date: 'При смене вида дата сохраняется.', navigation: 'Back, Forward и Today листают выбранный день, неделю, месяц или год', arrows: '← и → сдвигают дату на день',
       control: 'в панели или кнопку Titles, чтобы скрыть названия событий, места и имена календарей',
@@ -102,8 +102,8 @@ const facts = {
   },
   uk: {
     feature: {
-      heading: 'У наступному релізі: My Schedule за днями, тижнями, місяцями й роками',
-      unreleased: 'Ще не випущено.', views: 'чотири вигляди: Day, Week, Month і Year', initial: 'Спочатку відкривається Week',
+      heading: 'Ting 0.10.0: My Schedule за днями, тижнями, місяцями й роками',
+      views: 'чотири вигляди: Day, Week, Month і Year', initial: 'Спочатку відкривається Week',
       date: 'під час зміни вигляду дата зберігається', navigation: 'Back, Forward і Today гортають період',
       year: 'Year показує всі 12 місяців, і клацання на даті відкриває її в Day', control: 'Натисніть H у панелі або кнопку Titles, щоб приховати назви подій до виходу з Ting',
       boundary: 'лише всередині My Schedule: у selecta, Календарі та застосунках для зустрічей нічого не приховується', sharing: 'демонстрацію екрана Ting не розпізнає',
@@ -111,13 +111,13 @@ const facts = {
     },
     faq: {
       heading: 'Чи можна приховати назви подій у My Schedule?',
-      unreleased: 'у наступному релізі, який ще не вийшов', control: 'Натисніть H у панелі за будь-якої розкладки або кнопку Titles.',
+      release: 'починаючи з версії 0.10.0', control: 'Натисніть H у панелі за будь-якої розкладки або кнопку Titles.',
       session: 'лишаються прихованими під час зміни вигляду й дати, оновлення, закриття та повторного відкриття панелі, доки ви не вийдете з Ting', restart: 'після перезапуску їх знову видно',
       sharing: 'до демонстрації екрана: Ting її не розпізнає', boundary: 'в selecta, Календарі та застосунках для зустрічей нічого не приховується',
     },
     support: {
-      heading: 'My Schedule у наступному релізі: вигляди й приховані назви',
-      unreleased: 'готові, але ще не випущені: у версії, яку можна встановити зараз, їх немає', views: 'Вигляди: Day, Week, Month і Year.',
+      heading: 'Ting 0.10.0: вигляди My Schedule, приховані назви й сумісність',
+      settings: 'під час збереження 0.9.3 втрачає поля Scratchpad', views: 'Вигляди: Day, Week, Month і Year.',
       initial: 'Після запуску Ting панель відкривається у вигляді Week', reopen: 'на сьогоднішньому дні в тому вигляді, який ви вибрали останнім', date: 'Під час зміни вигляду дата зберігається.',
       navigation: 'Back, Forward і Today гортають вибраний день, тиждень, місяць або рік', arrows: '← і → зсувають дату на день',
       year: 'Year показує всі 12 місяців', open: 'клацніть дату або натисніть Return, щоб відкрити її в Day',
@@ -130,7 +130,7 @@ const facts = {
     },
     guide: {
       heading: 'Вбудовано в Ting: My Schedule',
-      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', unreleased: 'з’являться в наступному релізі й ще не випущені',
+      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', release: 'працюють у Ting 0.10.0 і новіших версіях',
       day: 'Day Події однієї дати й корисні вільні проміжки.', week: 'Week Перший вигляд після запуску Ting: сім колонок днів', month: 'Month Сітка місяця', year: 'Year Усі 12 місяців',
       open: 'Клацніть дату або натисніть Return, щоб відкрити її в Day', date: 'Під час зміни вигляду дата зберігається.', navigation: 'Back, Forward і Today гортають вибраний день, тиждень, місяць або рік', arrows: '← і → зсувають дату на день',
       control: 'у панелі або кнопку Titles, щоб приховати назви подій, місця та імена календарів',
@@ -146,7 +146,7 @@ const read = new Set();
 let checked = 0;
 
 for (const locale of ['en', 'ru', 'uk']) for (const [name, { route, tag, end }] of Object.entries(blocks)) {
-  test(`${locale} ${route}: the My Schedule ${name} block states every fact of the next Ting release`, async () => {
+  test(`${locale} ${route}: the My Schedule ${name} block states every fact of Ting 0.10.0`, async () => {
     const path = pathFor(locale, route);
     const page = await readFile(new URL(path, dist), 'utf8');
     read.add(path);
@@ -159,7 +159,8 @@ for (const locale of ['en', 'ru', 'uk']) for (const [name, { route, tag, end }] 
       assert.ok(found, `${path}: the ${name} block lost the fact «${fact}»: ${expected}`);
       checked++;
     }
-    assert.doesNotMatch(text, /\d+\.\d+/, `${path}: the ${name} block must not name a release number before the release`);
+    assert.ok(text.includes('0.10.0'), `${path}: the ${name} block does not name the release`);
+    assert.doesNotMatch(text, /next release|not released|следующем релизе|не выпущен|наступному релізі|не випущен/i, `${path}: the ${name} block says it is not released`);
     if (name === 'guide') {
       assert.ok(page.includes('<section id="my-schedule">'), `${path}: the guide section has no anchor`);
       assert.match(text, /\sH\s/, `${path}: the guide does not name the H key`);
