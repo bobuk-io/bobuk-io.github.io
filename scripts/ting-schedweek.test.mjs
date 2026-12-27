@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-// My Schedule views and hidden titles, new in Ting 0.10.0. Facts come from the README
-// and docs/releases/v0.10.0.md of bobuk-io/ting. The test reads only the built pages in dist/.
+// My Schedule in Ting 0.10.0 and 0.11.0: the feature and support blocks of 0.10.0 are history and keep
+// its facts (docs/releases/v0.10.0.md of bobuk-io/ting). The FAQ and the guide describe the versions
+// after 0.11.0; here are the facts that hold in both, and site.test.mjs has the new behavior.
+// The test reads only the built pages in dist/.
 const dist = new URL('../dist/', import.meta.url);
 const pathFor = (locale, route) => `${locale === 'en' ? '' : locale + '/'}${route}/index.html`;
 const plain = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
@@ -18,10 +20,12 @@ const blocks = {
   guide: { route: guide, tag: 'h2', end: '</section>' },
 };
 const statuses = /Accepted, Tentative, Pending (or|или|або) Declined/;
+const currentStatuses = /Accepted, Tentative, Not answered (or|или|або) Declined/;
 
 const facts = {
   en: {
     feature: {
+      history: 'In 0.10.0 and 0.11.0, My Schedule has', later: 'Later versions work differently',
       heading: 'Ting 0.10.0: My Schedule by day, week, month and year',
       views: 'four views: Day, Week, Month and Year', initial: 'It starts in Week',
       date: 'changing the view keeps the date', navigation: 'Back, Forward and Today move the period',
@@ -31,11 +35,11 @@ const facts = {
     },
     faq: {
       heading: 'Can I hide event titles in My Schedule?',
-      release: 'starting with 0.10.0', control: 'Press H in the panel, on any keyboard layout, or click Titles.',
-      session: 'stay hidden when you change the view or date, refresh, or close and reopen the panel, until Ting quits', restart: 'after a restart they are visible again',
+      release: 'In versions after 0.11.0', control: 'press H in the panel, on any keyboard layout', older: 'For 0.10.0 and 0.11.0 see Support',
       sharing: 'Ting does not detect screen sharing', boundary: 'nothing is hidden in selecta, Calendar or meeting apps',
     },
     support: {
+      history: 'This section describes only 0.10.0 and 0.11.0.',
       heading: 'Ting 0.10.0: My Schedule views, hidden titles and compatibility',
       settings: 'on save 0.9.3 drops the Scratchpad padding', views: 'Views: Day, Week, Month and Year.',
       initial: 'After Ting starts, the panel opens in Week', reopen: 'later it opens on today in the view you used last', date: 'Changing the view keeps the date.',
@@ -50,18 +54,16 @@ const facts = {
     },
     guide: {
       heading: 'Built into Ting: My Schedule',
-      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', release: 'need Ting 0.10.0 or later',
-      day: 'Day The events of one date with useful free gaps.', week: 'Week The first view after Ting starts: seven day columns', month: 'Month A calendar grid', year: 'Year All 12 months',
-      open: 'Click a date, or press Return, to open it in Day', date: 'Changing the view keeps the date.', navigation: 'Back, Forward and Today move the selected day, week, month or year', arrows: '← and → move the date by a day',
-      control: 'in the panel or click Titles to hide event titles, locations and calendar names',
-      session: 'through view and date changes, refreshes and closing and reopening the panel, until Ting quits', restart: 'After a restart titles are visible again.',
+      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', release: 'about versions after 0.11.0',
+      date: 'Changing the view keeps the date.',
       boundary: 'only inside My Schedule: it hides nothing in selecta, Calendar or meeting apps', sharing: 'Ting does not detect screen sharing',
-      statuses, reported: 'when Calendar reports it', travel: 'Travel time is not available: macOS gives apps no public way to read it', guess: 'Ting does not guess it',
+      statuses: currentStatuses, reported: 'when Calendar reports it', travel: 'Travel time is not available: macOS gives apps no public way to read it', guess: 'Ting does not guess it',
       readOnly: 'Ting never creates, edits or deletes events', storage: 'it stores no event contents',
     },
   },
   ru: {
     feature: {
+      history: 'В версиях 0.10.0 и 0.11.0 в My Schedule', later: 'Более поздние версии работают иначе',
       heading: 'Ting 0.10.0: My Schedule по дням, неделям, месяцам и годам',
       views: 'четыре вида: Day, Week, Month и Year', initial: 'Сначала открывается Week',
       date: 'при смене вида дата сохраняется', navigation: 'Back, Forward и Today листают период',
@@ -71,11 +73,11 @@ const facts = {
     },
     faq: {
       heading: 'Можно ли скрыть названия событий в My Schedule?',
-      release: 'начиная с версии 0.10.0', control: 'Нажмите H в панели при любой раскладке или кнопку Titles.',
-      session: 'остаются скрытыми при смене вида и даты, обновлении, закрытии и повторном открытии панели, пока вы не выйдете из Ting', restart: 'после перезапуска они снова видны',
+      release: 'В версиях после 0.11.0', control: 'нажмите H в панели при любой раскладке', older: 'О версиях 0.10.0 и 0.11.0 — на странице поддержки',
       sharing: 'до демонстрации экрана: Ting её не распознаёт', boundary: 'в selecta, Календаре и приложениях для встреч ничего не скрывается',
     },
     support: {
+      history: 'Этот раздел описывает только 0.10.0 и 0.11.0.',
       heading: 'Ting 0.10.0: виды My Schedule, скрытые названия и совместимость',
       settings: 'при сохранении 0.9.3 теряет поля Scratchpad', views: 'Виды: Day, Week, Month и Year.',
       initial: 'После запуска Ting панель открывается в виде Week', reopen: 'на сегодняшнем дне в том виде, который вы выбрали последним', date: 'При смене вида дата сохраняется.',
@@ -90,18 +92,16 @@ const facts = {
     },
     guide: {
       heading: 'Встроено в Ting: My Schedule',
-      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', release: 'работают в Ting 0.10.0 и новее',
-      day: 'Day События одной даты и полезные свободные окна.', week: 'Week Первый вид после запуска Ting: семь колонок дней', month: 'Month Сетка месяца', year: 'Year Все 12 месяцев',
-      open: 'Щёлкните дату или нажмите Return, чтобы открыть её в Day', date: 'При смене вида дата сохраняется.', navigation: 'Back, Forward и Today листают выбранный день, неделю, месяц или год', arrows: '← и → сдвигают дату на день',
-      control: 'в панели или кнопку Titles, чтобы скрыть названия событий, места и имена календарей',
-      session: 'при смене вида и даты, обновлении, закрытии и повторном открытии панели, пока вы не выйдете из Ting', restart: 'После перезапуска названия снова видны.',
+      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', release: 'о версиях после 0.11.0',
+      date: 'При смене вида дата сохраняется.',
       boundary: 'только внутри My Schedule: в selecta, Календаре и приложениях для встреч ничего не скрывается', sharing: 'демонстрацию экрана Ting не распознаёт',
-      statuses, reported: 'если его сообщает Календарь', travel: 'Время в пути недоступно: macOS не даёт приложениям открытого способа его прочитать', guess: 'Ting его не угадывает',
+      statuses: currentStatuses, reported: 'если его сообщает Календарь', travel: 'Время в пути недоступно: macOS не даёт приложениям открытого способа его прочитать', guess: 'Ting его не угадывает',
       readOnly: 'Ting никогда не создаёт, не меняет и не удаляет события', storage: 'не хранит их содержимое',
     },
   },
   uk: {
     feature: {
+      history: 'У версіях 0.10.0 і 0.11.0 My Schedule має', later: 'Пізніші версії працюють інакше',
       heading: 'Ting 0.10.0: My Schedule за днями, тижнями, місяцями й роками',
       views: 'чотири вигляди: Day, Week, Month і Year', initial: 'Спочатку відкривається Week',
       date: 'під час зміни вигляду дата зберігається', navigation: 'Back, Forward і Today гортають період',
@@ -111,11 +111,11 @@ const facts = {
     },
     faq: {
       heading: 'Чи можна приховати назви подій у My Schedule?',
-      release: 'починаючи з версії 0.10.0', control: 'Натисніть H у панелі за будь-якої розкладки або кнопку Titles.',
-      session: 'лишаються прихованими під час зміни вигляду й дати, оновлення, закриття та повторного відкриття панелі, доки ви не вийдете з Ting', restart: 'після перезапуску їх знову видно',
+      release: 'У версіях після 0.11.0', control: 'натисніть H у панелі за будь-якої розкладки', older: 'Про версії 0.10.0 і 0.11.0 — на сторінці підтримки',
       sharing: 'до демонстрації екрана: Ting її не розпізнає', boundary: 'в selecta, Календарі та застосунках для зустрічей нічого не приховується',
     },
     support: {
+      history: 'Цей розділ описує лише 0.10.0 і 0.11.0.',
       heading: 'Ting 0.10.0: вигляди My Schedule, приховані назви й сумісність',
       settings: 'під час збереження 0.9.3 втрачає поля Scratchpad', views: 'Вигляди: Day, Week, Month і Year.',
       initial: 'Після запуску Ting панель відкривається у вигляді Week', reopen: 'на сьогоднішньому дні в тому вигляді, який ви вибрали останнім', date: 'Під час зміни вигляду дата зберігається.',
@@ -130,13 +130,10 @@ const facts = {
     },
     guide: {
       heading: 'Вбудовано в Ting: My Schedule',
-      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', release: 'працюють у Ting 0.10.0 і новіших версіях',
-      day: 'Day Події однієї дати й корисні вільні проміжки.', week: 'Week Перший вигляд після запуску Ting: сім колонок днів', month: 'Month Сітка місяця', year: 'Year Усі 12 місяців',
-      open: 'Клацніть дату або натисніть Return, щоб відкрити її в Day', date: 'Під час зміни вигляду дата зберігається.', navigation: 'Back, Forward і Today гортають вибраний день, тиждень, місяць або рік', arrows: '← і → зсувають дату на день',
-      control: 'у панелі або кнопку Titles, щоб приховати назви подій, місця та імена календарів',
-      session: 'під час зміни вигляду й дати, оновлення, закриття та повторного відкриття панелі, доки ви не вийдете з Ting', restart: 'Після перезапуску назви знову видно.',
+      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', release: 'про версії після 0.11.0',
+      date: 'Під час зміни вигляду дата зберігається.',
       boundary: 'лише всередині My Schedule: у selecta, Календарі та застосунках для зустрічей нічого не приховується', sharing: 'демонстрацію екрана Ting не розпізнає',
-      statuses, reported: 'якщо його повідомляє Календар', travel: 'Час у дорозі недоступний: macOS не дає застосункам відкритого способу його прочитати', guess: 'Ting його не вгадує',
+      statuses: currentStatuses, reported: 'якщо його повідомляє Календар', travel: 'Час у дорозі недоступний: macOS не дає застосункам відкритого способу його прочитати', guess: 'Ting його не вгадує',
       readOnly: 'Ting ніколи не створює, не змінює й не видаляє події', storage: 'не зберігає їхній вміст',
     },
   },
@@ -146,7 +143,7 @@ const read = new Set();
 let checked = 0;
 
 for (const locale of ['en', 'ru', 'uk']) for (const [name, { route, tag, end }] of Object.entries(blocks)) {
-  test(`${locale} ${route}: the My Schedule ${name} block states every fact of Ting 0.10.0`, async () => {
+  test(`${locale} ${route}: the My Schedule ${name} block states every fact`, async () => {
     const path = pathFor(locale, route);
     const page = await readFile(new URL(path, dist), 'utf8');
     read.add(path);

@@ -1584,3 +1584,85 @@ test('Ting calculation source privacy in every locale', async () => {
     for (const text of texts) assert.ok(block.includes(text), `${locale}: ${text}`);
   }
 });
+
+// My Schedule in versions after 0.11.0. Facts come from the README, docs/CONFIGURING.md and
+// docs/releases/unreleased.md of bobuk-io/ting. A block whose heading names a version («Ting 0.10.0: …»)
+// is history: its text never counts here, neither for a required fact nor as an old instruction.
+const plainText = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
+  .replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim();
+/** The text blocks of a built page: a heading or a FAQ question and what follows it up to the next one. */
+const textBlocks = page => page.slice(page.indexOf('<main'), page.indexOf('</main>'))
+  .split(/(?=<h[1-3]\b|<summary\b)/).slice(1)
+  .map(block => ({ heading: plainText(block.match(/^<(h[1-3]|summary)\b[^>]*>(.*?)<\/\1>/s)?.[2] ?? ''), text: plainText(block) }));
+const isHistory = ({ heading }) => /Ting \d+\.\d+\.\d+/.test(heading);
+const currentSchedule = page => textBlocks(page).filter(block => !isHistory(block) && block.text.includes('My Schedule'));
+
+const allButtons = /Back, (?:Today, )?Forward, (?:Today, )?Titles (?:and|и|і) Refresh/;
+const scheduleFacts = {
+  en: {
+    'apps/ting': {
+      'Which views and keys does My Schedule have?': ['after 0.11.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens the details', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
+      'Can I hide event titles in My Schedule?': ['after 0.11.0', 'also after a restart, until you press H again', 'Titles hidden · H to show', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
+    },
+    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['after 0.11.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', 'A double-click does not join', 'also after a restart, until you press H again', 'Titles hidden · H to show', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
+    'apps/ting/privacy': { 'My Schedule': ['after 0.11.0', 'it never creates, changes or deletes events', 'Only then does Ting load the people invited, with their replies, and the notes of that one event', 'clears them from memory when you close the details or the panel, or hide titles', 'no event contents on disk', 'only as My Schedule shows them', 'Ting still reads the events, and nothing changes in Calendar, meeting apps or selecta'] },
+    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['after 0.11.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'a double-click on an event shows its details', 'also after a restart, until you press H again', 'Titles hidden · H to show', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
+  },
+  ru: {
+    'apps/ting': {
+      'Какие виды и клавиши есть в My Schedule?': ['после 0.11.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывают подробности', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
+      'Можно ли скрыть названия событий в My Schedule?': ['после 0.11.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'Titles hidden · H to show', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
+    },
+    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['после 0.11.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', 'Двойной щелчок не подключает к встрече', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'Titles hidden · H to show', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
+    'apps/ting/privacy': { 'My Schedule': ['после 0.11.0', 'он никогда не создаёт, не меняет и не удаляет события', 'Только тогда Ting загружает для показа приглашённых с их ответами и заметки этого одного события', 'удаляет их из памяти, когда вы закрываете подробности или панель либо скрываете названия', 'Содержимое событий Ting на диске не хранит', 'только в самой панели My Schedule', 'Ting по-прежнему читает события, а в Календаре, приложениях для встреч и selecta, где есть своя настройка, ничего не меняется'] },
+    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['после 0.11.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'двойной щелчок по событию показывают подробности', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'Titles hidden · H to show', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
+  },
+  uk: {
+    'apps/ting': {
+      'Які вигляди та клавіші є в My Schedule?': ['після 0.11.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкривають подробиці', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
+      'Чи можна приховати назви подій у My Schedule?': ['після 0.11.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'Titles hidden · H to show', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
+    },
+    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['після 0.11.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', 'Подвійне клацання не під’єднує до зустрічі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'Titles hidden · H to show', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
+    'apps/ting/privacy': { 'My Schedule': ['після 0.11.0', 'він ніколи не створює, не змінює й не видаляє події', 'Лише тоді Ting завантажує для показу запрошених з їхніми відповідями та нотатки цієї однієї події', 'видаляє їх із пам’яті, коли ви закриваєте подробиці чи панель або приховуєте назви', 'Вміст подій Ting на диску не зберігає', 'лише в самій панелі My Schedule', 'Ting і далі читає події, а в Календарі, застосунках для зустрічей і selecta, де є власне налаштування, нічого не змінюється'] },
+    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['після 0.11.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'подвійне клацання на події показують подробиці', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'Titles hidden · H to show', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
+  },
+};
+/** What Ting 0.7.26–0.11.0 did, in the words the site used for it. */
+const oldSchedule = {
+  en: [/until Ting quits/i, /after a restart (titles|they) are visible/i, /a new Ting starts with titles visible/i, /click Titles/i, /Back, Forward and Today move/i, /double-click joins/i, /(starts? in|opens in) Week|first view after Ting starts/i, /to open it in Day|opens it in Day/i, /marks the dates|have events marked/i, /\bPending\b/, /four views/i, /looks at event notes only to find/i, /meeting service stay visible/i],
+  ru: [/не выйдете из Ting|до выхода из Ting/i, /после перезапуска (названия|они) снова видны/i, /с видимыми названиями/i, /кнопку Titles/i, /Back, Forward и Today листают/i, /двойной щелчок подключают/i, /открывается (в виде )?Week|Первый вид после запуска/i, /открыть её в Day|открывает её в Day/i, /отмечает даты|с отметками на датах/i, /\bPending\b/, /четыре вида/i, /заметки событий только ради/i, /сервис встречи остаются видны/i],
+  uk: [/не вийдете з Ting|до виходу з Ting/i, /після перезапуску (назви|їх) знову видно/i, /з видимими назвами/i, /кнопку Titles/i, /Back, Forward і Today гортають/i, /подвійне клацання під’єднують/i, /відкривається (у вигляді )?Week|Перший вигляд після запуску/i, /відкрити її в Day|відкриває її в Day/i, /позначає дати|з позначками на датах/i, /\bPending\b/, /чотири вигляди/i, /нотатки подій лише заради/i, /сервіс зустрічі лишаються видимими/i],
+};
+
+for (const locale of locales) for (const [route, sections] of Object.entries(scheduleFacts[locale])) {
+  test(`${locale} ${route}: the current My Schedule text has the behavior after 0.11.0 and no older instruction`, async () => {
+    const blocks = currentSchedule(await html(pathFor(locale, route)));
+    let checked = 0;
+    for (const [heading, facts] of Object.entries(sections)) {
+      const found = blocks.filter(block => block.heading === heading);
+      assert.equal(found.length, 1, `${locale} ${route}: ${found.length} current blocks «${heading}»`);
+      for (const fact of facts) {
+        assert.ok(fact instanceof RegExp ? fact.test(found[0].text) : found[0].text.includes(fact), `${locale} ${route}: «${heading}» lost ${fact}`);
+        checked++;
+      }
+    }
+    assert.ok(checked >= 7, `${locale} ${route}: only ${checked} facts were checked`);
+    for (const { heading, text } of blocks) for (const old of oldSchedule[locale]) {
+      assert.doesNotMatch(text, old, `${locale} ${route}: «${heading}» gives an instruction of an older version`);
+    }
+  });
+}
+
+test('the old My Schedule instructions are found in the 0.10.0 history of every locale, so the patterns still match real text', async () => {
+  for (const locale of locales) {
+    const history = [];
+    for (const route of ['apps/ting', 'apps/ting/support']) {
+      history.push(...textBlocks(await html(pathFor(locale, route))).filter(block => isHistory(block) && block.heading.includes('Ting 0.10.0:')));
+    }
+    assert.equal(history.length, 2, `${locale}: the 0.10.0 blocks are gone`);
+    for (const { heading, text } of history) {
+      assert.ok(text.includes('0.11.0'), `${locale}: «${heading}» does not say which versions it describes`);
+      assert.ok(oldSchedule[locale].filter(old => old.test(text)).length >= 5, `${locale}: «${heading}» lost the behavior of its version`);
+    }
+  }
+});
