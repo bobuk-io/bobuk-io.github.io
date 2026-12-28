@@ -385,6 +385,64 @@ test('HAScS 0.3.3 announces shared localized hints in every locale', async () =>
   }
 });
 
+test('lowkey address result and profile in every locale', async () => {
+  if (!installable('lowkey')) return;
+  // The preview is not released: it is announced for after 0.1.7. The routing it shows already ships.
+  const facts = {
+    en: {
+      preview: ['Coming next: how will I see what Return opens, and in which profile?', [
+        'Not released yet: this comes in the next version of lowkey, after 0.1.7', 'before you press Return: the action and the profile',
+        'If Command-Return does something else, it will have its own line', 'or its alias if there is no title, and never the domain', 'two saved profiles on the same domain',
+        'the one profile that all windows opened by address use', 'no tabs and no permanent address bar']],
+      routes: ['What do Return, Command-Return and Command-Shift-L open?', [
+        'Command-L with an alias shows the site’s existing window, even a hidden one; if the site has no window, it opens a new one. Command-Return does the same.',
+        'Command-L with an address replaces the page of an ordinary window, and Command-Return opens a new ordinary window instead',
+        'From a saved-site window, or with no window, both keys open a new ordinary window',
+        'in the current window and keeps its exact profile, also in popups; Command-Return does the same',
+        'It never switches to the alias’s own profile', 'already works in the released version']],
+      features: ['Coming next, not released yet: the panel will show what Return opens and in which profile', 'with Return or Command-Return'],
+    },
+    ru: {
+      preview: ['Скоро: как увидеть, что откроет Return и в каком профиле?', [
+        'Ещё не выпущено: это появится в следующей версии lowkey, после 0.1.7', 'ещё до нажатия Return: действие и профиль',
+        'Если Command-Return делает другое, для него будет своя строка', 'а без названия — по алиасу, но никогда по домену', 'два сохранённых профиля на одном домене',
+        'один общий профиль всех окон, открытых по адресу', 'без вкладок и постоянной адресной строки']],
+      routes: ['Что открывают Return, Command-Return и Command-Shift-L?', [
+        'Command-L с алиасом показывает уже открытое окно сайта, даже скрытое; если окна нет, открывает новое. Command-Return делает то же самое.',
+        'Command-L с адресом заменяет страницу обычного окна, а Command-Return вместо этого открывает новое обычное окно',
+        'Из окна сохранённого сайта, а также когда окон нет, и Return, и Command-Return открывают новое обычное окно',
+        'в текущем окне и сохраняет именно его профиль, в том числе во всплывающих окнах; Command-Return делает то же самое',
+        'На собственный профиль алиаса lowkey при этом не переключается', 'уже работает в выпущенной версии']],
+      features: ['Скоро, ещё не выпущено: панель покажет, что откроет Return и в каком профиле', 'и по Return, и по Command-Return'],
+    },
+    uk: {
+      preview: ['Незабаром: як побачити, що відкриє Return і в якому профілі?', [
+        'Ще не випущено: це з’явиться в наступній версії lowkey, після 0.1.7', 'ще до натискання Return: дію та профіль',
+        'Якщо Command-Return робить інше, для нього буде окремий рядок', 'а без назви — аліас, але ніколи не домен', 'два збережені профілі на одному домені',
+        'один спільний профіль усіх вікон, відкритих за адресою', 'без вкладок і постійного адресного рядка']],
+      routes: ['Що відкривають Return, Command-Return і Command-Shift-L?', [
+        'Command-L з аліасом показує вже відкрите вікно сайту, навіть приховане; якщо вікна немає, відкриває нове. Command-Return робить те саме.',
+        'Command-L з адресою замінює сторінку звичайного вікна, а Command-Return натомість відкриває нове звичайне вікно',
+        'З вікна збереженого сайту, а також коли вікон немає, і Return, і Command-Return відкривають нове звичайне вікно',
+        'в поточному вікні та зберігає саме його профіль, зокрема у спливних вікнах; Command-Return робить те саме',
+        'На власний профіль аліаса lowkey при цьому не перемикається', 'вже працює у випущеній версії']],
+      features: ['Незабаром, ще не випущено: панель покаже, що відкриє Return і в якому профілі', 'і за Return, і за Command-Return'],
+    },
+  };
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/lowkey'));
+    const { preview, routes, features } = facts[locale];
+    for (const [[question, texts], labels] of [[preview, ['replace this page · shared ordinary profile', 'profile “Mail (work)”']], [routes, []]]) {
+      const answer = app.split(`<summary>${question}</summary>`)[1]?.split('</details>')[0];
+      assert.ok(answer, `${locale}: lowkey has no question "${question}"`);
+      for (const text of [...texts, ...labels]) assert.ok(answer.includes(text), `${locale}: "${question}" missing "${text}"`);
+    }
+    const cards = app.split('<section class="features wrap">')[1]?.split('</section>')[0];
+    assert.ok(cards, `${locale}: lowkey has no feature cards`);
+    for (const text of features) assert.ok(cards.includes(text), `${locale}: lowkey feature cards missing "${text}"`);
+  }
+});
+
 test('lowkey 0.1.6 announces js and list-frames in every locale', async () => {
   if (!installable('lowkey')) return;
   for (const locale of locales) {
