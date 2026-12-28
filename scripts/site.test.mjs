@@ -46,6 +46,20 @@ test('Splash Finish feed serves signed versioned GitHub archives', async () => {
   assert.match(feed, /sparkle:edSignature="[^"]+"/);
 });
 
+test('Ahti documents what it knows, Homebrew, the Trash and its Russian interface in every locale', async () => {
+  if (!snapshot.repositories.includes('ahti')) return;
+  const russian = { en: 'interface is in Russian', ru: 'только на русском', uk: 'лише російською' };
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/ahti'));
+    for (const text of ['brew install --cask bobuk-io/tap/ahti', 'brew trust --cask bobuk-io/tap/ahti', 'brew upgrade --cask bobuk-io/tap/ahti',
+      'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', russian[locale]]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
+    const support = await html(pathFor(locale, 'apps/ahti/support'));
+    for (const text of ['brew uninstall --cask bobuk-io/tap/ahti', '--zap', 'SECURITY.md']) assert.ok(support.includes(text), `${locale}: support missing ${text}`);
+    const privacy = await html(pathFor(locale, 'apps/ahti/privacy'));
+    for (const text of ['Application Support/Ahti/agent', 'Jev', '--zap']) assert.ok(privacy.includes(text), `${locale}: privacy missing ${text}`);
+  }
+});
+
 test('Ting shows how to set a second leader in every locale', async () => {
   if (!snapshot.repositories.includes('ting')) return;
   for (const locale of locales) {

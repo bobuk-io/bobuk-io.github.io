@@ -45,6 +45,21 @@
     "featured": true
   },
   {
+    "slug": "ahti",
+    "repoName": "ahti",
+    "name": "Ahti",
+    "repo": "https://github.com/bobuk-io/ahti",
+    "platform": "macOS",
+    "icon": "/images/ahti-icon.png",
+    "accent": "#5D728A",
+    "companions": [
+      "Claude Code",
+      "Codex",
+      "Xcode"
+    ],
+    "socialImage": "/images/ahti.png"
+  },
+  {
     "slug": "lowkey",
     "repoName": "lowkey",
     "name": "lowkey",

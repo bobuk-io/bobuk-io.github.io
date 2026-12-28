@@ -1,0 +1,133 @@
+import type { AppCopy } from '../types';
+import type { Locale } from '../../i18n';
+// Ahti: https://github.com/bobuk-io/ahti. Keep facts consistent with its README and release notes; write all three locales.
+// Real windows of Ahti 0.1.0 on a made-up disk (AHTI_HOME); the app's UI is Russian in every locale.
+const map = { src: '/images/shots/ahti/map.webp', width: 2360, height: 1486 };
+const agents = { src: '/images/shots/ahti/agents.webp', width: 2360, height: 1530 };
+const settings = { src: '/images/shots/ahti/settings.webp', width: 960, height: 1646 };
+const copy: Record<Locale, AppCopy> = {
+  en: {
+    category: 'For a developer’s disk', tagline: 'Knows what a developer keeps.',
+    description: 'A disk cleaner that understands a developer’s Mac. Ordinary cleaners see a big folder; Ahti sees builds of a project you left in spring, old toolchains, an emulator nobody starts, models you tried once and half a year of conversations with Codex.',
+    shots: [
+      { ...map, caption: 'Everything big on one map: size against time without use.', alt: 'The Ahti window with a map of dots: Xcode builds, a Rust target, node_modules, Android emulators, films and programs by size and time without use. An amber corner marks things over 1 GB untouched for half a year; the list on the right has 7 of 13 marked, 38.7 GB.' },
+      { ...agents, caption: 'Codex from inside: conversations by month, pictures, old versions.', alt: 'Inside the Codex folder: conversations by month, pictures, logs and two old versions as dots and as a list, nothing marked. The line below says that settings, sign-in, memory and databases stay.' },
+      { ...settings, caption: 'Themes, the agent for the chat and the key for Jev.', alt: 'Ahti’s settings: mode, theme and colors with a preview, the chat agent Codex with its model and effort, and an empty field for the Jev key.' },
+    ],
+    features: [
+      { title: 'It speaks developer', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, simulators, Android emulators and SDK, Ollama, LM Studio, Hugging Face, Homebrew: each opens into parts with names, not files.' },
+      { title: 'It knows your AI agents', text: 'About thirty of them, Claude Code, Codex, Gemini, Cursor and pi among them: conversations by project or month, caches and old versions. Settings, logins, memory and skills stay.' },
+      { title: 'It asks git first', text: 'Beside a project or worktree it says what would be lost: changes that are not committed, commits never pushed, stashes, .env files. Clones that share blocks count once, so “frees” means what it says.' },
+      { title: 'Nothing goes by itself', text: 'Things go to the Trash when you press the button, and Command-Z brings them back. What only its own program can remove, such as a simulator, is deleted after a separate question.' },
+    ],
+    installNote: 'Requires macOS 14 or later. The interface is in Russian for now.',
+    steps: [
+      { title: 'Install with Homebrew', text: 'The tap installs the signed, notarized universal app. If Homebrew asks you to trust the cask, run brew trust --cask bobuk-io/tap/ahti and repeat. Or download the ZIP from GitHub Releases and move Ahti.app to /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      { title: 'Let it see the disk', text: 'macOS asks for Desktop, Documents and Downloads. For the whole home folder turn Ahti on in System Settings › Privacy & Security › Full Disk Access.' },
+      { title: 'Drag the corner', text: 'Everything bigger and older than the amber corner goes into the list. Look inside folders with a double-click, check the marks and move things to the Trash.' },
+    ],
+    faq: [
+      { question: 'How is it different from other cleaners?', answer: 'It knows what lies on a developer’s disk and says it in words: whose build it is, which toolchain, which project a conversation belongs to, and what happens when it goes: it is built again, downloaded again, or lost for good.' },
+      { question: 'What does it mark in advance?', answer: 'Caches and builds untouched for 7 days, and programs whose last launch is known. Personal and unclear things, models, simulators and toolchains are never marked, and inside a folder nothing is.' },
+      { question: 'What does the agent in the chat do?', answer: 'Command-J opens a chat with Codex, Claude, Gemini or another agent you already have. Say what should go, and it adds things to the list and marks them. It removes nothing: that is always your click.' },
+      { question: 'Can I get things back?', answer: 'From the Trash, yes: Command-Z or by hand, until you empty it. Parts removed by their own program (simctl, sdkmanager, uv, npm, Ollama) have no way back, so Ahti asks about them first.' },
+      { question: 'How do I update it?', answer: 'Run brew upgrade --cask bobuk-io/tap/ahti, or replace the app with a new release. Ahti does not look for updates itself.' },
+    ],
+    supportIntro: 'When something is missing from the map, and what to send when something goes wrong.',
+    support: [
+      { title: 'Something is not on the map', paragraphs: [], items: ['The map shows files and folders of 200 MB or more.', 'When the line under the map says that folders are closed, turn on Full Disk Access for Ahti and read the disk again with Command-R.', 'Mail, messages, passwords, iCloud files, .ssh and .config are never listed.'] },
+      { title: 'A thing cannot be removed', paragraphs: [], items: ['Close Steam, Final Cut or the Android emulator it belongs to.', 'Files an agent holds open, the version in use and conversations changed within the last hour stay.', 'The space may come back only after the Trash is emptied; local Time Machine snapshots can hold it for about a day more.'] },
+      { title: 'Report a problem safely', paragraphs: ['Open an issue on GitHub with the Ahti and macOS versions and what you expected. When a tool or an agent is missing, name it and describe the layout of its folder. Remove user names, project names and keys from paths and screenshots. For security problems, follow SECURITY.md instead of a public issue.'] },
+      { title: 'Uninstall', paragraphs: ['Your files are not touched. Add --zap to delete Ahti’s settings too.'], items: ['brew uninstall --cask bobuk-io/tap/ahti, or delete /Applications/Ahti.app.', 'If you used Jev, first press Delete («Удалить») beside its key in Settings.'] },
+    ],
+    privacyTitle: 'It looks at your disk and tells nobody', privacyIntro: 'Ahti reads names, sizes and dates to draw the map. It has no account, no analytics and no server of its own.',
+    privacy: [
+      { title: 'Data stored on the Mac', paragraphs: ['The theme and the choice of agent are kept in Ahti’s preferences. The chat agent has a working folder in ~/Library/Application Support/Ahti/agent. The Jev key is kept in Keychain. The conversations of your agents are not read: only their names, sizes and dates.'] },
+      { title: 'Network requests', paragraphs: ['By itself Ahti sends nothing. On your click, the chat agent gets names, folders, sizes, dates and the state in git through your own account with it, with the home folder written as ~; it runs in a sandbox. Jev gets the name of an unclear folder, of the one above and up to twelve names inside. “Check with the git server” asks your repository’s server. No file content is sent.'] },
+      { title: 'Deleting data', paragraphs: ['Delete the Jev key in Settings, then run brew uninstall --cask --zap bobuk-io/tap/ahti. What your agent keeps about the chat is in its own history.'] },
+    ],
+  },
+  ru: {
+    category: 'Для диска разработчика', tagline: 'Знает, что хранит разработчик.',
+    description: 'Чистильщик диска, который понимает Mac разработчика. Обычные программы видят большую папку, а Ahti видит сборки проекта, заброшенного весной, старые тулчейны, эмулятор, который никто не запускает, модели, опробованные один раз, и полгода разговоров с Codex.',
+    shots: [
+      { ...map, caption: 'Всё большое на одной карте: размер и время без дела.', alt: 'Окно Ahti с картой точек: сборки Xcode, target от Rust, node_modules, эмуляторы Android, фильмы и программы по размеру и времени без использования. Янтарный угол отделяет вещи больше 1 ГБ, которые не трогали полгода; в списке справа отмечено 7 из 13, 38,7 ГБ.' },
+      { ...agents, caption: 'Codex изнутри: разговоры по месяцам, картинки, старые версии.', alt: 'Внутри папки Codex: разговоры по месяцам, картинки, журналы и две старые версии точками и списком, ничего не отмечено. Строка внизу говорит, что настройки, вход, память и базы остаются.' },
+      { ...settings, caption: 'Темы, агент для чата и ключ для Jev.', alt: 'Настройки Ahti: режим, тема и цвета с образцом, агент для чата Codex с моделью и усилием, пустое поле для ключа Jev.' },
+    ],
+    features: [
+      { title: 'Говорит на языке разработчика', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, симуляторы, эмуляторы Android и SDK, Ollama, LM Studio, Hugging Face, Homebrew: каждая папка раскрывается на части с понятными именами, а не на файлы.' },
+      { title: 'Знает ваших ИИ-агентов', text: 'Около тридцати, среди них Claude Code, Codex, Gemini, Cursor и pi: разговоры по проектам или месяцам, кэши и старые версии. Настройки, вход, память и навыки остаются.' },
+      { title: 'Сначала спрашивает git', text: 'Рядом с проектом или worktree написано, что пропадёт: незакоммиченные изменения, неотправленные коммиты, stash, файлы .env. Клоны с общими блоками считаются один раз, поэтому «освободится» значит именно это.' },
+      { title: 'Ничего не исчезает само', text: 'Вещи уходят в Корзину по вашему нажатию, а ⌘Z возвращает их. То, что умеет удалить только своя программа, например симулятор, удаляется после отдельного вопроса.' },
+    ],
+    installNote: 'Нужна macOS 14 или новее. Интерфейс пока только на русском.',
+    steps: [
+      { title: 'Установите через Homebrew', text: 'Tap ставит подписанное и нотаризованное универсальное приложение. Если Homebrew просит доверить cask, выполните brew trust --cask bobuk-io/tap/ahti и повторите. Или скачайте ZIP из GitHub Releases и перенесите Ahti.app в /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      { title: 'Дайте увидеть диск', text: 'macOS спросит о Рабочем столе, Документах и Загрузках. Чтобы видеть всю домашнюю папку, включите Ahti в Системных настройках › Конфиденциальность и безопасность › Полный доступ к диску.' },
+      { title: 'Потяните за угол', text: 'Всё, что больше и старше янтарного угла, попадает в список. Загляните в папки двойным щелчком, проверьте отметки и уберите лишнее в Корзину.' },
+    ],
+    faq: [
+      { question: 'Чем он отличается от других чистильщиков?', answer: 'Он знает, что лежит на диске разработчика, и говорит об этом словами: чья это сборка, какой тулчейн, к какому проекту относится разговор и что будет, если это убрать: соберётся заново, скачается заново или пропадёт насовсем.' },
+      { question: 'Что он отмечает заранее?', answer: 'Кэши и сборки, которые не трогали 7 дней, и программы, о которых известен последний запуск. Личное и непонятное, модели, симуляторы и тулчейны не отмечаются никогда, а внутри папок не отмечается ничего.' },
+      { question: 'Что делает агент в чате?', answer: '⌘J открывает чат с Codex, Claude, Gemini или другим агентом, который у вас уже есть. Скажите, что убрать, и он добавит вещи в список и отметит их. Сам он ничего не удаляет: это всегда ваше нажатие.' },
+      { question: 'Можно ли всё вернуть?', answer: 'Из Корзины — да: через ⌘Z или вручную, пока вы её не очистили. Части, которые удаляет их собственная программа (simctl, sdkmanager, uv, npm, Ollama), вернуть нельзя, поэтому о них Ahti сначала спрашивает.' },
+      { question: 'Как обновить?', answer: 'Выполните brew upgrade --cask bobuk-io/tap/ahti или замените приложение новым релизом. Сам Ahti обновления не ищет.' },
+    ],
+    supportIntro: 'Если чего-то нет на карте и что прислать, когда что-то пошло не так.',
+    support: [
+      { title: 'Чего-то нет на карте', paragraphs: [], items: ['На карте видны файлы и папки от 200 МБ.', 'Если строка под картой говорит, что папки закрыты, включите для Ahti полный доступ к диску и проверьте диск заново: ⌘R.', 'Почта, сообщения, пароли, файлы iCloud, .ssh и .config не показываются никогда.'] },
+      { title: 'Вещь не убирается', paragraphs: [], items: ['Закройте Steam, Final Cut или эмулятор Android, которому она принадлежит.', 'Остаются файлы, открытые агентом, версия в работе и разговоры, которые менялись в последний час.', 'Место может вернуться только после очистки Корзины, а локальные снимки Time Machine держат его ещё около суток.'] },
+      { title: 'Как безопасно сообщить о проблеме', paragraphs: ['Откройте issue на GitHub: версии Ahti и macOS и чего вы ожидали. Если не хватает инструмента или агента, назовите его и опишите, как устроена его папка. Уберите из путей и снимков имена пользователя, проектов и ключи. О проблемах безопасности пишите по SECURITY.md, а не в публичный issue.'] },
+      { title: 'Удаление', paragraphs: ['Ваши файлы не затрагиваются. С --zap удалятся и настройки Ahti.'], items: ['brew uninstall --cask bobuk-io/tap/ahti или удалите /Applications/Ahti.app.', 'Если вы пользовались Jev, сначала нажмите «Удалить» рядом с его ключом в настройках.'] },
+    ],
+    privacyTitle: 'Смотрит на диск и никому не рассказывает', privacyIntro: 'Ahti читает имена, размеры и даты, чтобы нарисовать карту. У него нет аккаунта, аналитики и своего сервера.',
+    privacy: [
+      { title: 'Что хранится на Mac', paragraphs: ['Тема и выбор агента лежат в настройках Ahti. У агента для чата есть рабочая папка в ~/Library/Application Support/Ahti/agent. Ключ Jev хранится в Связке ключей. Разговоры ваших агентов Ahti не читает: только имена, размеры и даты.'] },
+      { title: 'Сетевые запросы', paragraphs: ['Сам Ahti ничего не отправляет. По вашему нажатию агент в чате получает имена, папки, размеры, даты и состояние в git через ваш собственный аккаунт у него, домашняя папка при этом пишется как ~; работает он в песочнице. Jev получает имя непонятной папки, имя папки над ней и до двенадцати имён внутри. Проверка у git-сервера обращается к серверу вашего репозитория. Содержимое файлов не уходит.'] },
+      { title: 'Удаление данных', paragraphs: ['Удалите ключ Jev в настройках, затем выполните brew uninstall --cask --zap bobuk-io/tap/ahti. То, что агент помнит о чате, остаётся в его собственной истории.'] },
+    ],
+  },
+  uk: {
+    category: 'Для диска розробника', tagline: 'Знає, що зберігає розробник.',
+    description: 'Чистильник диска, який розуміє Mac розробника. Звичайні програми бачать велику папку, а Ahti бачить збірки проєкту, покинутого навесні, старі тулчейни, емулятор, який ніхто не запускає, моделі, випробувані один раз, і пів року розмов із Codex.',
+    shots: [
+      { ...map, caption: 'Усе велике на одній карті: розмір і час без діла.', alt: 'Вікно Ahti з картою точок: збірки Xcode, target від Rust, node_modules, емулятори Android, фільми й програми за розміром і часом без використання. Бурштиновий кут відділяє речі понад 1 ГБ, яких не торкалися пів року; у списку праворуч позначено 7 із 13, 38,7 ГБ.' },
+      { ...agents, caption: 'Codex зсередини: розмови за місяцями, картинки, старі версії.', alt: 'Усередині папки Codex: розмови за місяцями, картинки, журнали й дві старі версії точками та списком, нічого не позначено. Рядок унизу каже, що налаштування, вхід, пам’ять і бази лишаються.' },
+      { ...settings, caption: 'Теми, агент для чату й ключ для Jev.', alt: 'Налаштування Ahti: режим, тема й кольори зі зразком, агент для чату Codex із моделлю та зусиллям, порожнє поле для ключа Jev.' },
+    ],
+    features: [
+      { title: 'Говорить мовою розробника', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, симулятори, емулятори Android і SDK, Ollama, LM Studio, Hugging Face, Homebrew: кожна папка розкривається на частини зі зрозумілими назвами, а не на файли.' },
+      { title: 'Знає ваших ШІ-агентів', text: 'Близько тридцяти, серед них Claude Code, Codex, Gemini, Cursor і pi: розмови за проєктами або місяцями, кеші й старі версії. Налаштування, вхід, пам’ять і навички лишаються.' },
+      { title: 'Спершу питає git', text: 'Поруч із проєктом або worktree написано, що зникне: незакомічені зміни, невідправлені коміти, stash, файли .env. Клони зі спільними блоками рахуються один раз, тож «звільниться» означає саме це.' },
+      { title: 'Ніщо не зникає саме', text: 'Речі йдуть до Смітника за вашим натисканням, а ⌘Z повертає їх. Те, що вміє видалити лише власна програма, наприклад симулятор, видаляється після окремого запитання.' },
+    ],
+    installNote: 'Потрібна macOS 14 або новіша. Інтерфейс поки що лише російською.',
+    steps: [
+      { title: 'Установіть через Homebrew', text: 'Tap ставить підписаний і нотаризований універсальний застосунок. Якщо Homebrew просить довірити cask, виконайте brew trust --cask bobuk-io/tap/ahti і повторіть. Або завантажте ZIP із GitHub Releases і перенесіть Ahti.app до /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      { title: 'Дайте побачити диск', text: 'macOS запитає про Робочий стіл, Документи й Завантаження. Щоб бачити всю домашню папку, увімкніть Ahti в Системних параметрах › Приватність і безпека › Повний доступ до диска.' },
+      { title: 'Потягніть за кут', text: 'Усе, що більше й старше за бурштиновий кут, потрапляє до списку. Зазирніть у папки подвійним клацанням, перевірте позначки й приберіть зайве до Смітника.' },
+    ],
+    faq: [
+      { question: 'Чим він відрізняється від інших чистильників?', answer: 'Він знає, що лежить на диску розробника, і каже про це словами: чия це збірка, який тулчейн, до якого проєкту належить розмова і що буде, якщо це прибрати: збереться заново, завантажиться заново чи зникне назавжди.' },
+      { question: 'Що він позначає заздалегідь?', answer: 'Кеші та збірки, яких не торкалися 7 днів, і програми, про які відомий останній запуск. Особисте й незрозуміле, моделі, симулятори й тулчейни не позначаються ніколи, а всередині папок не позначається нічого.' },
+      { question: 'Що робить агент у чаті?', answer: '⌘J відкриває чат із Codex, Claude, Gemini або іншим агентом, який у вас уже є. Скажіть, що прибрати, і він додасть речі до списку й позначить їх. Сам він нічого не видаляє: це завжди ваше натискання.' },
+      { question: 'Чи можна все повернути?', answer: 'Зі Смітника — так: через ⌘Z або вручну, доки ви його не спорожнили. Частини, які видаляє їхня власна програма (simctl, sdkmanager, uv, npm, Ollama), повернути не можна, тому про них Ahti спершу питає.' },
+      { question: 'Як оновити?', answer: 'Виконайте brew upgrade --cask bobuk-io/tap/ahti або замініть застосунок новим релізом. Сам Ahti оновлень не шукає.' },
+    ],
+    supportIntro: 'Якщо чогось немає на карті й що надіслати, коли щось пішло не так.',
+    support: [
+      { title: 'Чогось немає на карті', paragraphs: [], items: ['На карті видно файли й папки від 200 МБ.', 'Якщо рядок під картою каже, що папки закриті, увімкніть для Ahti повний доступ до диска й перевірте диск заново: ⌘R.', 'Пошта, повідомлення, паролі, файли iCloud, .ssh і .config не показуються ніколи.'] },
+      { title: 'Річ не прибирається', paragraphs: [], items: ['Закрийте Steam, Final Cut або емулятор Android, якому вона належить.', 'Лишаються файли, відкриті агентом, версія в роботі й розмови, що змінювалися за останню годину.', 'Місце може повернутися лише після очищення Смітника, а локальні знімки Time Machine тримають його ще близько доби.'] },
+      { title: 'Як безпечно повідомити про проблему', paragraphs: ['Відкрийте issue на GitHub: версії Ahti й macOS і чого ви очікували. Якщо бракує інструмента чи агента, назвіть його й опишіть, як улаштована його папка. Приберіть зі шляхів і знімків імена користувача, проєктів і ключі. Про проблеми безпеки пишіть за SECURITY.md, а не в публічний issue.'] },
+      { title: 'Видалення', paragraphs: ['Ваші файли не зачіпаються. З --zap видаляться й налаштування Ahti.'], items: ['brew uninstall --cask bobuk-io/tap/ahti або видаліть /Applications/Ahti.app.', 'Якщо ви користувалися Jev, спершу натисніть «Удалить» поруч із його ключем у налаштуваннях.'] },
+    ],
+    privacyTitle: 'Дивиться на диск і нікому не розповідає', privacyIntro: 'Ahti читає назви, розміри й дати, щоб намалювати карту. У нього немає акаунта, аналітики і власного сервера.',
+    privacy: [
+      { title: 'Що зберігається на Mac', paragraphs: ['Тема й вибір агента лежать у налаштуваннях Ahti. В агента для чату є робоча папка в ~/Library/Application Support/Ahti/agent. Ключ Jev зберігається у В’язці ключів. Розмов ваших агентів Ahti не читає: лише назви, розміри й дати.'] },
+      { title: 'Мережеві запити', paragraphs: ['Сам Ahti нічого не надсилає. За вашим натисканням агент у чаті отримує назви, папки, розміри, дати й стан у git через ваш власний акаунт у нього, домашня папка при цьому пишеться як ~; працює він у пісочниці. Jev отримує назву незрозумілої папки, назву папки над нею й до дванадцяти назв усередині. Перевірка в git-сервера звертається до сервера вашого репозиторію. Вміст файлів не надсилається.'] },
+      { title: 'Видалення даних', paragraphs: ['Видаліть ключ Jev у налаштуваннях, потім виконайте brew uninstall --cask --zap bobuk-io/tap/ahti. Те, що агент пам’ятає про чат, лишається в його власній історії.'] },
+    ],
+  },
+};
+export default copy;
