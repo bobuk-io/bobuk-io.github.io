@@ -6,7 +6,11 @@ const dist = new URL('../dist/', import.meta.url);
 const locales = ['en', 'ru', 'uk'];
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url))).map(app => ({ slug: app.slug, repo: app.repoName, name: app.name }));
 const snapshot = JSON.parse(await readFile(new URL('../src/data/public-repos.json', import.meta.url)));
-const active = catalog.filter(app => snapshot.repositories.includes(app.repo));
+// Visibility (a public repository) and availability (a published archive, a working cask) are separate facts of the snapshot.
+const isPublic = repo => snapshot.repositories.includes(repo);
+const installable = repo => isPublic(repo) && Boolean(snapshot.installation[repo]?.archive);
+const hasCask = repo => installable(repo) && Boolean(snapshot.installation[repo].cask);
+const active = catalog.filter(app => installable(app.repo));
 const pathFor = (locale, route = '') => `/${locale === 'en' ? '' : locale + '/'}${route ? route + '/' : ''}`;
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -15,7 +19,7 @@ async function htmlFiles(directory) {
 const html = path => readFile(new URL('.' + path + 'index.html', dist), 'utf8');
 
 test('Splash Finish documents both install methods, updater ownership and removal in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!hasCask('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.3.13', 'brew install --cask bobuk-io/tap/splash-finish',
@@ -47,7 +51,7 @@ test('Splash Finish feed serves signed versioned GitHub archives', async () => {
 });
 
 test('Ahti documents what it knows, Homebrew, the Trash and its Russian interface in every locale', async () => {
-  if (!snapshot.repositories.includes('ahti')) return;
+  if (!hasCask('ahti')) return;
   const russian = { en: 'interface is in Russian', ru: 'только на русском', uk: 'лише російською' };
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ahti'));
@@ -61,7 +65,7 @@ test('Ahti documents what it knows, Homebrew, the Trash and its Russian interfac
 });
 
 test('Ting shows how to set a second leader in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     const support = await html(pathFor(locale, 'apps/ting/support'));
@@ -71,7 +75,7 @@ test('Ting shows how to set a second leader in every locale', async () => {
 });
 
 test('Ting documents Homebrew installation, updates and safe removal in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!hasCask('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     for (const command of ['brew install --cask bobuk-io/tap/ting', 'brew trust --cask bobuk-io/tap/ting', 'brew upgrade --cask --greedy bobuk-io/tap/ting']) {
@@ -121,16 +125,84 @@ test('language alternatives preserve page identity and canonical language', asyn
   }
 });
 
-test('only verified public apps appear in each language; private apps leave no routes', async () => {
+const decoded = text => text.replaceAll('&#38;', '&').replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+const between = (source, start, end) => source.includes(start) ? source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start))) : '';
+const anchors = source => [...source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => decoded(match[1]));
+
+test('only installable public apps are in the catalog, support, releases, sitemap and routes of each language', async () => {
+  const slugs = active.map(app => app.slug);
+  const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
   for (const locale of locales) {
     const homepage = await html(pathFor(locale));
-    const folders = await readdir(new URL('.' + pathFor(locale, 'apps'), dist)).catch(error => {
+    const cards = [...homepage.matchAll(/id="app-([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(cards, slugs, `${locale}: homepage cards`);
+    const support = await html(pathFor(locale, 'support'));
+    assert.deepEqual([...support.matchAll(/class="support-row" href="([^"]+)"/g)].map(match => match[1]), slugs.map(slug => pathFor(locale, `apps/${slug}/support`)), `${locale}: support navigation`);
+    const pages = (await htmlFiles(new URL('.' + pathFor(locale, 'apps'), dist)).catch(error => {
       if (error.code === 'ENOENT') return [];
       throw error;
-    });
-    assert.deepEqual(folders.sort(), active.map(app => app.slug).sort());
-    for (const app of catalog) assert.equal(homepage.includes(app.name), snapshot.repositories.includes(app.repo));
+    })).map(file => file.pathname.split('/apps/')[1].split('/')[0]);
+    assert.deepEqual([...new Set(pages)].sort(), [...slugs].sort(), `${locale}: routes`);
+    for (const app of catalog) {
+      assert.equal(sitemap.includes(pathFor(locale, `apps/${app.slug}`) + '</loc>'), slugs.includes(app.slug), `${locale} ${app.slug}: sitemap`);
+      // A public app without a build keeps its name in the repository list; a private one is nowhere.
+      assert.equal(homepage.includes(app.name), isPublic(app.repo), `${locale}: ${app.name}`);
+    }
     assert.ok(!homepage.includes('apps.apple.com'));
+  }
+});
+
+test('every public repository keeps its source link on the homepage of each language', async () => {
+  const urls = snapshot.repositories.map(name => `https://github.com/bobuk-io/${name}`).sort();
+  for (const locale of locales) {
+    const list = between(await html(pathFor(locale)), 'id="source"', '</ul>');
+    assert.deepEqual(anchors(list).sort(), urls, locale);
+  }
+  for (const app of active) for (const locale of locales) {
+    assert.ok(anchors(await html(pathFor(locale, `apps/${app.slug}`))).includes(`https://github.com/bobuk-io/${app.repo}`), `${locale} ${app.slug}: source link`);
+  }
+});
+
+test('downloads and Homebrew commands follow the verified archive and cask in every language', async () => {
+  for (const app of active) for (const locale of locales) {
+    const { archive, cask } = snapshot.installation[app.repo];
+    const label = `${locale} ${app.slug}`;
+    const page = await html(pathFor(locale, `apps/${app.slug}`));
+    const install = between(page, 'id="install"', '</section>');
+    assert.ok(install, `${label}: #install`);
+    assert.ok(archive.url.startsWith(`https://github.com/bobuk-io/${app.repo}/releases/download/`) && archive.url.endsWith('.zip'), `${label}: ${archive.url}`);
+    assert.ok(anchors(install).includes(archive.url), `${label}: direct download`);
+    const schema = JSON.parse(page.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(schema.downloadUrl, archive.url, label);
+    assert.equal(schema.softwareVersion, archive.version, label);
+    assert.equal(decoded(install).includes(`brew install --cask bobuk-io/tap/${app.slug}`), Boolean(cask), `${label}: Homebrew command`);
+  }
+  const archives = active.map(app => snapshot.installation[app.repo].archive.url);
+  for (const file of await htmlFiles(dist)) {
+    const source = decoded(await readFile(file, 'utf8'));
+    for (const url of anchors(source)) {
+      assert.ok(!/\/releases\/latest\b/.test(url), `${file.pathname}: ${url} is not a verified archive`);
+      if (url.includes('/releases/download/')) assert.ok(archives.includes(url), `${file.pathname}: ${url}`);
+    }
+    for (const [, token] of source.matchAll(/brew install (?:--\w+ )*bobuk-io\/tap\/([a-z0-9-]+)/g)) {
+      assert.ok(hasCask(catalog.find(app => app.slug === token)?.repo), `${file.pathname}: brew install of ${token} without a cask`);
+    }
+  }
+});
+
+test('Ahti has one catalog entry in each language and it opens its own pages', async () => {
+  if (!installable('ahti')) return;
+  for (const locale of locales) {
+    const homepage = await html(pathFor(locale));
+    const page = pathFor(locale, 'apps/ahti');
+    assert.equal(homepage.split('id="app-ahti"').length - 1, 1, locale);
+    const start = homepage.lastIndexOf('<article', homepage.indexOf('id="app-ahti"'));
+    assert.deepEqual(anchors(homepage.slice(start, homepage.indexOf('</article>', start))), [page, `${page}#install`], locale);
+    const nav = between(await html(page), 'class="wrap product-nav"', '</nav>');
+    for (const route of [page, `${page}support/`, `${page}privacy/`]) {
+      assert.ok(anchors(nav).includes(route), `${locale}: ${route}`);
+      assert.match(await html(route), /<h1[\s>]/);
+    }
   }
 });
 
@@ -158,7 +230,7 @@ test('all products have their own translated content, structured data, and store
 });
 
 test('Splash Finish release and upgrade instructions are available in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     for (const section of ['', '/support']) {
       const source = await html(pathFor(locale, `apps/splash-finish${section}`));
@@ -172,7 +244,7 @@ test('Splash Finish release and upgrade instructions are available in every loca
 });
 
 test('Splash Finish 0.4.0 announces answering Claude Code, Codex and MCP questions in the card in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.4.0', 'ask_choice', 'codex queue']) {
@@ -191,7 +263,7 @@ test('Splash Finish 0.4.0 announces answering Claude Code, Codex and MCP questio
 });
 
 test('Splash Finish 0.3.18 announces Oh My Pi (OMP) and Agterm session links in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.3.18', 'Oh My Pi (OMP)', '--agent omp', 'agterm://']) {
@@ -207,7 +279,7 @@ test('Splash Finish 0.3.18 announces Oh My Pi (OMP) and Agterm session links in 
 
 test('Splash Finish 0.3.17, Ting 0.7.19, lowkey 0.1.3 and HAScS 0.3.4 announce BobukKit 0.5.0 updates in every locale', async () => {
   for (const locale of locales) {
-    if (snapshot.repositories.includes('splash-finish')) {
+    if (installable('splash-finish')) {
       const app = await html(pathFor(locale, 'apps/splash-finish'));
       const support = await html(pathFor(locale, 'apps/splash-finish/support'));
       for (const text of ['0.3.17', 'BobukKit 0.5.0', 'More colors', 'Auto']) {
@@ -216,7 +288,7 @@ test('Splash Finish 0.3.17, Ting 0.7.19, lowkey 0.1.3 and HAScS 0.3.4 announce B
       assert.ok(app.indexOf('0.3.17?') < app.indexOf('0.3.16?'), `${locale}: 0.3.17 must come first`);
       assert.ok(support.includes('0.3.17') && support.includes('More colors'), `${locale}: splash-finish support missing 0.3.17`);
     }
-    if (snapshot.repositories.includes('ting')) {
+    if (installable('ting')) {
       const app = await html(pathFor(locale, 'apps/ting'));
       const support = await html(pathFor(locale, 'apps/ting/support'));
       for (const text of ['Ting 0.7.19', 'More colors', 'Catppuccin', 'Kanagawa']) {
@@ -224,7 +296,7 @@ test('Splash Finish 0.3.17, Ting 0.7.19, lowkey 0.1.3 and HAScS 0.3.4 announce B
       }
       assert.ok(support.includes('Ting 0.7.19') && support.includes('BobukKit 0.5.0'), `${locale}: ting support missing 0.7.19`);
     }
-    if (snapshot.repositories.includes('lowkey')) {
+    if (installable('lowkey')) {
       const app = await html(pathFor(locale, 'apps/lowkey'));
       const support = await html(pathFor(locale, 'apps/lowkey/support'));
       for (const text of ['lowkey 0.1.3', 'BobukKit 0.5.0', 'More colors', '⌘L']) {
@@ -232,7 +304,7 @@ test('Splash Finish 0.3.17, Ting 0.7.19, lowkey 0.1.3 and HAScS 0.3.4 announce B
       }
       assert.ok(support.includes('lowkey 0.1.3') && support.includes('More colors'), `${locale}: lowkey support missing 0.1.3`);
     }
-    if (snapshot.repositories.includes('HAScS')) {
+    if (installable('HAScS')) {
       const app = await html(pathFor(locale, 'apps/hascs'));
       const support = await html(pathFor(locale, 'apps/hascs/support'));
       assert.ok(app.includes('0.3.4') && app.includes('BobukKit 0.5.0'), `${locale}: hascs missing 0.3.4`);
@@ -242,7 +314,7 @@ test('Splash Finish 0.3.17, Ting 0.7.19, lowkey 0.1.3 and HAScS 0.3.4 announce B
 });
 
 test('Splash Finish 0.3.16 announces Antigravity, Copilot CLI, Codex async questions and Snooze in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.3.16', 'Antigravity', 'Copilot CLI', 'ask_question', 'Unsnooze']) {
@@ -257,7 +329,7 @@ test('Splash Finish 0.3.16 announces Antigravity, Copilot CLI, Codex async quest
 });
 
 test('Ting 0.7.18 documents fuzzy search, Clipbawd image previews and ⌘, Settings in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.18', 'Rank by apps you use', 'Clipbawd', 'PNG', '⌘,']) {
@@ -273,7 +345,7 @@ test('Ting 0.7.18 documents fuzzy search, Clipbawd image previews and ⌘, Setti
 });
 
 test('Splash Finish 0.3.15 announces the snooze fix in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.3.15', 'Snooze', '⌘C', '/Applications', 'BobukKit']) {
@@ -284,7 +356,7 @@ test('Splash Finish 0.3.15 announces the snooze fix in every locale', async () =
 });
 
 test('Splash Finish 0.3.14 announces the BobukKit window in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     for (const text of ['0.3.14', 'BobukKit', 'Ting', 'lowkey']) {
@@ -295,7 +367,7 @@ test('Splash Finish 0.3.14 announces the BobukKit window in every locale', async
 });
 
 test('HAScS 0.3.3 announces shared localized hints in every locale', async () => {
-  if (!snapshot.repositories.includes('HAScS')) return;
+  if (!installable('HAScS')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/hascs'));
     for (const text of ['0.3.3', 'BobukKit', 'Keychain']) {
@@ -305,7 +377,7 @@ test('HAScS 0.3.3 announces shared localized hints in every locale', async () =>
 });
 
 test('lowkey 0.1.6 announces js and list-frames in every locale', async () => {
-  if (!snapshot.repositories.includes('lowkey')) return;
+  if (!installable('lowkey')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/lowkey'));
     const support = await html(pathFor(locale, 'apps/lowkey/support'));
@@ -327,7 +399,7 @@ test('lowkey 0.1.6 announces js and list-frames in every locale', async () => {
 });
 
 test('lowkey 0.1.5 announces navigate and read in every locale', async () => {
-  if (!snapshot.repositories.includes('lowkey')) return;
+  if (!installable('lowkey')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/lowkey'));
     const support = await html(pathFor(locale, 'apps/lowkey/support'));
@@ -351,7 +423,7 @@ test('lowkey 0.1.5 announces navigate and read in every locale', async () => {
 });
 
 test('lowkey 0.1.4 announces the Save as PDF button and the Q glyph in every locale', async () => {
-  if (!snapshot.repositories.includes('lowkey')) return;
+  if (!installable('lowkey')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/lowkey'));
     const support = await html(pathFor(locale, 'apps/lowkey/support'));
@@ -365,14 +437,14 @@ test('lowkey 0.1.4 announces the Save as PDF button and the Q glyph in every loc
 });
 
 test('lowkey has lowercase branding and complete public release facts in every locale', async () => {
-  if (!snapshot.repositories.includes('lowkey')) return;
+  if (!installable('lowkey')) return;
   const entry = catalog.find(app => app.slug === 'lowkey');
   assert.equal(entry?.name, 'lowkey');
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/lowkey'));
     const support = await html(pathFor(locale, 'apps/lowkey/support'));
     const privacy = await html(pathFor(locale, 'apps/lowkey/privacy'));
-    for (const text of ['0.1.2', 'save-pdf', 'Tint', 'lowkeyctl', 'lowkey.app', '/Applications', 'Command-Shift-L', 'GitHub Releases', 'SHA-256', 'Homebrew']) {
+    for (const text of ['0.1.2', 'save-pdf', 'Tint', 'lowkeyctl', 'lowkey.app', '/Applications', 'Command-Shift-L', 'GitHub Releases', 'SHA-256', ...(hasCask('lowkey') ? ['Homebrew'] : [])]) {
       assert.ok(app.includes(text), `${locale}: missing lowkey fact ${text}`);
     }
     for (const text of ['~/.config/lowkey/config.json', 'Library/Application Support/Lowkey/history.json', 'WebKit']) {
@@ -384,7 +456,7 @@ test('lowkey has lowercase branding and complete public release facts in every l
 });
 
 test('Ting 0.7.16 documents native lowkey PDF steps in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
@@ -399,7 +471,7 @@ test('Ting 0.7.16 documents native lowkey PDF steps in every locale', async () =
 });
 
 test('lowkey guide documents PDF export in every locale', async () => {
-  if (!snapshot.repositories.includes('lowkey')) return;
+  if (!installable('lowkey')) return;
   for (const locale of locales) {
     const guide = await html(pathFor(locale, 'apps/lowkey/lowkeyctl'));
     for (const text of ['save-pdf', 'Save as PDF', 'A4', '0.1.2']) {
@@ -409,7 +481,7 @@ test('lowkey guide documents PDF export in every locale', async () => {
 });
 
 test('Splash Finish 0.3.12 documents Rex setup in every locale', async () => {
-  if (!snapshot.repositories.includes('splash-finish')) return;
+  if (!installable('splash-finish')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/splash-finish'));
     assert.ok(app.includes('0.3.12'), `${locale}: Rex release version`);
@@ -432,7 +504,7 @@ test('UI copy is translated, not just the language selector', async () => {
 
 
 test('Ting documents release 0.3.1 panel spacing and local launcha data in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const headings = {
     en: 'launcha — Ting 0.3.0',
     ru: 'launcha — Ting 0.3.0',
@@ -465,7 +537,7 @@ test('Ting documents release 0.3.1 panel spacing and local launcha data in every
 });
 
 test('Ting documents release 0.4.0 micro-apps and their security model in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     assert.ok(app.includes('Ting 0.4.0'), `${locale}: missing 0.4.0 on the app page`);
@@ -485,7 +557,7 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
 });
 
 test('Ting 0.12.0 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
@@ -498,7 +570,7 @@ test('Ting 0.12.0 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.11.0 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
@@ -511,7 +583,7 @@ test('Ting 0.11.0 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.10.0 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
@@ -524,7 +596,7 @@ test('Ting 0.10.0 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.9.3 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
@@ -539,7 +611,7 @@ test('Ting 0.9.3 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.9.2 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const facts = {
     'apps/ting': ['Scratchpad', 'Chatta', '~/.config/ting/scratchpad.md', 'Reverse'],
     'apps/ting/support': ['other version', 'UTF-8', '~/.config/ting/scratchpad.md'],
@@ -562,7 +634,7 @@ test('Ting 0.9.2 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.9.1 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const facts = {
     'apps/ting': {
       en: ['Kill Process', 'Quit Apps', 'Command-9', 'Keep search after closing', 'Keep final toast on screen', '180 seconds', 'Trash'],
@@ -590,7 +662,7 @@ test('Ting 0.9.1 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.9.0 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const facts = {
     'apps/ting': {
       en: ['Quit Apps', 'Kill Process', 'Use Lingva', 'multiple: true', '180 seconds', 'Pavel Alay and lmn451'],
@@ -620,7 +692,7 @@ test('Ting 0.9.0 announcement leads the app and support pages', async () => {
 });
 
 test('Ting 0.8.0 announcement leads the app and support pages', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const announcement = 'Ting 0.8.0';
   const shared = ['Chatta', 'Configure Ting', 'Poppa', 'Widga', 'Local API model', 'OpenAI-compatible API'];
   const facts = {
@@ -650,6 +722,7 @@ test('Ting 0.8.0 announcement leads the app and support pages', async () => {
 });
 
 test('Ting micro-app completion toasts of 0.9.1 in every locale', async () => {
+  if (!installable('ting')) return;
   // Facts: README "When a run finishes" and FORMAT.md "How a run ends" of bobuk-io/ting.
   const cases = {
     en: {
@@ -731,7 +804,7 @@ test('Ting micro-app completion toasts of 0.9.1 in every locale', async () => {
 });
 
 test('Ting micro-apps guide documents kept panels after focus loss in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const cases = {
     en: {
       limits: 'whole seconds from 0 to 180, default 0',
@@ -797,7 +870,7 @@ test('Ting micro-apps guide documents kept panels after focus loss in every loca
 });
 
 test('Ting 0.7.37 announces Switch Window and window layouts in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const oldFaq = {
     en: 'The leader and launcha need no Accessibility or Input Monitoring access.',
     ru: 'Для ведущей клавиши и launcha универсальный доступ и мониторинг ввода не нужны.',
@@ -821,7 +894,7 @@ test('Ting 0.7.37 announces Switch Window and window layouts in every locale', a
 });
 
 test('Ting 0.7.36 announces Add Reminder in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.36', 'Add Reminder']) {
@@ -833,7 +906,7 @@ test('Ting 0.7.36 announces Add Reminder in every locale', async () => {
 });
 
 test('Ting 0.7.35 announces Quicklinks in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.35', 'Quicklinks']) {
@@ -845,7 +918,7 @@ test('Ting 0.7.35 announces Quicklinks in every locale', async () => {
 });
 
 test('Ting 0.7.31 announces meeting servers and redrawn output in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.31', 'Meeting servers', 'output.terminal']) {
@@ -857,7 +930,7 @@ test('Ting 0.7.31 announces meeting servers and redrawn output in every locale',
 });
 
 test('Ting 0.7.30 announces Emojja and the Micro-app Gallery in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.30', 'Emojja', 'Browse Gallery']) {
@@ -867,7 +940,7 @@ test('Ting 0.7.30 announces Emojja and the Micro-app Gallery in every locale', a
 });
 
 test('Ting 0.7.29 explains that a broken config.json is never overwritten in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     assert.ok(page.includes('Ting 0.7.29'), `${locale}: missing Ting 0.7.29 on apps/ting`);
@@ -881,7 +954,7 @@ test('Ting 0.7.29 explains that a broken config.json is never overwritten in eve
 test('Ting 0.7.28 and Splash Finish 0.3.19 explain brew trust for Homebrew updates in every locale', async () => {
   const apps = [['ting', 'Ting 0.7.28', 'brew trust --cask bobuk-io/tap/ting'], ['splash-finish', '0.3.19', 'brew trust --cask bobuk-io/tap/splash-finish']];
   for (const [slug, release, trustCask] of apps) {
-    if (!snapshot.repositories.includes(slug)) continue;
+    if (!hasCask(slug)) continue;
     for (const locale of locales) {
       const page = await html(pathFor(locale, `apps/${slug}`));
       assert.ok(page.includes(release), `${locale}: missing ${release} on apps/${slug}`);
@@ -895,7 +968,7 @@ test('Ting 0.7.28 and Splash Finish 0.3.19 explain brew trust for Homebrew updat
 });
 
 test('Ting documents release 0.7.27 extended key capture in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.7.27'), `${locale}: missing 0.7.27 on ${route}`);
@@ -911,7 +984,7 @@ test('Ting documents release 0.7.27 extended key capture in every locale', async
 });
 
 test('Ting documents release 0.7.26 My Schedule and Calendar access in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.7.26'), `${locale}: missing 0.7.26 on ${route}`);
@@ -929,7 +1002,7 @@ test('Ting documents release 0.7.26 My Schedule and Calendar access in every loc
 });
 
 test('Ting documents release 0.7.25 window hotkey crash fix in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!hasCask('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.7.25'), `${locale}: missing 0.7.25 on ${route}`);
@@ -942,7 +1015,7 @@ test('Ting documents release 0.7.25 window hotkey crash fix in every locale', as
 });
 
 test('Ting documents release 0.7.24 window management, its permission and files beside apps in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.7.24'), `${locale}: missing 0.7.24 on ${route}`);
@@ -961,7 +1034,7 @@ test('Ting documents release 0.7.24 window management, its permission and files 
 });
 
 test('Ting documents release 0.7.0 calculator and the bobuk.io feed in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.7.0'), `${locale}: missing 0.7.0 on ${route}`);
@@ -992,7 +1065,7 @@ test('Ting update feed is served at apps/ting/appcast.xml and points to signed G
 });
 
 test('Ting documents release 0.6.1 Accessibility window in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.ok((await html(pathFor(locale, route))).includes('Ting 0.6.1'), `${locale}: missing 0.6.1 on ${route}`);
@@ -1009,7 +1082,7 @@ test('Ting documents release 0.6.1 Accessibility window in every locale', async 
 });
 
 test('Ting documents release 0.6.0 context, keys and paste in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const permissions = {
     en: ['Accessibility', 'Automation'],
     ru: ['универсальный доступ', 'автоматизаци'],
@@ -1035,7 +1108,7 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
 });
 
 test('Ting documents release 0.5.1 performance and aligned keycaps in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const facts = {
     en: ['preloads app icons', 'activated directly', 'system shadow', 'same minimum width'],
     ru: ['заранее загружает иконки', 'активируются напрямую', 'системную тень', 'одинаковую минимальную ширину'],
@@ -1051,7 +1124,7 @@ test('Ting documents release 0.5.1 performance and aligned keycaps in every loca
 });
 
 test('Ting documents release 0.5.0 steps, libraries and ting-micro in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.5.0', 'Python', 'Ollama', 'ting-micro']) {
@@ -1069,7 +1142,7 @@ test('Ting documents release 0.5.0 steps, libraries and ting-micro in every loca
 });
 
 test('Ting has a micro-app guide in every locale that recommends coding agents', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const nav = { en: 'Micro-apps', ru: 'Микро-приложения', uk: 'Мікрозастосунки' };
   for (const locale of locales) {
     const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
@@ -1085,7 +1158,7 @@ test('Ting has a micro-app guide in every locale that recommends coding agents',
 });
 
 test('Ting has localized launcher copy and screenshots without HAScS claims', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const expected = { en: 'Your next app. A few keys away.', ru: 'Нужное приложение. Парой клавиш.', uk: 'Потрібний застосунок. Парою клавіш.' };
   for (const locale of locales) {
     const source = await html(pathFor(locale, 'apps/ting'));
@@ -1131,7 +1204,7 @@ test('every public app shows a screenshot carousel on the homepage and its own p
 test('the homepage lists apps in catalog priority order and shows flagship mini-screencasts above them', async () => {
   const fullCatalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url)));
   const expected = active.map(app => app.slug);
-  const featured = fullCatalog.filter(app => app.featured && snapshot.repositories.includes(app.repoName)).map(app => app.slug);
+  const featured = fullCatalog.filter(app => app.featured && installable(app.repoName)).map(app => app.slug);
   for (const locale of locales) {
     const homepage = await html(pathFor(locale));
     const order = active.map(app => [app.slug, homepage.indexOf(`id="app-${app.slug}"`)]).sort((a, b) => a[1] - b[1]).map(([slug]) => slug);
@@ -1154,7 +1227,7 @@ test('no scaffold placeholders reach the built site', async () => {
 
 
 test('Ting 0.7.3 announces the launcher menu gear in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const position = { en: 'bottom-right', ru: 'справа внизу', uk: 'праворуч унизу' };
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
@@ -1167,7 +1240,7 @@ test('Ting 0.7.3 announces the launcher menu gear in every locale', async () => 
 });
 
 test('Ting 0.7.11 documents the selecta delay in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     assert.ok((await html(pathFor(locale, 'apps/ting'))).includes('Ting 0.7.11'));
     assert.match(await html(pathFor(locale, 'apps/ting/support')), /Show menu after/);
@@ -1175,7 +1248,7 @@ test('Ting 0.7.11 documents the selecta delay in every locale', async () => {
 });
 
 test('Ting 0.7.10 documents reopening 1Password in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       assert.match(await html(pathFor(locale, route)), /Ting 0\.7\.10[^<]*1Password/);
@@ -1184,7 +1257,7 @@ test('Ting 0.7.10 documents reopening 1Password in every locale', async () => {
 });
 
 test('Ting 0.7.9 documents lowkey actions and preview in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     const support = await html(pathFor(locale, 'apps/ting/support'));
@@ -1194,7 +1267,7 @@ test('Ting 0.7.9 documents lowkey actions and preview in every locale', async ()
 });
 
 test('Ting 0.7.8 documents lowkey integration, privacy and Purr in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ting'));
     const support = await html(pathFor(locale, 'apps/ting/support'));
@@ -1212,7 +1285,7 @@ test('Ting 0.7.8 documents lowkey integration, privacy and Purr in every locale'
 });
 
 test('Ting 0.7.7 documents empty new bindings and explicit saving in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const localized = {
     en: ['starts empty', 'leaves no new binding'],
     ru: ['начинается без клавиш', 'отменяет создание привязки'],
@@ -1233,7 +1306,7 @@ test('Ting 0.7.7 documents empty new bindings and explicit saving in every local
 });
 
 test('Ting 0.7.17 documents searchable settings and opt-in clipboard retention in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const support = await html(pathFor(locale, 'apps/ting/support'));
     for (const text of ['Ting 0.7.17', 'Keys &amp; Launch', 'Micro-apps', 'Tools', 'Retention limits', '100', '50 MiB', '30', '32 MiB', 'MP4/MOV/M4V', 'Keep history between launches']) {
@@ -1247,7 +1320,7 @@ test('Ting 0.7.17 documents searchable settings and opt-in clipboard retention i
 });
 
 test('Ting 0.7.6 documents Clipbawd and negative history indices in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
     for (const text of ['Ting 0.7.6', 'Clipbawd', 'Use Clipbawd', 'launcha', '${clipboard[-1]}', '${clipboard[-2]}', 'env:', 'Safari', 'Shift-Command-Delete']) {
@@ -1266,7 +1339,7 @@ test('Ting 0.7.6 documents Clipbawd and negative history indices in every locale
 });
 
 test('Ting 0.7.5 announces shortcuts and other new features in all locales', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const localized = { en: ['links', 'converter'], ru: ['ссылки', 'конвертер'], uk: ['посилання', 'конвертер'] };
   for (const locale of locales) {
     const page = await html(pathFor(locale, 'apps/ting'));
@@ -1278,7 +1351,7 @@ test('Ting 0.7.5 announces shortcuts and other new features in all locales', asy
 });
 
 test('Ting 0.7.4 documents interactive steps and sound in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   for (const locale of locales) {
     const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
     for (const text of ['Ting 0.7.4', 'choose', 'ask', 'placeholder', 'multiline', 'required', '${steps.ID}', 'Command-Return']) {
@@ -1293,7 +1366,7 @@ test('Ting 0.7.4 documents interactive steps and sound in every locale', async (
 });
 
 test('Ting 0.7.4 announces Homebrew updates in every locale', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!hasCask('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const source = await html(pathFor(locale, route));
@@ -1337,7 +1410,7 @@ test('Reviewed site copy uses the agreed wording in every locale', async () => {
   }
   for (const [slug, byLocale] of Object.entries(apps)) {
     const repo = catalog.find(app => app.slug === slug)?.repo ?? slug;
-    if (!snapshot.repositories.includes(repo)) continue;
+    if (!installable(repo)) continue;
     for (const [locale, texts] of Object.entries(byLocale)) {
       const page = await html(pathFor(locale, `apps/${slug}`));
       for (const text of texts) assert.ok(page.includes(text), `${locale} ${slug}: ${text}`);
@@ -1360,6 +1433,7 @@ test('Ukrainian pages use the agreed terms', async () => {
     const page = await readFile(file, 'utf8');
     assert.doesNotMatch(page, /типов|сполучен/i, `old term in ${file.pathname}`);
   }
+  if (!installable('ting')) return;
   const ting = unescape(await html('/uk/apps/ting/'));
   for (const text of ['За замовчуванням selecta з’являється одразу', 'відтворює звуковий сигнал', 'вікно закривається самостійно', 'показує, що саме мікрозастосунок читає й надсилає', 'зокрема кирилицею']) {
     assert.ok(ting.includes(text), `missing: ${text}`);
@@ -1370,6 +1444,7 @@ test('Ukrainian pages use the agreed terms', async () => {
 });
 
 test('Ting announces the version in its update feed in every locale', async t => {
+  if (!installable('ting')) return;
   const feed = await readFile(new URL('./apps/ting/appcast.xml', dist), 'utf8');
   const version = feed.match(/sparkle:shortVersionString>([^<]+)</)?.[1];
   assert.ok(version);
@@ -1384,6 +1459,7 @@ test('Ting announces the version in its update feed in every locale', async t =>
 });
 
 test('Ting 0.7.14 documents Finder and Safari search in every locale', async () => {
+  if (!installable('ting')) return;
   for (const locale of locales) {
     for (const route of ['apps/ting', 'apps/ting/support']) {
       const page = await html(pathFor(locale, route));
@@ -1441,6 +1517,7 @@ test('app pages show the four newest updates and keep the rest under All updates
 });
 
 test('Ting search retention', async () => {
+  if (!installable('ting')) return;
   const facts = {
     en: {
       question: 'Can Ting keep my search after a panel closes?', section: 'Searches kept after closing',
@@ -1493,7 +1570,7 @@ test('Ting search retention', async () => {
 });
 
 test('Ting Chatta history', async () => {
-  if (!snapshot.repositories.includes('ting')) return;
+  if (!installable('ting')) return;
   const facts = {
     en: {
       since: 'tarting with 0.9.2', question: 'Does Chatta keep my conversations?', support: 'Chatta: saved conversations', privacy: 'Chatta history',
@@ -1569,6 +1646,7 @@ test('Ting Chatta history', async () => {
 });
 
 test('Ting calculation source privacy in every locale', async () => {
+  if (!installable('ting')) return;
   const facts = {
     en: {
       section: 'Clipbawd history',

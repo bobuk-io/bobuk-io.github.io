@@ -17,7 +17,7 @@
     "BobukKit": "2026-12-25T20:06:35Z",
     "HAScS": "2026-12-26T04:24:35Z",
     "ahti": "2026-12-28T08:47:50Z",
-    "bobuk-io.github.io": "2026-12-28T08:37:59Z",
+    "bobuk-io.github.io": "2026-12-28T08:51:26Z",
     "groundwork": "2026-12-09T23:22:19Z",
     "homebrew-tap": "2026-12-28T08:47:55Z",
     "lowkey": "2026-12-26T04:28:40Z",
@@ -54,6 +54,92 @@
       "tag": "v0.12.0",
       "publishedAt": "2026-12-27T02:34:25Z",
       "url": "https://github.com/bobuk-io/ting/releases/tag/v0.12.0"
+    }
+  },
+  "installation": {
+    "HAScS": {
+      "archive": {
+        "version": "0.3.5",
+        "name": "HAScS-0.3.5-universal.zip",
+        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.5/HAScS-0.3.5-universal.zip",
+        "sha256": "cd21af715d2b37a3b85fcfd17930ef6a3d6c9a8fa378abab4cb23a4faa4c901e"
+      },
+      "cask": {
+        "token": "hascs",
+        "version": "0.3.5",
+        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.5/HAScS-0.3.5-universal.zip",
+        "sha256": "cd21af715d2b37a3b85fcfd17930ef6a3d6c9a8fa378abab4cb23a4faa4c901e"
+      }
+    },
+    "ahti": {
+      "archive": {
+        "version": "0.1.0",
+        "name": "Ahti-0.1.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.1.0/Ahti-0.1.0-universal.zip",
+        "sha256": "d7481788cf5c12595beb4877ea403016b8f58c7e7f63c00e2a9c27068488ddea"
+      },
+      "cask": {
+        "token": "ahti",
+        "version": "0.1.0",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.1.0/Ahti-0.1.0-universal.zip",
+        "sha256": "d7481788cf5c12595beb4877ea403016b8f58c7e7f63c00e2a9c27068488ddea"
+      }
+    },
+    "groundwork": {
+      "archive": {
+        "version": "0.1.0",
+        "name": "Groundwork-0.1.0-universal.zip",
+        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.0/Groundwork-0.1.0-universal.zip",
+        "sha256": "7d849ef4138d02c701fff9364e33a649f2f255e596ef2e9985e61982c67382ef"
+      },
+      "cask": {
+        "token": "groundwork",
+        "version": "0.1.0",
+        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.0/Groundwork-0.1.0-universal.zip",
+        "sha256": "7d849ef4138d02c701fff9364e33a649f2f255e596ef2e9985e61982c67382ef"
+      }
+    },
+    "lowkey": {
+      "archive": {
+        "version": "0.1.7",
+        "name": "lowkey-0.1.7-universal.zip",
+        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.7/lowkey-0.1.7-universal.zip",
+        "sha256": "95a3052e3c4fc83283289ca165e60a65190ddb54b600862f8d10cc13b492ef5a"
+      },
+      "cask": {
+        "token": "lowkey",
+        "version": "0.1.7",
+        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.7/lowkey-0.1.7-universal.zip",
+        "sha256": "95a3052e3c4fc83283289ca165e60a65190ddb54b600862f8d10cc13b492ef5a"
+      }
+    },
+    "splash-finish": {
+      "archive": {
+        "version": "0.4.1",
+        "name": "SplashFinish-0.4.1-universal.zip",
+        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.1/SplashFinish-0.4.1-universal.zip",
+        "sha256": "87646548048d65443342f951b160930ca4f3d263440a55e8196351aa9118c25d"
+      },
+      "cask": {
+        "token": "splash-finish",
+        "version": "0.4.1",
+        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.1/SplashFinish-0.4.1-universal.zip",
+        "sha256": "87646548048d65443342f951b160930ca4f3d263440a55e8196351aa9118c25d"
+      }
+    },
+    "ting": {
+      "archive": {
+        "version": "0.12.0",
+        "name": "Ting-0.12.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.12.0/Ting-0.12.0-universal.zip",
+        "sha256": "8ebfd7b997c697994d72fcefbe2a7f6546a5ad17a48ae8d7bec88dfcbf48c40a"
+      },
+      "cask": {
+        "token": "ting",
+        "version": "0.12.0",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.12.0/Ting-0.12.0-universal.zip",
+        "sha256": "8ebfd7b997c697994d72fcefbe2a7f6546a5ad17a48ae8d7bec88dfcbf48c40a"
+      }
     }
   }
 }

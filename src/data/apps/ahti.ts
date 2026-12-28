@@ -1,11 +1,10 @@
-import type { AppCopy } from '../types';
-import type { Locale } from '../../i18n';
+import type { LocalizedCopy } from '../types';
 // Ahti: https://github.com/bobuk-io/ahti. Keep facts consistent with its README and release notes; write all three locales.
 // Real windows of Ahti 0.1.0 on a made-up disk (AHTI_HOME); the app's UI is Russian in every locale.
 const map = { src: '/images/shots/ahti/map.webp', width: 2360, height: 1486 };
 const agents = { src: '/images/shots/ahti/agents.webp', width: 2360, height: 1530 };
 const settings = { src: '/images/shots/ahti/settings.webp', width: 960, height: 1646 };
-const copy: Record<Locale, AppCopy> = {
+const copy: LocalizedCopy = ({ cask }) => ({
   en: {
     category: 'For a developer’s disk', tagline: 'Knows what a developer keeps.',
     description: 'A disk cleaner that understands a developer’s Mac. Ordinary cleaners see a big folder; Ahti sees builds of a project you left in spring, old toolchains, an emulator nobody starts, models you tried once and half a year of conversations with Codex.',
@@ -22,7 +21,8 @@ const copy: Record<Locale, AppCopy> = {
     ],
     installNote: 'Requires macOS 14 or later. The interface is in Russian for now.',
     steps: [
-      { title: 'Install with Homebrew', text: 'The tap installs the signed, notarized universal app. If Homebrew asks you to trust the cask, run brew trust --cask bobuk-io/tap/ahti and repeat. Or download the ZIP from GitHub Releases and move Ahti.app to /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      ...(cask ? [{ title: 'Install with Homebrew', text: 'The tap installs the signed, notarized universal app. If Homebrew asks you to trust the cask, run brew trust --cask bobuk-io/tap/ahti and repeat.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
+      { title: cask ? 'Or download the ZIP' : 'Download the ZIP', text: 'Download the ZIP from GitHub Releases, unzip it and move Ahti.app to /Applications.' },
       { title: 'Let it see the disk', text: 'macOS asks for Desktop, Documents and Downloads. For the whole home folder turn Ahti on in System Settings › Privacy & Security › Full Disk Access.' },
       { title: 'Drag the corner', text: 'Everything bigger and older than the amber corner goes into the list. Look inside folders with a double-click, check the marks and move things to the Trash.' },
     ],
@@ -31,7 +31,7 @@ const copy: Record<Locale, AppCopy> = {
       { question: 'What does it mark in advance?', answer: 'Caches and builds untouched for 7 days, and programs whose last launch is known. Personal and unclear things, models, simulators and toolchains are never marked, and inside a folder nothing is.' },
       { question: 'What does the agent in the chat do?', answer: 'Command-J opens a chat with Codex, Claude, Gemini or another agent you already have. Say what should go, and it adds things to the list and marks them. It removes nothing: that is always your click.' },
       { question: 'Can I get things back?', answer: 'From the Trash, yes: Command-Z or by hand, until you empty it. Parts removed by their own program (simctl, sdkmanager, uv, npm, Ollama) have no way back, so Ahti asks about them first.' },
-      { question: 'How do I update it?', answer: 'Run brew upgrade --cask bobuk-io/tap/ahti, or replace the app with a new release. Ahti does not look for updates itself.' },
+      { question: 'How do I update it?', answer: (cask ? 'Run brew upgrade --cask bobuk-io/tap/ahti, or replace' : 'Replace') + ' the app with a new release. Ahti does not look for updates itself.' },
     ],
     supportIntro: 'When something is missing from the map, and what to send when something goes wrong.',
     support: [
@@ -63,7 +63,8 @@ const copy: Record<Locale, AppCopy> = {
     ],
     installNote: 'Нужна macOS 14 или новее. Интерфейс пока только на русском.',
     steps: [
-      { title: 'Установите через Homebrew', text: 'Tap ставит подписанное и нотаризованное универсальное приложение. Если Homebrew просит доверить cask, выполните brew trust --cask bobuk-io/tap/ahti и повторите. Или скачайте ZIP из GitHub Releases и перенесите Ahti.app в /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      ...(cask ? [{ title: 'Установите через Homebrew', text: 'Tap ставит подписанное и нотаризованное универсальное приложение. Если Homebrew просит доверить cask, выполните brew trust --cask bobuk-io/tap/ahti и повторите.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
+      { title: cask ? 'Или скачайте ZIP' : 'Скачайте ZIP', text: 'Скачайте ZIP из GitHub Releases, распакуйте и перенесите Ahti.app в /Applications.' },
       { title: 'Дайте увидеть диск', text: 'macOS спросит о Рабочем столе, Документах и Загрузках. Чтобы видеть всю домашнюю папку, включите Ahti в Системных настройках › Конфиденциальность и безопасность › Полный доступ к диску.' },
       { title: 'Потяните за угол', text: 'Всё, что больше и старше янтарного угла, попадает в список. Загляните в папки двойным щелчком, проверьте отметки и уберите лишнее в Корзину.' },
     ],
@@ -72,7 +73,7 @@ const copy: Record<Locale, AppCopy> = {
       { question: 'Что он отмечает заранее?', answer: 'Кэши и сборки, которые не трогали 7 дней, и программы, о которых известен последний запуск. Личное и непонятное, модели, симуляторы и тулчейны не отмечаются никогда, а внутри папок не отмечается ничего.' },
       { question: 'Что делает агент в чате?', answer: '⌘J открывает чат с Codex, Claude, Gemini или другим агентом, который у вас уже есть. Скажите, что убрать, и он добавит вещи в список и отметит их. Сам он ничего не удаляет: это всегда ваше нажатие.' },
       { question: 'Можно ли всё вернуть?', answer: 'Из Корзины — да: через ⌘Z или вручную, пока вы её не очистили. Части, которые удаляет их собственная программа (simctl, sdkmanager, uv, npm, Ollama), вернуть нельзя, поэтому о них Ahti сначала спрашивает.' },
-      { question: 'Как обновить?', answer: 'Выполните brew upgrade --cask bobuk-io/tap/ahti или замените приложение новым релизом. Сам Ahti обновления не ищет.' },
+      { question: 'Как обновить?', answer: (cask ? 'Выполните brew upgrade --cask bobuk-io/tap/ahti или замените' : 'Замените') + ' приложение новым релизом. Сам Ahti обновления не ищет.' },
     ],
     supportIntro: 'Если чего-то нет на карте и что прислать, когда что-то пошло не так.',
     support: [
@@ -104,7 +105,8 @@ const copy: Record<Locale, AppCopy> = {
     ],
     installNote: 'Потрібна macOS 14 або новіша. Інтерфейс поки що лише російською.',
     steps: [
-      { title: 'Установіть через Homebrew', text: 'Tap ставить підписаний і нотаризований універсальний застосунок. Якщо Homebrew просить довірити cask, виконайте brew trust --cask bobuk-io/tap/ahti і повторіть. Або завантажте ZIP із GitHub Releases і перенесіть Ahti.app до /Applications.', command: 'brew install --cask bobuk-io/tap/ahti' },
+      ...(cask ? [{ title: 'Установіть через Homebrew', text: 'Tap ставить підписаний і нотаризований універсальний застосунок. Якщо Homebrew просить довірити cask, виконайте brew trust --cask bobuk-io/tap/ahti і повторіть.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
+      { title: cask ? 'Або завантажте ZIP' : 'Завантажте ZIP', text: 'Завантажте ZIP із GitHub Releases, розпакуйте й перенесіть Ahti.app до /Applications.' },
       { title: 'Дайте побачити диск', text: 'macOS запитає про Робочий стіл, Документи й Завантаження. Щоб бачити всю домашню папку, увімкніть Ahti в Системних параметрах › Приватність і безпека › Повний доступ до диска.' },
       { title: 'Потягніть за кут', text: 'Усе, що більше й старше за бурштиновий кут, потрапляє до списку. Зазирніть у папки подвійним клацанням, перевірте позначки й приберіть зайве до Смітника.' },
     ],
@@ -113,7 +115,7 @@ const copy: Record<Locale, AppCopy> = {
       { question: 'Що він позначає заздалегідь?', answer: 'Кеші та збірки, яких не торкалися 7 днів, і програми, про які відомий останній запуск. Особисте й незрозуміле, моделі, симулятори й тулчейни не позначаються ніколи, а всередині папок не позначається нічого.' },
       { question: 'Що робить агент у чаті?', answer: '⌘J відкриває чат із Codex, Claude, Gemini або іншим агентом, який у вас уже є. Скажіть, що прибрати, і він додасть речі до списку й позначить їх. Сам він нічого не видаляє: це завжди ваше натискання.' },
       { question: 'Чи можна все повернути?', answer: 'Зі Смітника — так: через ⌘Z або вручну, доки ви його не спорожнили. Частини, які видаляє їхня власна програма (simctl, sdkmanager, uv, npm, Ollama), повернути не можна, тому про них Ahti спершу питає.' },
-      { question: 'Як оновити?', answer: 'Виконайте brew upgrade --cask bobuk-io/tap/ahti або замініть застосунок новим релізом. Сам Ahti оновлень не шукає.' },
+      { question: 'Як оновити?', answer: (cask ? 'Виконайте brew upgrade --cask bobuk-io/tap/ahti або замініть' : 'Замініть') + ' застосунок новим релізом. Сам Ahti оновлень не шукає.' },
     ],
     supportIntro: 'Якщо чогось немає на карті й що надіслати, коли щось пішло не так.',
     support: [
@@ -129,5 +131,5 @@ const copy: Record<Locale, AppCopy> = {
       { title: 'Видалення даних', paragraphs: ['Видаліть ключ Jev у налаштуваннях, потім виконайте brew uninstall --cask --zap bobuk-io/tap/ahti. Те, що агент пам’ятає про чат, лишається в його власній історії.'] },
     ],
   },
-};
+});
 export default copy;

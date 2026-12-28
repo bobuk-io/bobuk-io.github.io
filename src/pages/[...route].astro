@@ -23,7 +23,7 @@ const t = ui[locale];
 const copy = app?.translations[locale];
 const pageTitle = app && copy ? `${app.name} — ${section === 'support' ? t.support : section === 'privacy' ? t.privacy : section === 'guide' ? copy.guide!.title : copy.tagline}` : route === 'support' ? t.support : t.siteTitle;
 const description = app && copy ? section === 'support' ? copy.supportIntro : section === 'privacy' ? copy.privacyIntro : section === 'guide' ? copy.guide!.intro : copy.description : route === 'support' ? t.supportHomeIntro : t.siteDescription;
-const schema = app && copy && !section ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: app.name, operatingSystem: app.platform, applicationCategory: 'UtilitiesApplication', description: copy.description, inLanguage: locale, url: new URL(localPath(locale, route), Astro.site).href, downloadUrl: `${app.repo}/releases/latest`, image: new URL(app.socialImage || app.icon, Astro.site).href } : undefined;
+const schema = app && copy && !section ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: app.name, operatingSystem: app.platform, applicationCategory: 'UtilitiesApplication', description: copy.description, inLanguage: locale, url: new URL(localPath(locale, route), Astro.site).href, softwareVersion: app.archive.version, downloadUrl: app.archive.url, image: new URL(app.socialImage || app.icon, Astro.site).href } : undefined;
 ---
 <Base title={`${pageTitle} · bobuk.io`} description={description} locale={locale} route={route} image={app?.socialImage || app?.icon}>
   {schema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}

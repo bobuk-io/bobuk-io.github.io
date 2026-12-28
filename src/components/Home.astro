@@ -2,18 +2,18 @@
 // The homepage is a desk of app windows, drawn like BobukKit's ChromeWindow: an accent line in the
 // app's color, a strip with its name, then the content. Everything comes from data:
 // - featuredApps: curated flagship apps shown as interactive mini-screencasts above the catalog;
-// - apps: catalog.json + src/data/apps/<slug>.ts, ordered by importance (catalog.json order);
+// - apps: installable apps only, catalog.json + src/data/apps/<slug>.ts, ordered by importance (catalog.json order);
 // - the top flagship app gets the wide window; the others pair up, and an unpaired last one widens;
-// - "Latest releases" lists each app's latest GitHub release, newest first (npm run sync:github).
+// - "Latest releases" lists each app's latest GitHub release, newest first (npm run sync:github);
+// - "Public source code" links every public repository, also one without a build to install.
 import MiniScreencast from './MiniScreencast.astro';
 import ShotCarousel from './ShotCarousel.astro';
-import { apps, featuredApps, releases } from '../data/apps';
+import { apps, featuredApps, releases, repositories } from '../data/apps';
 import { ui, localPath } from '../i18n';
 import type { Locale } from '../i18n';
 const { locale } = Astro.props as { locale: Locale };
 const t = ui[locale];
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const versionOf = (repoName: string) => releases.find(release => release.app.repoName === repoName)?.version;
 ---
 <section class="intro wrap">
   <p class="eyebrow"><span class="small-line"></span>{t.eyebrow}</p>
@@ -32,7 +32,7 @@ const versionOf = (repoName: string) => releases.find(release => release.app.rep
     </div>
     <div class="spotlight-grid">
       {featuredApps.map((app, index) => (
-        <MiniScreencast app={app} locale={locale} index={index} version={versionOf(app.repoName)} />
+        <MiniScreencast app={app} locale={locale} index={index} version={app.archive.version} />
       ))}
     </div>
   </section>
@@ -43,9 +43,8 @@ const versionOf = (repoName: string) => releases.find(release => release.app.rep
   {apps.length ? apps.map((app, i) => {
     const copy = app.translations[locale];
     const page = localPath(locale, `apps/${app.slug}`);
-    const version = versionOf(app.repoName);
     return <article class:list={['window', 'app-window', { wide: i === 0 }]} style={`--accent: ${app.accent}`} aria-labelledby={`app-${app.slug}`}>
-      <div class="window-strip"><span>{copy.category}</span>{version && <span class="mono">{version}</span>}</div>
+      <div class="window-strip"><span>{copy.category}</span><span class="mono">{app.archive.version}</span></div>
       <div class="window-body">
         <div class="featured-copy">
           <div class="app-identity"><img src={app.icon} width="56" height="56" alt="" loading={i ? 'lazy' : undefined} /><div><h3 id={`app-${app.slug}`}>{app.name}</h3><span>{app.platform}</span></div></div>
@@ -65,6 +64,10 @@ const versionOf = (repoName: string) => releases.find(release => release.app.rep
     <ol>{releases.map(release => <li><img src={release.app.icon} width="28" height="28" alt="" loading="lazy" /><a href={release.url}><strong>{release.app.name} {release.version}</strong><span class="visually-hidden">, {t.releaseNotes}</span></a><time datetime={release.publishedAt}>{date.format(new Date(release.publishedAt))}</time></li>)}</ol>
   </div>}
   {t.principles.map((p, i) => <div class="window tile" style={`--accent: ${['#E7BB74', '#3E8C86', '#8C7BE0'][i % 3]}`}><div class="window-strip"><span>{p.label}</span></div><div class="tile-body"><h3>{p.title}</h3><p>{p.text}</p></div></div>)}
+  {repositories.length > 0 && <div class="window tile repositories" id="source" style="--accent: #4D7DFF">
+    <div class="window-strip"><span>{t.repositoriesTitle}</span></div>
+    <div class="tile-body"><p>{t.repositoriesText}</p><ul>{repositories.map(repo => <li><a href={repo.url}>{repo.name}<span aria-hidden="true"> ↗</span></a></li>)}</ul></div>
+  </div>}
   <div class="window tile closing light" style="--accent: #885500"><div class="tile-body"><div><h2>{t.closing}</h2><p>{t.closingText}</p></div><a class="button" href={localPath(locale, 'support')}>{t.contact}<span aria-hidden="true">↗</span></a></div></div>
 </section>
 

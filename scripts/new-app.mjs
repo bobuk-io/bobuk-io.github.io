@@ -89,7 +89,9 @@ const locale = (code, label) => `  ${code}: {
     ],
     installNote: '${todo('extra requirements, or remove the sentence')}',
     steps: [
-      { title: '${todo('install step')}', text: '${todo(`as in the README of ${repoName}`)}' },
+      // \`cask\` is true only while the Homebrew cask points to a published archive: keep every brew command under it.
+      ...(cask ? [{ title: '${todo('install with Homebrew')}', text: '${todo('trust, first launch')}', command: 'brew install --cask bobuk-io/tap/${slug}' }] : []),
+      { title: '${todo('download the ZIP')}', text: '${todo(`as in the README of ${repoName}`)}' },
       { title: '${todo('first launch / setup')}', text: '${todo('permissions, settings')}' },
     ],
     faq: [
@@ -109,11 +111,10 @@ const locale = (code, label) => `  ${code}: {
     ],
   },
 `;
-const source = `import type { AppCopy } from '../types';
-import type { Locale } from '../../i18n';
+const source = `import type { LocalizedCopy } from '../types';
 // ${name}: ${repo.html_url}. Keep facts consistent with its README and release notes; write all three locales.
-const copy: Record<Locale, AppCopy> = {
-${locale('en', 'English')}${locale('ru', 'русский')}${locale('uk', 'українська')}};
+const copy: LocalizedCopy = ({ cask }) => ({
+${locale('en', 'English')}${locale('ru', 'русский')}${locale('uk', 'українська')}});
 export default copy;
 `;
 if (!/^#[0-9a-fA-F]{6}$/.test(options.accent)) fail('--accent must be a #RRGGBB color.');

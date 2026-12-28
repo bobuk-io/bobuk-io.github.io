@@ -26,6 +26,27 @@ export interface AppCopy {
   shots: Shot[];
   guide?: Guide;
 }
+/** What the copy may offer now: `cask` is true when `brew install` works. The archive always exists for a rendered app. */
+export interface InstallOptions { cask: boolean; }
+/** The copy of an app in every locale. Text with a `brew` command goes in only when `cask` is true (src/data/apps.ts checks it). */
+export type LocalizedCopy = (options: InstallOptions) => Record<Locale, AppCopy>;
+/** The verified application archive of the latest published release. `sha256` is null when GitHub gives no digest. */
+export interface Archive { version: string; name: string; url: string; sha256: string | null; }
+/** An active Homebrew cask that points to a published archive. */
+export interface Cask { token: string; version: string; url: string; sha256: string | null; }
+/** Installation availability of a public repository; null is a confirmed absence. Visibility alone says nothing about it. */
+export interface Installation { archive: Archive | null; cask: Cask | null; }
+/** src/data/public-repos.json, written by `npm run sync:github`. */
+export interface PublicSnapshot {
+  organization: string;
+  /** Visibility: every active public repository, installable or not. */
+  repositories: string[];
+  updatedAt: Record<string, string>;
+  releases: Record<string, { tag: string; publishedAt: string; url: string }>;
+  /** Availability: one entry for each catalog app with a public repository. */
+  installation: Record<string, Installation>;
+}
+/** An installable app: a public repository with a verified archive. */
 export interface App {
   slug: string;
   repoName: string;
@@ -43,5 +64,7 @@ export interface App {
   /** Shown in the homepage mini-screencast showcase above the full catalog. */
   featured?: boolean;
   companions: string[];
+  archive: Archive;
+  cask: Cask | null;
   translations: Record<Locale, AppCopy>;
 }

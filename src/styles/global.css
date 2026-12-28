@@ -179,7 +179,9 @@ code{font-family:var(--mono);overflow-wrap:anywhere}
 .releases li:last-child{border-bottom:0}.releases img{border-radius:7px}
 .releases a{text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center}
 .releases time{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.closing{grid-column:1/-1}
+.repositories,.closing{grid-column:1/-1}
+.repositories ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.repositories a{text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
 .closing .tile-body{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(24px,3vw,40px)}
 .closing h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12;max-width:20ch}
 .closing p{font-size:15px;margin-top:10px}
@@ -230,7 +232,7 @@ code{font-family:var(--mono);overflow-wrap:anywhere}
 .install{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:var(--radius);padding:clamp(24px,4vw,48px);margin-top:20px;scroll-margin-top:30px}
 .install h2{font-size:clamp(28px,3vw,40px);line-height:1.1;margin-top:16px}
 .install>div>p:not(.eyebrow){font-size:14px;color:var(--soft-ink);margin-top:18px}
-.install .text-link{margin-top:16px}
+.install .downloads{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
 .steps h3{font-size:17px;display:flex;gap:14px;align-items:center}.steps h3 span{font-family:var(--mono);font-size:11px;color:var(--amber)}
 .steps h3:not(:first-child){margin-top:26px}.steps p{font-size:14px;color:var(--soft-ink);margin-top:10px}
 .code-block{background:var(--well);border:1px solid var(--line);color:var(--ink);padding:16px;border-radius:9px;margin-top:12px;display:flex;align-items:start;gap:12px}
