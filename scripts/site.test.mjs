@@ -64,6 +64,15 @@ test('Ahti documents what it knows, Homebrew, the Trash and its three languages 
   }
 });
 
+test('Ahti names the button that deletes the Jev key as the app does in every locale', async () => {
+  if (!hasCask('ahti')) return;
+  const steps = { en: 'first press Delete beside its key', ru: 'сначала нажмите «Удалить» рядом с его ключом', uk: 'спершу натисніть «Видалити» поруч із його ключем' };
+  for (const locale of locales) {
+    const support = await html(pathFor(locale, 'apps/ahti/support'));
+    assert.ok(support.includes(steps[locale]), `${locale}: uninstall step missing ${steps[locale]}`);
+  }
+});
+
 test('Ting shows how to set a second leader in every locale', async () => {
   if (!installable('ting')) return;
   for (const locale of locales) {
