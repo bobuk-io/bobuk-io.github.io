@@ -50,13 +50,13 @@ test('Splash Finish feed serves signed versioned GitHub archives', async () => {
   assert.match(feed, /sparkle:edSignature="[^"]+"/);
 });
 
-test('Ahti documents what it knows, Homebrew, the Trash and its Russian interface in every locale', async () => {
+test('Ahti documents what it knows, Homebrew, the Trash and its three languages in every locale', async () => {
   if (!hasCask('ahti')) return;
-  const russian = { en: 'interface is in Russian', ru: 'только на русском', uk: 'лише російською' };
+  const languages = { en: 'In English, Russian and Ukrainian', ru: 'на английском, русском и украинском', uk: 'англійською, російською та українською' };
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ahti'));
     for (const text of ['brew install --cask bobuk-io/tap/ahti', 'brew trust --cask bobuk-io/tap/ahti', 'brew upgrade --cask bobuk-io/tap/ahti',
-      'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', russian[locale]]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
+      'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', languages[locale], `/images/shots/ahti/map-${locale}.webp`]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
     const support = await html(pathFor(locale, 'apps/ahti/support'));
     for (const text of ['brew uninstall --cask bobuk-io/tap/ahti', '--zap', 'SECURITY.md']) assert.ok(support.includes(text), `${locale}: support missing ${text}`);
     const privacy = await html(pathFor(locale, 'apps/ahti/privacy'));

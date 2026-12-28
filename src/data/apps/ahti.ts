@@ -1,17 +1,16 @@
 import type { LocalizedCopy } from '../types';
+import type { Locale } from '../../i18n';
 // Ahti: https://github.com/bobuk-io/ahti. Keep facts consistent with its README and release notes; write all three locales.
-// Real windows of Ahti 0.1.0 on a made-up disk (AHTI_HOME); the app's UI is Russian in every locale.
-const map = { src: '/images/shots/ahti/map.webp', width: 2360, height: 1486 };
-const agents = { src: '/images/shots/ahti/agents.webp', width: 2360, height: 1530 };
-const settings = { src: '/images/shots/ahti/settings.webp', width: 960, height: 1646 };
+// Real windows of Ahti 0.2.0 on a made-up disk (AHTI_HOME); the app's UI follows the page language (AHTI_LANGUAGE).
+const shot = (name: string, locale: Locale, width = 2360, height = 1486) => ({ src: `/images/shots/ahti/${name}-${locale}.webp`, width, height });
 const copy: LocalizedCopy = ({ cask }) => ({
   en: {
     category: 'For a developer’s disk', tagline: 'Knows what a developer keeps.',
     description: 'A disk cleaner that understands a developer’s Mac. Ordinary cleaners see a big folder; Ahti sees builds of a project you left in spring, old toolchains, an emulator nobody starts, models you tried once and half a year of conversations with Codex.',
     shots: [
-      { ...map, caption: 'Everything big on one map: size against time without use.', alt: 'The Ahti window with a map of dots: Xcode builds, a Rust target, node_modules, Android emulators, films and programs by size and time without use. An amber corner marks things over 1 GB untouched for half a year; the list on the right has 7 of 13 marked, 38.7 GB.' },
-      { ...agents, caption: 'Codex from inside: conversations by month, pictures, old versions.', alt: 'Inside the Codex folder: conversations by month, pictures, logs and two old versions as dots and as a list, nothing marked. The line below says that settings, sign-in, memory and databases stay.' },
-      { ...settings, caption: 'Themes, the agent for the chat and the key for Jev.', alt: 'Ahti’s settings: mode, theme and colors with a preview, the chat agent Codex with its model and effort, and an empty field for the Jev key.' },
+      { ...shot('map', 'en'), caption: 'Everything big on one map: size against time without use.', alt: 'The Ahti window with a map of dots: Xcode builds, a Rust target, node_modules, Android emulators, films and programs by size and time without use. An amber corner marks things over 1 GB untouched for half a year; the list on the right has 7 of 13 marked, 38.7 GB.' },
+      { ...shot('agents', 'en'), caption: 'Codex from inside: chats by month, pictures, old versions.', alt: 'Inside the Codex folder: chats by month, pictures, logs and two old versions as dots and as a list, nothing marked. The line below says that settings, sign-in, memory and databases stay.' },
+      { ...shot('settings', 'en', 960, 1646), caption: 'Themes, the agent for the chat and the key for Jev.', alt: 'Ahti’s settings: mode, theme and colors with a preview, the chat agent Codex with its model and effort, and an empty field for the Jev key.' },
     ],
     features: [
       { title: 'It speaks developer', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, simulators, Android emulators and SDK, Ollama, LM Studio, Hugging Face, Homebrew: each opens into parts with names, not files.' },
@@ -19,7 +18,7 @@ const copy: LocalizedCopy = ({ cask }) => ({
       { title: 'It asks git first', text: 'Beside a project or worktree it says what would be lost: changes that are not committed, commits never pushed, stashes, .env files. Clones that share blocks count once, so “frees” means what it says.' },
       { title: 'Nothing goes by itself', text: 'Things go to the Trash when you press the button, and Command-Z brings them back. What only its own program can remove, such as a simulator, is deleted after a separate question.' },
     ],
-    installNote: 'Requires macOS 14 or later. The interface is in Russian for now.',
+    installNote: 'Requires macOS 14 or later. In English, Russian and Ukrainian.',
     steps: [
       ...(cask ? [{ title: 'Install with Homebrew', text: 'The tap installs the signed, notarized universal app. If Homebrew asks you to trust the cask, run brew trust --cask bobuk-io/tap/ahti and repeat.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
       { title: cask ? 'Or download the ZIP' : 'Download the ZIP', text: 'Download the ZIP from GitHub Releases, unzip it and move Ahti.app to /Applications.' },
@@ -51,9 +50,9 @@ const copy: LocalizedCopy = ({ cask }) => ({
     category: 'Для диска разработчика', tagline: 'Знает, что хранит разработчик.',
     description: 'Чистильщик диска, который понимает Mac разработчика. Обычные программы видят большую папку, а Ahti видит сборки проекта, заброшенного весной, старые тулчейны, эмулятор, который никто не запускает, модели, опробованные один раз, и полгода разговоров с Codex.',
     shots: [
-      { ...map, caption: 'Всё большое на одной карте: размер и время без дела.', alt: 'Окно Ahti с картой точек: сборки Xcode, target от Rust, node_modules, эмуляторы Android, фильмы и программы по размеру и времени без использования. Янтарный угол отделяет вещи больше 1 ГБ, которые не трогали полгода; в списке справа отмечено 7 из 13, 38,7 ГБ.' },
-      { ...agents, caption: 'Codex изнутри: разговоры по месяцам, картинки, старые версии.', alt: 'Внутри папки Codex: разговоры по месяцам, картинки, журналы и две старые версии точками и списком, ничего не отмечено. Строка внизу говорит, что настройки, вход, память и базы остаются.' },
-      { ...settings, caption: 'Темы, агент для чата и ключ для Jev.', alt: 'Настройки Ahti: режим, тема и цвета с образцом, агент для чата Codex с моделью и усилием, пустое поле для ключа Jev.' },
+      { ...shot('map', 'ru'), caption: 'Всё большое на одной карте: размер и время без дела.', alt: 'Окно Ahti с картой точек: сборки Xcode, target от Rust, node_modules, эмуляторы Android, фильмы и программы по размеру и времени без использования. Янтарный угол отделяет вещи больше 1 ГБ, которые не трогали полгода; в списке справа отмечено 7 из 13, 38,7 ГБ.' },
+      { ...shot('agents', 'ru'), caption: 'Codex изнутри: разговоры по месяцам, картинки, старые версии.', alt: 'Внутри папки Codex: разговоры по месяцам, картинки, журналы и две старые версии точками и списком, ничего не отмечено. Строка внизу говорит, что настройки, вход, память и базы остаются.' },
+      { ...shot('settings', 'ru', 960, 1646), caption: 'Темы, агент для чата и ключ для Jev.', alt: 'Настройки Ahti: режим, тема и цвета с образцом, агент для чата Codex с моделью и усилием, пустое поле для ключа Jev.' },
     ],
     features: [
       { title: 'Говорит на языке разработчика', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, симуляторы, эмуляторы Android и SDK, Ollama, LM Studio, Hugging Face, Homebrew: каждая папка раскрывается на части с понятными именами, а не на файлы.' },
@@ -61,7 +60,7 @@ const copy: LocalizedCopy = ({ cask }) => ({
       { title: 'Сначала спрашивает git', text: 'Рядом с проектом или worktree написано, что пропадёт: незакоммиченные изменения, неотправленные коммиты, stash, файлы .env. Клоны с общими блоками считаются один раз, поэтому «освободится» значит именно это.' },
       { title: 'Ничего не исчезает само', text: 'Вещи уходят в Корзину по вашему нажатию, а ⌘Z возвращает их. То, что умеет удалить только своя программа, например симулятор, удаляется после отдельного вопроса.' },
     ],
-    installNote: 'Нужна macOS 14 или новее. Интерфейс пока только на русском.',
+    installNote: 'Нужна macOS 14 или новее. Интерфейс на английском, русском и украинском.',
     steps: [
       ...(cask ? [{ title: 'Установите через Homebrew', text: 'Tap ставит подписанное и нотаризованное универсальное приложение. Если Homebrew просит доверить cask, выполните brew trust --cask bobuk-io/tap/ahti и повторите.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
       { title: cask ? 'Или скачайте ZIP' : 'Скачайте ZIP', text: 'Скачайте ZIP из GitHub Releases, распакуйте и перенесите Ahti.app в /Applications.' },
@@ -93,9 +92,9 @@ const copy: LocalizedCopy = ({ cask }) => ({
     category: 'Для диска розробника', tagline: 'Знає, що зберігає розробник.',
     description: 'Чистильник диска, який розуміє Mac розробника. Звичайні програми бачать велику папку, а Ahti бачить збірки проєкту, покинутого навесні, старі тулчейни, емулятор, який ніхто не запускає, моделі, випробувані один раз, і пів року розмов із Codex.',
     shots: [
-      { ...map, caption: 'Усе велике на одній карті: розмір і час без діла.', alt: 'Вікно Ahti з картою точок: збірки Xcode, target від Rust, node_modules, емулятори Android, фільми й програми за розміром і часом без використання. Бурштиновий кут відділяє речі понад 1 ГБ, яких не торкалися пів року; у списку праворуч позначено 7 із 13, 38,7 ГБ.' },
-      { ...agents, caption: 'Codex зсередини: розмови за місяцями, картинки, старі версії.', alt: 'Усередині папки Codex: розмови за місяцями, картинки, журнали й дві старі версії точками та списком, нічого не позначено. Рядок унизу каже, що налаштування, вхід, пам’ять і бази лишаються.' },
-      { ...settings, caption: 'Теми, агент для чату й ключ для Jev.', alt: 'Налаштування Ahti: режим, тема й кольори зі зразком, агент для чату Codex із моделлю та зусиллям, порожнє поле для ключа Jev.' },
+      { ...shot('map', 'uk'), caption: 'Усе велике на одній карті: розмір і час без діла.', alt: 'Вікно Ahti з картою точок: збірки Xcode, target від Rust, node_modules, емулятори Android, фільми й програми за розміром і часом без використання. Бурштиновий кут відділяє речі понад 1 ГБ, яких не торкалися пів року; у списку праворуч позначено 7 із 13, 38,7 ГБ.' },
+      { ...shot('agents', 'uk'), caption: 'Codex зсередини: розмови за місяцями, зображення, старі версії.', alt: 'Усередині папки Codex: розмови за місяцями, зображення, журнали й дві старі версії точками та списком, нічого не позначено. Рядок унизу каже, що налаштування, вхід, пам’ять і бази лишаються.' },
+      { ...shot('settings', 'uk', 960, 1646), caption: 'Теми, агент для чату й ключ для Jev.', alt: 'Налаштування Ahti: режим, тема й кольори зі зразком, агент для чату Codex із моделлю та зусиллям, порожнє поле для ключа Jev.' },
     ],
     features: [
       { title: 'Говорить мовою розробника', text: 'node_modules, npm, Cargo, rustup, Go, uv, SwiftPM, DerivedData, Gradle, симулятори, емулятори Android і SDK, Ollama, LM Studio, Hugging Face, Homebrew: кожна папка розкривається на частини зі зрозумілими назвами, а не на файли.' },
@@ -103,7 +102,7 @@ const copy: LocalizedCopy = ({ cask }) => ({
       { title: 'Спершу питає git', text: 'Поруч із проєктом або worktree написано, що зникне: незакомічені зміни, невідправлені коміти, stash, файли .env. Клони зі спільними блоками рахуються один раз, тож «звільниться» означає саме це.' },
       { title: 'Ніщо не зникає саме', text: 'Речі йдуть до Смітника за вашим натисканням, а ⌘Z повертає їх. Те, що вміє видалити лише власна програма, наприклад симулятор, видаляється після окремого запитання.' },
     ],
-    installNote: 'Потрібна macOS 14 або новіша. Інтерфейс поки що лише російською.',
+    installNote: 'Потрібна macOS 14 або новіша. Інтерфейс англійською, російською та українською.',
     steps: [
       ...(cask ? [{ title: 'Установіть через Homebrew', text: 'Tap ставить підписаний і нотаризований універсальний застосунок. Якщо Homebrew просить довірити cask, виконайте brew trust --cask bobuk-io/tap/ahti і повторіть.', command: 'brew install --cask bobuk-io/tap/ahti' }] : []),
       { title: cask ? 'Або завантажте ZIP' : 'Завантажте ZIP', text: 'Завантажте ZIP із GitHub Releases, розпакуйте й перенесіть Ahti.app до /Applications.' },

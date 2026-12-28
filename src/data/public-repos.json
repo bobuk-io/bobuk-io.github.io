@@ -13,13 +13,13 @@
     "ting"
   ],
   "updatedAt": {
-    ".github": "2026-12-10T02:59:58Z",
-    "BobukKit": "2026-12-25T20:06:35Z",
+    ".github": "2026-12-28T09:46:21Z",
+    "BobukKit": "2026-12-28T10:07:12Z",
     "HAScS": "2026-12-26T04:24:35Z",
-    "ahti": "2026-12-28T08:47:50Z",
-    "bobuk-io.github.io": "2026-12-28T08:51:26Z",
+    "ahti": "2026-12-28T10:09:44Z",
+    "bobuk-io.github.io": "2026-12-28T10:01:02Z",
     "groundwork": "2026-12-09T23:22:19Z",
-    "homebrew-tap": "2026-12-28T08:47:55Z",
+    "homebrew-tap": "2026-12-28T10:09:47Z",
     "lowkey": "2026-12-26T04:28:40Z",
     "splash-finish": "2026-12-09T22:46:13Z",
     "ting": "2026-12-27T02:34:25Z"
@@ -31,9 +31,9 @@
       "url": "https://github.com/bobuk-io/HAScS/releases/tag/v0.3.5"
     },
     "ahti": {
-      "tag": "v0.1.0",
-      "publishedAt": "2026-12-28T08:47:50Z",
-      "url": "https://github.com/bobuk-io/ahti/releases/tag/v0.1.0"
+      "tag": "v0.2.0",
+      "publishedAt": "2026-12-28T10:09:44Z",
+      "url": "https://github.com/bobuk-io/ahti/releases/tag/v0.2.0"
     },
     "groundwork": {
       "tag": "v0.1.0",
@@ -73,16 +73,16 @@
     },
     "ahti": {
       "archive": {
-        "version": "0.1.0",
-        "name": "Ahti-0.1.0-universal.zip",
-        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.1.0/Ahti-0.1.0-universal.zip",
-        "sha256": "d7481788cf5c12595beb4877ea403016b8f58c7e7f63c00e2a9c27068488ddea"
+        "version": "0.2.0",
+        "name": "Ahti-0.2.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.2.0/Ahti-0.2.0-universal.zip",
+        "sha256": "a55ed69fa15865c5cbd30e0be97cc34cd5f3978adfb3ae325ae61fddf7f0a450"
       },
       "cask": {
         "token": "ahti",
-        "version": "0.1.0",
-        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.1.0/Ahti-0.1.0-universal.zip",
-        "sha256": "d7481788cf5c12595beb4877ea403016b8f58c7e7f63c00e2a9c27068488ddea"
+        "version": "0.2.0",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.2.0/Ahti-0.2.0-universal.zip",
+        "sha256": "a55ed69fa15865c5cbd30e0be97cc34cd5f3978adfb3ae325ae61fddf7f0a450"
       }
     },
     "groundwork": {
