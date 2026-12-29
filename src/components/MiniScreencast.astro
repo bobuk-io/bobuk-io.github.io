@@ -34,7 +34,7 @@ const num = String(index + 1).padStart(2, '0');
       <span class="cast-strip-title">
         <span class="cast-num">{num}</span>
         <span>{app.name}</span>
-        {version && <span class="mono cast-ver">{version}</span>}
+        {cast.upcoming ? <span class="mono cast-ver">{cast.upcoming.badge}</span> : version && <span class="mono cast-ver">{version}</span>}
       </span>
       <button
         type="button"
@@ -142,28 +142,30 @@ const num = String(index + 1).padStart(2, '0');
 
       {app.slug === 'groundwork' && (
         <>
-          <div class="cast-frame" data-cast-frame="0" data-active="true">
+          <div class="cast-frame gw-checklist" data-cast-frame="0" data-active="true">
             <div class="cast-keybar">
-              <span class="cast-hint">{gw.remaining}</span>
-              <span class="cast-btn-pill lit">{gw.fix}</span>
+              <span class="cast-hint">{gw.counts}</span>
+              <span class="cast-btn-pill lit">{gw.viewPlan}</span>
             </div>
             <div class="cast-miniwin">
               <div class="cast-row active"><span class="cast-box on">✓</span><span>{gw.spotlight}</span></div>
               <div class="cast-row"><span class="cast-box on">✓</span><span>{gw.touchId}</span></div>
               <div class="cast-row"><span class="cast-box on">✓</span><span>{gw.keyRepeat}</span></div>
-              <div class="cast-row muted-row"><span class="cast-box"></span><span>{gw.hiddenFiles}</span></div>
+              <div class="cast-row muted-row"><span class="cast-box gw-by-hand"></span><span>{gw.developerTools}</span><span class="cast-meta">{gw.byHand}</span></div>
             </div>
           </div>
-          <div class="cast-frame" data-cast-frame="1">
-            <div class="cast-keybar">
-              <span class="cast-hint">{gw.planTitle}</span>
-              <span class="cast-meta">{gw.asYou}</span>
-            </div>
-            <div class="cast-miniwin cast-code">
-              <div class="cast-cmdline"><code>defaults write -g KeyRepeat -int 2</code></div>
-              <div class="cast-cmdline"><code>tmutil addexclusion ~/Library/Caches</code></div>
+          <div class="cast-frame gw-plan" data-cast-frame="1">
+            <div class="cast-miniwin">
+              <strong class="gw-title">{gw.planTitle}</strong>
+              <div class="gw-summary">
+                <strong>{gw.selected}</strong>
+                <div class="gw-places">{gw.places.map(place => <span>{place.label} <b>{place.checks}</b></span>)}</div>
+                <span>{gw.administrator}</span>
+                <span>{gw.yourPart}</span>
+              </div>
+              <div class="gw-command"><code>brew install git fd uv</code><span>{gw.copy}</span></div>
               <div class="cast-footbar">
-                <span class="cast-meta">{gw.cancel}</span>
+                <span class="cast-btn-pill">{gw.cancel}</span>
                 <span class="cast-btn-pill lit">{gw.run}</span>
               </div>
             </div>
@@ -200,6 +202,7 @@ const num = String(index + 1).padStart(2, '0');
     </div>
 
     <p class="cast-caption" data-cast-caption>{cast.steps[0].caption}</p>
+    {cast.upcoming && <p class="cast-upcoming">{cast.upcoming.note}</p>}
     <div class="cast-captions-data" hidden>
       {cast.steps.map((step, i) => <span data-caption-index={i}>{step.caption}</span>)}
     </div>
@@ -218,3 +221,23 @@ const num = String(index + 1).padStart(2, '0');
     </div>
   </article>
 )}
+
+<style>
+  /* The Groundwork plan: a summary, a command, then Cancel and Run. The other screencasts use global.css. */
+  .gw-by-hand{border-style:dashed}
+  .gw-checklist .cast-hint,.gw-checklist .cast-row>span:nth-child(2){white-space:normal}
+  .gw-checklist .cast-btn-pill{flex-shrink:0}
+  .gw-plan{padding:10px 14px}
+  .gw-plan .cast-miniwin{gap:4px;padding:6px 8px}
+  .gw-title{font-size:11.5px;line-height:1.3;color:var(--ink)}
+  .gw-summary{display:flex;flex-direction:column;gap:2px;padding:4px 7px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);font-size:10px;line-height:1.35;color:var(--soft-ink)}
+  .gw-summary>strong{font-size:11px;color:var(--ink)}
+  .gw-places{display:flex;flex-wrap:wrap;gap:0 8px}
+  .gw-places b{color:var(--accent)}
+  .gw-command{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 7px;border-radius:5px;background:var(--well);border:1px solid var(--line);font-size:10.5px;color:var(--soft-ink)}
+  .gw-command code{overflow-wrap:anywhere}
+  .gw-command span{flex-shrink:0;font-size:10px;font-weight:600;color:var(--ink)}
+  .cast-upcoming{margin:0 14px 12px;padding-left:9px;border-left:2px solid var(--accent);font-size:12px;line-height:1.45;color:var(--muted)}
+  /* In one column the cards need no common height: long labels wrap instead of being cut. */
+  @media(max-width:1040px){.cast-card[data-screencast=groundwork] .cast-stage{height:236px}}
+</style>

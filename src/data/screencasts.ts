@@ -8,7 +8,17 @@ export interface ScreencastStep {
 export interface ScreencastCopy {
   summary: string;
   steps: [ScreencastStep, ScreencastStep, ScreencastStep];
+  /** The demonstration shows a version that is not out: `badge` stands in place of the released version, `note` says what the download has. */
+  upcoming?: { badge: string; note: string };
 }
+
+/**
+ * The example of the Groundwork demonstration: the counts of the app's own demo Mac (`--demo --show plan`).
+ * The check that remains and isn't selected is Developer Tools, done by hand. A check can have steps in
+ * several places, so the places add up to more than `selected`.
+ */
+export const groundworkExample = { total: 27, remaining: 16, selected: 15, asYou: 11, asAdmin: 2, inTerminal: 2, afterwards: 4 };
+const gwx = groundworkExample;
 
 /**
  * Localized descriptions for the interactive mini-screencasts shown above the homepage catalog.
@@ -72,88 +82,123 @@ export const screencasts: Record<string, Record<Locale, ScreencastCopy>> = {
     en: {
       summary: 'Checklist & plan for a new Mac',
       steps: [
-        { label: 'Checklist', caption: 'Inspect 27 checks and untick anything you want left alone.' },
-        { label: 'Plan', caption: 'Read every defaults and tmutil command before anything runs.' },
-        { label: 'Run', caption: 'Admin steps run with Touch ID in Groundwork’s own terminal.' },
+        { label: 'Checklist', caption: `${gwx.remaining} of ${gwx.total} checks remain, ${gwx.selected} are selected. View plan runs nothing.` },
+        { label: 'Plan', caption: 'A summary first, then every command in full, with a Copy button.' },
+        { label: 'Run', caption: 'Only Run starts the changes. sudo asks for Touch ID or your password.' },
       ],
+      upcoming: { badge: 'next version', note: 'Not released yet. In 0.1.0 the button says Fix…, and the plan has no summary.' },
     },
     ru: {
       summary: 'Чеклист и план для нового Mac',
       steps: [
-        { label: 'Чеклист', caption: 'Проверьте 27 пунктов и снимите отметки с лишнего.' },
-        { label: 'План', caption: 'Каждая команда defaults и tmutil видна до запуска.' },
-        { label: 'Запуск', caption: 'Шаги администратора идут с Touch ID в своём терминале.' },
+        { label: 'Чеклист', caption: `Осталось ${gwx.remaining} пунктов из ${gwx.total}, выбрано ${gwx.selected}. «Посмотреть план» ничего не запускает.` },
+        { label: 'План', caption: 'Сначала сводка, потом каждая команда целиком, с кнопкой «Копировать».' },
+        { label: 'Запуск', caption: 'Изменения начинает только «Запустить». sudo спросит Touch ID или пароль.' },
       ],
+      upcoming: { badge: 'следующая версия', note: 'Ещё не выпущено. В 0.1.0 кнопка называется «Исправить…», а сводки в плане нет.' },
     },
     uk: {
       summary: 'Чекліст і план для нового Mac',
       steps: [
-        { label: 'Чекліст', caption: 'Перегляньте 27 пунктів і зніміть позначки з зайвого.' },
-        { label: 'План', caption: 'Кожну команду defaults і tmutil видно до запуску.' },
-        { label: 'Запуск', caption: 'Кроки адміністратора йдуть із Touch ID у своєму терміналі.' },
+        { label: 'Чекліст', caption: `Лишилося ${gwx.remaining} пунктів із ${gwx.total}, вибрано ${gwx.selected}. «Переглянути план» нічого не запускає.` },
+        { label: 'План', caption: 'Спершу зведення, потім кожна команда повністю, з кнопкою «Копіювати».' },
+        { label: 'Запуск', caption: 'Зміни починає лише «Запустити». sudo запитає Touch ID або пароль.' },
       ],
+      upcoming: { badge: 'наступна версія', note: 'Ще не випущено. У 0.1.0 кнопка називається «Виправити…», а зведення у плані немає.' },
     },
   },
 };
 
+/** Labels inside the Groundwork demonstration, as in the app's Localizable.strings (the rows of the checklist and `yourPart` are shortened). */
 export const groundworkUi: Record<Locale, {
-  remaining: string;
-  speed: string;
+  counts: string;
   spotlight: string;
   touchId: string;
   keyRepeat: string;
-  hiddenFiles: string;
-  fix: string;
+  developerTools: string;
+  byHand: string;
+  viewPlan: string;
   planTitle: string;
-  asYou: string;
+  selected: string;
+  places: { label: string; checks: number }[];
+  administrator: string;
+  yourPart: string;
+  copy: string;
   cancel: string;
   run: string;
   adminTitle: string;
   done: string;
 }> = {
   en: {
-    remaining: '16 of 27 to go',
-    speed: 'Speed & macOS for code',
+    counts: `${gwx.remaining} to go · ${gwx.selected} selected`,
     spotlight: 'Spotlight Privacy list',
     touchId: 'Touch ID for sudo',
     keyRepeat: 'Fast key repeat',
-    hiddenFiles: 'Show hidden files',
-    fix: 'Fix',
-    planTitle: 'Plan · 15 checks',
-    asYou: 'As you',
+    developerTools: 'Developer Tools',
+    byHand: 'by hand',
+    viewPlan: 'View plan',
+    planTitle: `Plan for ${gwx.selected} checks`,
+    selected: `Selected: ${gwx.selected} of ${gwx.remaining} remaining`,
+    places: [
+      { label: 'As you', checks: gwx.asYou },
+      { label: 'As administrator', checks: gwx.asAdmin },
+      { label: 'In Ghostty', checks: gwx.inTerminal },
+      { label: 'Afterwards', checks: gwx.afterwards },
+    ],
+    administrator: 'Administrator rights: needed.',
+    yourPart: 'Your part: needed after Run.',
+    copy: 'Copy',
     cancel: 'Cancel',
     run: 'Run',
     adminTitle: 'Steps as administrator',
     done: 'Done.',
   },
   ru: {
-    remaining: 'Осталось 16 из 27',
-    speed: 'Скорость и macOS для кода',
+    counts: `Осталось: ${gwx.remaining} · выбрано:\u00a0${gwx.selected}`,
     spotlight: 'Список Spotlight',
     touchId: 'Touch ID для sudo',
     keyRepeat: 'Быстрый повтор клавиш',
-    hiddenFiles: 'Скрытые файлы',
-    fix: 'Исправить',
-    planTitle: 'План · 15 пунктов',
-    asYou: 'От вашего имени',
+    developerTools: 'Инструменты разработчика',
+    byHand: 'вручную',
+    viewPlan: 'Посмотреть план',
+    planTitle: `План для ${gwx.selected} проверок`,
+    selected: `Выбрано: ${gwx.selected} из ${gwx.remaining} оставшихся`,
+    places: [
+      { label: 'От вашего имени', checks: gwx.asYou },
+      { label: 'От имени администратора', checks: gwx.asAdmin },
+      { label: 'В Ghostty', checks: gwx.inTerminal },
+      { label: 'После этого', checks: gwx.afterwards },
+    ],
+    administrator: 'Права администратора: нужны.',
+    yourPart: 'Ваше участие: понадобится после «Запустить».',
+    copy: 'Копировать',
     cancel: 'Отменить',
     run: 'Запустить',
-    adminTitle: 'Шаги от администратора',
+    adminTitle: 'Шаги от имени администратора',
     done: 'Готово.',
   },
   uk: {
-    remaining: 'Залишилось 16 із 27',
-    speed: 'Швидкість і macOS для коду',
+    counts: `Лишилося: ${gwx.remaining} · вибрано:\u00a0${gwx.selected}`,
     spotlight: 'Список Spotlight',
     touchId: 'Touch ID для sudo',
-    keyRepeat: 'Швидкий повтор клавіш',
-    hiddenFiles: 'Приховані файли',
-    fix: 'Виправити',
-    planTitle: 'План · 15 пунктів',
-    asYou: 'Від вашого імені',
+    keyRepeat: 'Швидке повторення клавіш',
+    developerTools: 'Інструменти розробника',
+    byHand: 'вручну',
+    viewPlan: 'Переглянути план',
+    planTitle: `План для ${gwx.selected} перевірок`,
+    selected: `Вибрано: ${gwx.selected} з ${gwx.remaining}, що лишилися`,
+    places: [
+      { label: 'Від вашого імені', checks: gwx.asYou },
+      { label: 'Від імені адміністратора', checks: gwx.asAdmin },
+      { label: 'У Ghostty', checks: gwx.inTerminal },
+      { label: 'Після цього', checks: gwx.afterwards },
+    ],
+    administrator: 'Права адміністратора: потрібні.',
+    yourPart: 'Ваша участь: знадобиться після «Запустити».',
+    copy: 'Копіювати',
     cancel: 'Скасувати',
     run: 'Запустити',
-    adminTitle: 'Кроки від адміністратора',
+    adminTitle: 'Кроки від імені адміністратора',
     done: 'Готово.',
   },
 };
