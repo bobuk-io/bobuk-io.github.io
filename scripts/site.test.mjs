@@ -73,6 +73,50 @@ test('Ahti names the button that deletes the Jev key as the app does in every lo
   }
 });
 
+test('Ahti map and removal: displaced names, estimates, risks and the Trash in every locale', async () => {
+  if (!installable('ahti')) return;
+  // The summary beside the button and the displaced names are announced for after 0.2.0; the Trash facts already ship.
+  const facts = {
+    en: {
+      removal: ['Coming next: what will stand beside the removal button?', ['Not released yet', 'after 0.2.0', '“Marked 3 of 12”', 'about how much space comes free', 'for the Trash, when you empty it',
+        'looks for clones', 'the number is an upper bound', '“At most”', 'how big the things look', 'A separate line names the strongest risk', 'git', 'personal things',
+        'they go past the Trash and that it cannot be undone', 'still ask about them separately']],
+      map: ['Coming next: why will some names on the map stand away from their points?', ['Not released yet', 'after 0.2.0', 'a thin slanted line leads from it to the point', 'An upright line with a foot means something else', 'less important things are hidden first']],
+      back: ['Can I get things back?', ['From the Trash, yes: Command-Z', 'until you empty it; the space comes free only then', 'simctl, sdkmanager, uv, npm, Ollama', 'have no way back, so Ahti asks about them first']],
+      card: ['Command-Z brings them back', 'The space comes free when you empty the Trash', 'is deleted after a separate question'],
+    },
+    ru: {
+      removal: ['Скоро: что будет написано рядом с кнопкой удаления?', ['Ещё не выпущено', 'после 0.2.0', '«Отмечено 3 из 12»', 'сколько примерно места освободится', 'для Корзины — когда вы её очистите',
+        'ищет клоны', 'число показывает верхнюю границу', '«Это самое большее»', 'видимый размер вещей', 'Отдельная строка назовёт самый серьёзный риск', 'git', 'личное',
+        'они минуют Корзину и вернуть их нельзя', 'по-прежнему спросит отдельно']],
+      map: ['Скоро: почему некоторые названия на карте будут стоять в стороне от точек?', ['Ещё не выпущено', 'после 0.2.0', 'к точке от него пойдёт тонкая наклонная линия', 'Вертикальная линия с чертой внизу означает другое', 'первыми скрываются названия менее важных вещей']],
+      back: ['Можно ли всё вернуть?', ['Из Корзины — да: через ⌘Z', 'пока вы её не очистили; место освободится только после этого', 'simctl, sdkmanager, uv, npm, Ollama', 'вернуть нельзя, поэтому о них Ahti сначала спрашивает']],
+      card: ['⌘Z возвращает их', 'Место освободится, когда вы очистите Корзину', 'удаляется после отдельного вопроса'],
+    },
+    uk: {
+      removal: ['Незабаром: що буде написано поруч із кнопкою видалення?', ['Ще не випущено', 'після 0.2.0', '«Позначено 3 із 12»', 'скільки приблизно місця звільниться', 'для Смітника — коли ви його очистите',
+        'шукає клони', 'число показує верхню межу', '«Це щонайбільше»', 'видимий розмір речей', 'Окремий рядок назве найсерйозніший ризик', 'git', 'особисте',
+        'вони оминають Смітник і повернути їх не можна', 'як і раніше, запитає окремо']],
+      map: ['Незабаром: чому деякі назви на карті стоятимуть осторонь від точок?', ['Ще не випущено', 'після 0.2.0', 'до точки від неї піде тонка похила лінія', 'Вертикальна лінія з рискою внизу означає інше', 'першими ховаються назви менш важливих речей']],
+      back: ['Чи можна все повернути?', ['Зі Смітника — так: через ⌘Z', 'доки ви його не очистили; місце звільниться лише після цього', 'simctl, sdkmanager, uv, npm, Ollama', 'повернути не можна, тому про них Ahti спершу питає']],
+      card: ['⌘Z повертає їх', 'Місце звільниться, коли ви очистите Смітник', 'видаляється після окремого запитання'],
+    },
+  };
+  for (const locale of locales) {
+    const app = await html(pathFor(locale, 'apps/ahti'));
+    const { removal, map, back, card } = facts[locale];
+    for (const [question, texts] of [removal, map, back]) {
+      const answers = app.split(`<summary>${question}</summary>`);
+      assert.equal(answers.length, 2, `${locale}: Ahti must ask "${question}" once`);
+      const answer = answers[1].split('</details>')[0];
+      for (const text of texts) assert.ok(answer.includes(text), `${locale}: "${question}" missing "${text}"`);
+    }
+    const cards = app.split('<section class="features wrap">')[1]?.split('</section>')[0];
+    assert.ok(cards, `${locale}: Ahti has no feature cards`);
+    for (const text of card) assert.ok(cards.includes(text), `${locale}: Ahti feature cards missing "${text}"`);
+  }
+});
+
 test('Ting shows how to set a second leader in every locale', async () => {
   if (!installable('ting')) return;
   for (const locale of locales) {
