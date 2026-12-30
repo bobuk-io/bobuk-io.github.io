@@ -75,29 +75,29 @@ test('Ahti names the button that deletes the Jev key as the app does in every lo
 
 test('Ahti map and removal: displaced names, estimates, risks and the Trash in every locale', async () => {
   if (!installable('ahti')) return;
-  // The summary beside the button and the displaced names are announced for after 0.2.0; the Trash facts already ship.
+  // All of this is released; what is still to come has its own test below.
   const facts = {
     en: {
-      removal: ['Coming next: what will stand beside the removal button?', ['Not released yet', 'after 0.2.0', '“Marked 3 of 12”', 'about how much space comes free', 'for the Trash, when you empty it',
+      removal: ['What stands beside the removal button?', ['“Marked 3 of 12”', 'about how much space comes free', 'for the Trash, when you empty it',
         'looks for clones', 'the number is an upper bound', '“At most”', 'how big the things look', 'A separate line names the strongest risk', 'git', 'personal things',
-        'they go past the Trash and that it cannot be undone', 'still ask about them separately']],
-      map: ['Coming next: why will some names on the map stand away from their points?', ['Not released yet', 'after 0.2.0', 'a thin slanted line leads from it to the point', 'An upright line with a foot means something else', 'less important things are hidden first']],
+        'they go past the Trash and that it cannot be undone', 'still asks about them separately']],
+      map: ['Why do some names on the map stand away from their points?', ['a thin slanted line leads from it to the point', 'An upright line with a foot means something else', 'less important things are hidden first']],
       back: ['Can I get things back?', ['From the Trash, yes: Command-Z', 'until you empty it; the space comes free only then', 'simctl, sdkmanager, uv, npm, Ollama', 'have no way back, so Ahti asks about them first']],
       card: ['Command-Z brings them back', 'The space comes free when you empty the Trash', 'is deleted after a separate question'],
     },
     ru: {
-      removal: ['Скоро: что будет написано рядом с кнопкой удаления?', ['Ещё не выпущено', 'после 0.2.0', '«Отмечено 3 из 12»', 'сколько примерно места освободится', 'для Корзины — когда вы её очистите',
-        'ищет клоны', 'число показывает верхнюю границу', '«Это самое большее»', 'видимый размер вещей', 'Отдельная строка назовёт самый серьёзный риск', 'git', 'личное',
-        'они минуют Корзину и вернуть их нельзя', 'по-прежнему спросит отдельно']],
-      map: ['Скоро: почему некоторые названия на карте будут стоять в стороне от точек?', ['Ещё не выпущено', 'после 0.2.0', 'к точке от него пойдёт тонкая наклонная линия', 'Вертикальная линия с чертой внизу означает другое', 'первыми скрываются названия менее важных вещей']],
+      removal: ['Что написано рядом с кнопкой удаления?', ['«Отмечено 3 из 12»', 'сколько примерно места освободится', 'для Корзины — когда вы её очистите',
+        'ищет клоны', 'число показывает верхнюю границу', '«Это самое большее»', 'видимый размер вещей', 'Отдельная строка называет самый серьёзный риск', 'git', 'личное',
+        'они минуют Корзину и вернуть их нельзя', 'по-прежнему спрашивает отдельно']],
+      map: ['Почему некоторые названия на карте стоят в стороне от точек?', ['к точке от него идёт тонкая наклонная линия', 'Вертикальная линия с чертой внизу означает другое', 'первыми скрываются названия менее важных вещей']],
       back: ['Можно ли всё вернуть?', ['Из Корзины — да: через ⌘Z', 'пока вы её не очистили; место освободится только после этого', 'simctl, sdkmanager, uv, npm, Ollama', 'вернуть нельзя, поэтому о них Ahti сначала спрашивает']],
       card: ['⌘Z возвращает их', 'Место освободится, когда вы очистите Корзину', 'удаляется после отдельного вопроса'],
     },
     uk: {
-      removal: ['Незабаром: що буде написано поруч із кнопкою видалення?', ['Ще не випущено', 'після 0.2.0', '«Позначено 3 із 12»', 'скільки приблизно місця звільниться', 'для Смітника — коли ви його очистите',
-        'шукає клони', 'число показує верхню межу', '«Це щонайбільше»', 'видимий розмір речей', 'Окремий рядок назве найсерйозніший ризик', 'git', 'особисте',
-        'вони оминають Смітник і повернути їх не можна', 'як і раніше, запитає окремо']],
-      map: ['Незабаром: чому деякі назви на карті стоятимуть осторонь від точок?', ['Ще не випущено', 'після 0.2.0', 'до точки від неї піде тонка похила лінія', 'Вертикальна лінія з рискою внизу означає інше', 'першими ховаються назви менш важливих речей']],
+      removal: ['Що написано поруч із кнопкою видалення?', ['«Позначено 3 із 12»', 'скільки приблизно місця звільниться', 'для Смітника — коли ви його очистите',
+        'шукає клони', 'число показує верхню межу', '«Це щонайбільше»', 'видимий розмір речей', 'Окремий рядок називає найсерйозніший ризик', 'git', 'особисте',
+        'вони оминають Смітник і повернути їх не можна', 'як і раніше, питає окремо']],
+      map: ['Чому деякі назви на карті стоять осторонь від точок?', ['до точки від неї йде тонка похила лінія', 'Вертикальна лінія з рискою внизу означає інше', 'першими ховаються назви менш важливих речей']],
       back: ['Чи можна все повернути?', ['Зі Смітника — так: через ⌘Z', 'доки ви його не очистили; місце звільниться лише після цього', 'simctl, sdkmanager, uv, npm, Ollama', 'повернути не можна, тому про них Ahti спершу питає']],
       card: ['⌘Z повертає їх', 'Місце звільниться, коли ви очистите Смітник', 'видаляється після окремого запитання'],
     },
@@ -110,10 +110,76 @@ test('Ahti map and removal: displaced names, estimates, risks and the Trash in e
       assert.equal(answers.length, 2, `${locale}: Ahti must ask "${question}" once`);
       const answer = answers[1].split('</details>')[0];
       for (const text of texts) assert.ok(answer.includes(text), `${locale}: "${question}" missing "${text}"`);
+      if (question !== back[0]) assert.ok(!/Not released yet|Ещё не выпущено|Ще не випущено/.test(answer), `${locale}: "${question}" is released`);
     }
     const cards = app.split('<section class="features wrap">')[1]?.split('</section>')[0];
     assert.ok(cards, `${locale}: Ahti has no feature cards`);
     for (const text of card) assert.ok(cards.includes(text), `${locale}: Ahti feature cards missing "${text}"`);
+  }
+});
+
+test('Ahti marks builds, removed apps, Docker cache and What Grew as not released and gives their limits in every locale', async () => {
+  if (!installable('ahti')) return;
+  // Facts of the README of Ahti in main. Each block must say by itself that it is not released yet.
+  const history = 'Application Support/Ahti/history';
+  const docker = ['docker builder prune', 'Docker Desktop, OrbStack, Colima, Lima', 'Docker Offload'];
+  const facts = {
+    en: {
+      status: 'Not released yet', inline: 'Coming next, not released yet:', card: 'Coming next: a closer look',
+      faq: {
+        'Coming next: how will Ahti check a build before it marks it?': ['7 days', 'files that git keeps there', '*-keypair.json', 'cannot be read', 'git gives no answer', 'stays unmarked too', 'You can still mark it yourself', 'nothing moves until you answer'],
+        'Coming next: what will “App removed” mean?': ['~/Library/Containers', 'neither on this Mac nor running', 'proves nothing', 'never marked in advance', 'It goes to the Trash', 'Command-Z brings it back'],
+        'Coming next: how will Ahti clean the Docker build cache?': [...docker, '200 MB', 'After a separate question', 'deleted for good, past the Trash and with no way back', 'the next builds take longer', 'Images, containers and volumes stay', 'is not contacted, not even to measure'],
+        'Coming next: what will What Grew show?': ['nothing to compare yet', 'not what a removal would free', '“Cannot be compared”', 'stays on this Mac', '20 scans and 50 MB', 'One scan or all of them can be deleted', 'Agents and Jev never get the history'],
+      },
+      support: ['Coming next: builds, removed apps, Docker and What Grew', ['got no answer from git', '“App removed”', 'under 200 MB', 'when that disk shrinks', '“Cannot be compared”']],
+      privacy: ['Coming next: saved scans, removed apps and Docker', [history, 'no file content', '20 scans and 50 MB', 'never leaves the Mac', 'agents and Jev do not get it', 'only through a local Docker']],
+      removal: ['Uninstall', '--zap will also delete the saved scans'], deletion: ['Deleting data', 'one saved scan or all of them can be deleted in What Grew'],
+    },
+    ru: {
+      status: 'Ещё не выпущено', inline: 'Скоро, ещё не выпущено:', card: 'Скоро: более внимательный взгляд',
+      faq: {
+        'Скоро: как Ahti будет проверять сборку, прежде чем отметить её?': ['7 дней', 'файлы, которые хранит git', '*-keypair.json', 'не удалось прочитать', 'git не ответил', 'отметки тоже не будет', 'Отметить такую сборку можно самостоятельно', 'до ответа ничего не тронет'],
+        'Скоро: что будет означать «Программа удалена»?': ['~/Library/Containers', 'на этом Mac её нет и она не запущена', 'ничего не доказывают', 'заранее она не отмечается никогда', 'Она уходит в Корзину', '⌘Z возвращает её'],
+        'Скоро: как Ahti будет чистить кэш сборок Docker?': [...docker, '200 МБ', 'После отдельного вопроса', 'удаляется навсегда, минуя Корзину, вернуть его нельзя', 'следующие сборки пройдут дольше', 'Образы, контейнеры и тома останутся', 'не обращается даже для измерения'],
+        'Скоро: что покажет «Что выросло»?': ['сравнивать пока не с чем', 'а не то, сколько освободит удаление', '«Нельзя сравнить»', 'остаётся на этом Mac', '20 проверок и 50 МБ', 'Одну проверку или все сразу можно удалить', 'Агенты и Jev историю не получают никогда'],
+      },
+      support: ['Скоро: сборки, удалённые программы, Docker и «Что выросло»', ['не получил ответа от git', '«Программа удалена»', 'меньше 200 МБ', 'когда этот диск уменьшится', '«Нельзя сравнить»']],
+      privacy: ['Скоро: сохранённые проверки, удалённые программы и Docker', [history, 'не содержимое файлов', '20 проверок и 50 МБ', 'не покидает Mac', 'агенты и Jev её не получают', 'только через локальный Docker']],
+      removal: ['Удаление', '--zap удалит и сохранённые проверки'], deletion: ['Удаление данных', 'одну сохранённую проверку или все сразу можно будет удалить'],
+    },
+    uk: {
+      status: 'Ще не випущено', inline: 'Незабаром, ще не випущено:', card: 'Незабаром: уважніший погляд',
+      faq: {
+        'Незабаром: як Ahti перевірятиме збірку, перш ніж позначити її?': ['7 днів', 'файли, які зберігає git', '*-keypair.json', 'не вдалося прочитати', 'git не відповів', 'позначки теж не буде', 'Позначити таку збірку можна самостійно', 'до відповіді нічого не чіпатиме'],
+        'Незабаром: що означатиме «Програму видалено»?': ['~/Library/Containers', 'на цьому Mac її немає і вона не запущена', 'нічого не доводять', 'заздалегідь вона не позначається ніколи', 'Вона йде до Смітника', '⌘Z повертає її'],
+        'Незабаром: як Ahti чиститиме кеш збірок Docker?': [...docker, '200 МБ', 'Після окремого запитання', 'видаляється назавжди, оминаючи Смітник, повернути його не можна', 'наступні збірки триватимуть довше', 'Образи, контейнери й томи залишаться', 'не звертається навіть для вимірювання'],
+        'Незабаром: що покаже «Що виросло»?': ['порівнювати поки немає з чим', 'а не те, скільки звільнить видалення', '«Не можна порівняти»', 'лишається на цьому Mac', '20 перевірок і 50 МБ', 'Одну перевірку або всі одразу можна видалити', 'Агенти й Jev не отримують історію ніколи'],
+      },
+      support: ['Незабаром: збірки, видалені програми, Docker і «Що виросло»', ['не отримав відповіді від git', '«Програму видалено»', 'менший за 200 МБ', 'коли цей диск зменшиться', '«Не можна порівняти»']],
+      privacy: ['Незабаром: збережені перевірки, видалені програми й Docker', [history, 'не вміст файлів', '20 перевірок і 50 МБ', 'не залишає Mac', 'агенти й Jev її не отримують', 'лише через локальний Docker']],
+      removal: ['Видалення', '--zap видалить і збережені перевірки'], deletion: ['Видалення даних', 'одну збережену перевірку або всі одразу можна буде видалити'],
+    },
+  };
+  for (const locale of locales) {
+    const { status, inline, card, faq, support, privacy, removal, deletion } = facts[locale];
+    const app = await html(pathFor(locale, 'apps/ahti'));
+    const help = await html(pathFor(locale, 'apps/ahti/support'));
+    const data = await html(pathFor(locale, 'apps/ahti/privacy'));
+    const check = (page, open, close, texts) => {
+      const blocks = page.split(open);
+      assert.equal(blocks.length, 2, `${locale}: "${open}" must stand once`);
+      const block = blocks[1].split(close)[0];
+      for (const text of texts) assert.ok(block.includes(text), `${locale}: "${open}" missing "${text}"`);
+    };
+    check(app, `<h2>${card}</h2>`, '</div>', [status, 'Docker']);
+    for (const [question, texts] of Object.entries(faq)) check(app, `<summary>${question}</summary>`, '</details>', [status, ...texts]);
+    // The released answers about marks and about what cannot be undone name what will change.
+    assert.equal(app.split(inline).length - 1, 2, `${locale}: two released answers point to what is coming`);
+    check(help, `<h2>${support[0]}</h2>`, '</section>', [status, ...support[1]]);
+    check(help, `<h2>${removal[0]}</h2>`, '</section>', [inline, removal[1]]);
+    check(data, `<h2>${privacy[0]}</h2>`, '</section>', [status, ...privacy[1]]);
+    check(data, `<h2>${deletion[0]}</h2>`, '</section>', [inline, deletion[1]]);
   }
 });
 
