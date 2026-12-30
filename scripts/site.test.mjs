@@ -50,12 +50,16 @@ test('Splash Finish feed serves signed versioned GitHub archives', async () => {
   assert.match(feed, /sparkle:edSignature="[^"]+"/);
 });
 
+// Ahti is public and has an archive. Without its pages the tests below must fail and not pass in silence.
+const noAhti = 'Ahti must be installable in public-repos.json, or its pages are not built';
+
 test('Ahti documents what it knows, Homebrew, the Trash and its three languages in every locale', async () => {
-  if (!hasCask('ahti')) return;
+  assert.ok(installable('ahti'), noAhti);
+  const brew = hasCask('ahti') ? ['brew install --cask bobuk-io/tap/ahti', 'brew trust --cask bobuk-io/tap/ahti', 'brew upgrade --cask bobuk-io/tap/ahti'] : [];
   const languages = { en: 'In English, Russian and Ukrainian', ru: 'на английском, русском и украинском', uk: 'англійською, російською та українською' };
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ahti'));
-    for (const text of ['brew install --cask bobuk-io/tap/ahti', 'brew trust --cask bobuk-io/tap/ahti', 'brew upgrade --cask bobuk-io/tap/ahti',
+    for (const text of [...brew,
       'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', languages[locale], `/images/shots/ahti/map-${locale}.webp`]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
     const support = await html(pathFor(locale, 'apps/ahti/support'));
     for (const text of ['brew uninstall --cask bobuk-io/tap/ahti', '--zap', 'SECURITY.md']) assert.ok(support.includes(text), `${locale}: support missing ${text}`);
@@ -65,7 +69,7 @@ test('Ahti documents what it knows, Homebrew, the Trash and its three languages 
 });
 
 test('Ahti names the button that deletes the Jev key as the app does in every locale', async () => {
-  if (!hasCask('ahti')) return;
+  assert.ok(installable('ahti'), noAhti);
   const steps = { en: 'first press Delete beside its key', ru: 'сначала нажмите «Удалить» рядом с его ключом', uk: 'спершу натисніть «Видалити» поруч із його ключем' };
   for (const locale of locales) {
     const support = await html(pathFor(locale, 'apps/ahti/support'));
@@ -74,7 +78,7 @@ test('Ahti names the button that deletes the Jev key as the app does in every lo
 });
 
 test('Ahti map and removal: displaced names, estimates, risks and the Trash in every locale', async () => {
-  if (!installable('ahti')) return;
+  assert.ok(installable('ahti'), noAhti);
   // All of this is released; what is still to come has its own test below.
   const facts = {
     en: {
@@ -118,51 +122,75 @@ test('Ahti map and removal: displaced names, estimates, risks and the Trash in e
   }
 });
 
-test('Ahti marks builds, removed apps, Docker cache and What Grew as not released and gives their limits in every locale', async () => {
-  if (!installable('ahti')) return;
+test('Ahti marks builds, removed apps, Docker cache, What Grew and duplicates as not released and gives their limits in every locale', async () => {
+  assert.ok(installable('ahti'), noAhti);
   // Facts of the README of Ahti in main. Each block must say by itself that it is not released yet.
   const history = 'Application Support/Ahti/history';
   const docker = ['docker builder prune', 'Docker Desktop, OrbStack, Colima, Lima', 'Docker Offload'];
   const facts = {
     en: {
-      status: 'Not released yet', inline: 'Coming next, not released yet:', card: 'Coming next: a closer look',
+      status: 'Not released yet', inline: 'Coming next, not released yet:',
+      cards: { 'Coming next: a closer look': ['Docker'], 'Coming next: exact duplicates': ['exactly the same contents', 'only on your click', 'only on this Mac', 'marks nothing in advance', 'at least one file of every group'] },
+      intro: ['An ordinary scan reads names, sizes and dates', 'only you start', 'will read the contents of files, only on this Mac'],
       faq: {
         'Coming next: how will Ahti check a build before it marks it?': ['7 days', 'files that git keeps there', '*-keypair.json', 'cannot be read', 'git gives no answer', 'stays unmarked too', 'You can still mark it yourself', 'nothing moves until you answer'],
         'Coming next: what will “App removed” mean?': ['~/Library/Containers', 'neither on this Mac nor running', 'proves nothing', 'never marked in advance', 'It goes to the Trash', 'Command-Z brings it back'],
         'Coming next: how will Ahti clean the Docker build cache?': [...docker, '200 MB', 'After a separate question', 'deleted for good, past the Trash and with no way back', 'the next builds take longer', 'Images, containers and volumes stay', 'is not contacted, not even to measure'],
         'Coming next: what will What Grew show?': ['nothing to compare yet', 'not what a removal would free', '“Cannot be compared”', 'stays on this Mac', '20 scans and 50 MB', 'One scan or all of them can be deleted', 'Agents and Jev never get the history'],
+        'Coming next: how will Ahti search for duplicates?': ['Command-D', 'only when you press Find Duplicates', '10 MB or more', 'not by the space it takes', 'Write another size', 'The 200 MB of the map do not matter', 'byte by byte to the end', 'Stop ends the search', 'nothing is shown'],
+        'Coming next: where will Ahti look for duplicates?': ['builds, caches, folders of AI agents', 'A file that git keeps in a repository or a worktree is never offered', 'when git gives no answer', 'never downloaded', '“Not compared”'],
+        'Coming next: how will Ahti remove extra copies?': ['Nothing is marked in advance', 'by hand', 'the oldest file, the newest one or those in a folder you pick', 'At least one file of every group always stays', '(a hard link) does not count as a copy', 'compares the whole contents again', 'What has changed stays where it is', 'only to the Trash', 'Command-Z', 'never over a file that has taken the place'],
+        'Coming next: how much space will removing duplicates free?': ['estimate', 'once the Trash is empty', 'not a promise', 'Blocks shared with a clone', '“not known”', 'by less, or later', 'snapshots'],
       },
-      support: ['Coming next: builds, removed apps, Docker and What Grew', ['got no answer from git', '“App removed”', 'under 200 MB', 'when that disk shrinks', '“Cannot be compared”']],
-      privacy: ['Coming next: saved scans, removed apps and Docker', [history, 'no file content', '20 scans and 50 MB', 'never leaves the Mac', 'agents and Jev do not get it', 'only through a local Docker']],
+      support: [['Coming next: builds, removed apps, Docker and What Grew', ['got no answer from git', '“App removed”', 'under 200 MB', 'when that disk shrinks', '“Cannot be compared”']],
+        ['Coming next: duplicates', ['10 MB at first', '“Not compared”', 'at least one always stays', 'has changed since the search', 'does not overwrite it', 'The number is an estimate', 'a very short moment remains']]],
+      privacy: [['Coming next: saved scans, removed apps and Docker', [history, 'no file content', '20 scans and 50 MB', 'never leaves the Mac', 'agents and Jev do not get it', 'only through a local Docker']],
+        ['Coming next: what the search for duplicates reads', ['An ordinary scan goes by names, sizes and dates', 'short samples first, then the whole contents', 'only when you press Find Duplicates', 'only on this Mac', 'Contents, samples and results are not saved', 'not sent to Jev, chat agents or any other service', 'never downloaded']]],
       removal: ['Uninstall', '--zap will also delete the saved scans'], deletion: ['Deleting data', 'one saved scan or all of them can be deleted in What Grew'],
     },
     ru: {
-      status: 'Ещё не выпущено', inline: 'Скоро, ещё не выпущено:', card: 'Скоро: более внимательный взгляд',
+      status: 'Ещё не выпущено', inline: 'Скоро, ещё не выпущено:',
+      cards: { 'Скоро: более внимательный взгляд': ['Docker'], 'Скоро: одинаковые файлы': ['полностью одинаковым содержимым', 'только по вашему нажатию', 'только на этом Mac', 'ничего не отмечает заранее', 'хотя бы один файл в каждой группе'] },
+      intro: ['Обычная проверка диска читает имена, размеры и даты', 'запускаете только вы', 'будет читать содержимое файлов, и только на этом Mac'],
       faq: {
         'Скоро: как Ahti будет проверять сборку, прежде чем отметить её?': ['7 дней', 'файлы, которые хранит git', '*-keypair.json', 'не удалось прочитать', 'git не ответил', 'отметки тоже не будет', 'Отметить такую сборку можно самостоятельно', 'до ответа ничего не тронет'],
         'Скоро: что будет означать «Программа удалена»?': ['~/Library/Containers', 'на этом Mac её нет и она не запущена', 'ничего не доказывают', 'заранее она не отмечается никогда', 'Она уходит в Корзину', '⌘Z возвращает её'],
         'Скоро: как Ahti будет чистить кэш сборок Docker?': [...docker, '200 МБ', 'После отдельного вопроса', 'удаляется навсегда, минуя Корзину, вернуть его нельзя', 'следующие сборки пройдут дольше', 'Образы, контейнеры и тома останутся', 'не обращается даже для измерения'],
         'Скоро: что покажет «Что выросло»?': ['сравнивать пока не с чем', 'а не то, сколько освободит удаление', '«Нельзя сравнить»', 'остаётся на этом Mac', '20 проверок и 50 МБ', 'Одну проверку или все сразу можно удалить', 'Агенты и Jev историю не получают никогда'],
+        'Скоро: как Ahti будет искать одинаковые файлы?': ['⌘D', 'только когда вы нажмёте «Найти одинаковые»', 'от 10 МБ', 'а не место, которое он занимает', 'Порог можно изменить', 'Граница карты в 200 МБ здесь не действует', 'байт за байтом до конца', '«Остановить» сразу прерывает поиск', 'ничего не показывается'],
+        'Скоро: где Ahti будет искать одинаковые файлы?': ['сборки, кэши, папки ИИ-агентов', 'Файл, который git хранит в репозитории или worktree, не предлагается никогда', 'если git не ответил', 'никогда не скачивается', '«Не сравнивались»'],
+        'Скоро: как Ahti будет убирать лишние копии?': ['Заранее ничего не отмечено', 'вручную', 'самый старый файл, самый новый или файлы из указанной папки', 'Хотя бы один файл каждой группы остаётся всегда', '(жёсткая ссылка) копией не считается', 'снова целиком сравнивает содержимое', 'То, что изменилось, остаётся на месте', 'только в Корзину', '⌘Z', 'никогда не перезаписывает файл'],
+        'Скоро: сколько места освободят одинаковые файлы?': ['оценка', 'после очистки Корзины', 'не обещание', 'Блоки, общие с клоном', '«неизвестно»', 'меньше или позже', 'снимки диска'],
       },
-      support: ['Скоро: сборки, удалённые программы, Docker и «Что выросло»', ['не получил ответа от git', '«Программа удалена»', 'меньше 200 МБ', 'когда этот диск уменьшится', '«Нельзя сравнить»']],
-      privacy: ['Скоро: сохранённые проверки, удалённые программы и Docker', [history, 'не содержимое файлов', '20 проверок и 50 МБ', 'не покидает Mac', 'агенты и Jev её не получают', 'только через локальный Docker']],
+      support: [['Скоро: сборки, удалённые программы, Docker и «Что выросло»', ['не получил ответа от git', '«Программа удалена»', 'меньше 200 МБ', 'когда этот диск уменьшится', '«Нельзя сравнить»']],
+        ['Скоро: одинаковые файлы', ['сначала это 10 МБ', '«Не сравнивались»', 'хотя бы один остаётся всегда', 'изменились после поиска', 'не перезаписывает его', 'Число — это оценка', 'очень короткий миг']]],
+      privacy: [['Скоро: сохранённые проверки, удалённые программы и Docker', [history, 'не содержимое файлов', '20 проверок и 50 МБ', 'не покидает Mac', 'агенты и Jev её не получают', 'только через локальный Docker']],
+        ['Скоро: что читает поиск одинаковых файлов', ['Обычной проверке диска хватает имён, размеров и дат', 'сначала короткие образцы, затем целиком содержимое', 'только когда вы нажмёте «Найти одинаковые»', 'только на этом Mac', 'Содержимое, образцы и результаты не сохраняются', 'не отправляются ни Jev, ни агентам в чате, ни другим сервисам', 'никогда не скачивается']]],
       removal: ['Удаление', '--zap удалит и сохранённые проверки'], deletion: ['Удаление данных', 'одну сохранённую проверку или все сразу можно будет удалить'],
     },
     uk: {
-      status: 'Ще не випущено', inline: 'Незабаром, ще не випущено:', card: 'Незабаром: уважніший погляд',
+      status: 'Ще не випущено', inline: 'Незабаром, ще не випущено:',
+      cards: { 'Незабаром: уважніший погляд': ['Docker'], 'Незабаром: однакові файли': ['повністю однаковим вмістом', 'лише за вашим натисканням', 'лише на цьому Mac', 'нічого не позначає заздалегідь', 'хоча б один файл у кожній групі'] },
+      intro: ['Звичайна перевірка диска читає назви, розміри й дати', 'запускаєте лише ви', 'читатиме вміст файлів, і лише на цьому Mac'],
       faq: {
         'Незабаром: як Ahti перевірятиме збірку, перш ніж позначити її?': ['7 днів', 'файли, які зберігає git', '*-keypair.json', 'не вдалося прочитати', 'git не відповів', 'позначки теж не буде', 'Позначити таку збірку можна самостійно', 'до відповіді нічого не чіпатиме'],
         'Незабаром: що означатиме «Програму видалено»?': ['~/Library/Containers', 'на цьому Mac її немає і вона не запущена', 'нічого не доводять', 'заздалегідь вона не позначається ніколи', 'Вона йде до Смітника', '⌘Z повертає її'],
         'Незабаром: як Ahti чиститиме кеш збірок Docker?': [...docker, '200 МБ', 'Після окремого запитання', 'видаляється назавжди, оминаючи Смітник, повернути його не можна', 'наступні збірки триватимуть довше', 'Образи, контейнери й томи залишаться', 'не звертається навіть для вимірювання'],
         'Незабаром: що покаже «Що виросло»?': ['порівнювати поки немає з чим', 'а не те, скільки звільнить видалення', '«Не можна порівняти»', 'лишається на цьому Mac', '20 перевірок і 50 МБ', 'Одну перевірку або всі одразу можна видалити', 'Агенти й Jev не отримують історію ніколи'],
+        'Незабаром: як Ahti шукатиме однакові файли?': ['⌘D', 'лише коли ви натиснете «Знайти однакові»', 'від 10 МБ', 'а не місце, яке він займає', 'Поріг можна змінити', 'Межа карти у 200 МБ тут не діє', 'байт за байтом до кінця', '«Зупинити» одразу перериває пошук', 'нічого не показується'],
+        'Незабаром: де Ahti шукатиме однакові файли?': ['збірки, кеші, папки ШІ-агентів', 'Файл, який git зберігає в репозиторії або worktree, не пропонується ніколи', 'якщо git не відповів', 'ніколи не завантажується', '«Не порівнювалися»'],
+        'Незабаром: як Ahti прибиратиме зайві копії?': ['Заздалегідь нічого не позначено', 'вручну', 'найстаріший файл, найновіший або файли з указаної папки', 'Хоча б один файл кожної групи залишається завжди', '(жорстке посилання) копією не вважається', 'знову повністю порівнює вміст', 'Те, що змінилося, залишається на місці', 'лише до Смітника', '⌘Z', 'ніколи не перезаписує файл'],
+        'Незабаром: скільки місця звільнять однакові файли?': ['оцінка', 'після очищення Смітника', 'не обіцянка', 'Блоки, спільні з клоном', '«невідомо»', 'менше або пізніше', 'знімки диска'],
       },
-      support: ['Незабаром: збірки, видалені програми, Docker і «Що виросло»', ['не отримав відповіді від git', '«Програму видалено»', 'менший за 200 МБ', 'коли цей диск зменшиться', '«Не можна порівняти»']],
-      privacy: ['Незабаром: збережені перевірки, видалені програми й Docker', [history, 'не вміст файлів', '20 перевірок і 50 МБ', 'не залишає Mac', 'агенти й Jev її не отримують', 'лише через локальний Docker']],
+      support: [['Незабаром: збірки, видалені програми, Docker і «Що виросло»', ['не отримав відповіді від git', '«Програму видалено»', 'менший за 200 МБ', 'коли цей диск зменшиться', '«Не можна порівняти»']],
+        ['Незабаром: однакові файли', ['спершу це 10 МБ', '«Не порівнювалися»', 'хоча б один залишається завжди', 'змінилися після пошуку', 'не перезаписує його', 'Число — це оцінка', 'дуже коротка мить']]],
+      privacy: [['Незабаром: збережені перевірки, видалені програми й Docker', [history, 'не вміст файлів', '20 перевірок і 50 МБ', 'не залишає Mac', 'агенти й Jev її не отримують', 'лише через локальний Docker']],
+        ['Незабаром: що читає пошук однакових файлів', ['Звичайній перевірці диска досить назв, розмірів і дат', 'спершу короткі зразки, потім повністю вміст', 'лише коли ви натиснете «Знайти однакові»', 'лише на цьому Mac', 'Вміст, зразки й результати не зберігаються', 'не надсилаються ні Jev, ні агентам у чаті, ні іншим сервісам', 'ніколи не завантажується']]],
       removal: ['Видалення', '--zap видалить і збережені перевірки'], deletion: ['Видалення даних', 'одну збережену перевірку або всі одразу можна буде видалити'],
     },
   };
   for (const locale of locales) {
-    const { status, inline, card, faq, support, privacy, removal, deletion } = facts[locale];
+    const { status, inline, cards, intro, faq, support, privacy, removal, deletion } = facts[locale];
     const app = await html(pathFor(locale, 'apps/ahti'));
     const help = await html(pathFor(locale, 'apps/ahti/support'));
     const data = await html(pathFor(locale, 'apps/ahti/privacy'));
@@ -171,14 +199,17 @@ test('Ahti marks builds, removed apps, Docker cache and What Grew as not release
       assert.equal(blocks.length, 2, `${locale}: "${open}" must stand once`);
       const block = blocks[1].split(close)[0];
       for (const text of texts) assert.ok(block.includes(text), `${locale}: "${open}" missing "${text}"`);
+      // No version, date or install command: what comes next has none yet.
+      if (texts[0] === status) assert.doesNotMatch(block, /\d\.\d|\b20\d\d\b|brew (?:install|upgrade)/, `${locale}: "${open}" invents a release`);
     };
-    check(app, `<h2>${card}</h2>`, '</div>', [status, 'Docker']);
+    for (const [title, texts] of Object.entries(cards)) check(app, `<h2>${title}</h2>`, '</div>', [status, ...texts]);
     for (const [question, texts] of Object.entries(faq)) check(app, `<summary>${question}</summary>`, '</details>', [status, ...texts]);
     // The released answers about marks and about what cannot be undone name what will change.
     assert.equal(app.split(inline).length - 1, 2, `${locale}: two released answers point to what is coming`);
-    check(help, `<h2>${support[0]}</h2>`, '</section>', [status, ...support[1]]);
+    for (const [title, texts] of support) check(help, `<h2>${title}</h2>`, '</section>', [status, ...texts]);
     check(help, `<h2>${removal[0]}</h2>`, '</section>', [inline, removal[1]]);
-    check(data, `<h2>${privacy[0]}</h2>`, '</section>', [status, ...privacy[1]]);
+    check(data, '<p class="lead">', '</p>', [inline, ...intro]);
+    for (const [title, texts] of privacy) check(data, `<h2>${title}</h2>`, '</section>', [status, ...texts]);
     check(data, `<h2>${deletion[0]}</h2>`, '</section>', [inline, deletion[1]]);
   }
 });
@@ -310,7 +341,7 @@ test('downloads and Homebrew commands follow the verified archive and cask in ev
 });
 
 test('Ahti has one catalog entry in each language and it opens its own pages', async () => {
-  if (!installable('ahti')) return;
+  assert.ok(installable('ahti'), noAhti);
   for (const locale of locales) {
     const homepage = await html(pathFor(locale));
     const page = pathFor(locale, 'apps/ahti');
