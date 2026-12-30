@@ -1786,6 +1786,68 @@ test('Ting Chatta history', async () => {
   }
 });
 
+// The source copy is read directly, so this runs even when the catalog hides Ting. The feature comes after 0.13.1:
+// the release Ticket of that version drops the «not released» mark here and in the copy.
+test('Ting explains the Widga menu bar status, not released yet, in every locale', async () => {
+  const source = await readFile(new URL('../src/data/apps/ting.ts', import.meta.url), 'utf8');
+  const actions = ['Refresh Now', 'Review Approval…', 'Allow Accessibility…', 'Reload Widga'];
+  const facts = {
+    en: {
+      question: 'Can a Widga widget show its status in the menu bar?', title: 'Widga: a widget’s status in the menu bar',
+      answer: ['Not in 0.13.1', 'Refresh Now', 'Hiding the item does not stop the widget’s sources; disabling the widget does'],
+      mark: 'Not released yet: this comes in the next version after 0.13.1.', fields: ['It has four fields', 'block is required', 'at least one of icon and text'],
+      limits: 'Any other field is an error: the item has no colors, progress bars, charts, click actions or menu rows of its own.', deferred: /colou?r|progress|chart|click action|menu rows/i,
+      states: ['waiting for its first result', 'the update failed', 'overdue when more than two intervals pass', 'approval or Accessibility access is missing'],
+      approval: 'opening the menu or choosing Refresh Now never approves anything',
+      visibility: ['its own Menu bar checkbox in Settings › Widga', 'does not depend on Ting’s own menu bar icon or on the widget’s place on the desktop', 'desktop: false'],
+      hiding: ['only the item goes away: the source keeps running', 'the source stops, unless another enabled widget uses it'], reuse: 'with the same source, schedule and approval as the block',
+    },
+    ru: {
+      question: 'Может ли виджет Widga показывать статус в строке меню?', title: 'Widga: статус виджета в строке меню',
+      answer: ['В 0.13.1 — нет', 'Refresh Now', 'Если скрыть элемент, источники виджета продолжат работать; если выключить виджет — остановятся'],
+      mark: 'Ещё не выпущено: появится в следующей версии после 0.13.1.', fields: ['Полей четыре', 'block обязателен', 'хотя бы одно из полей icon и text'],
+      limits: 'Любое другое поле — ошибка: своих цветов, индикаторов прогресса, графиков, действий по щелчку и строк меню у элемента нет.', deferred: /цвет|прогресс|график|действи[а-я]+ по щелчку|строк меню/i,
+      states: ['ждёт первого результата', 'обновление не удалось', 'считается просроченным, если результата нет дольше двух интервалов', 'нет одобрения или универсального доступа'],
+      approval: 'ни открытие меню, ни Refresh Now ничего не одобряют',
+      visibility: ['свой флажок Menu bar в Settings › Widga', 'не зависит ни от значка самого Ting в строке меню, ни от виджета на рабочем столе', 'desktop: false'],
+      hiding: ['исчезнет только элемент: источник продолжит работать', 'источник остановится, если им не пользуется другой включённый виджет'], reuse: 'с тем же источником, расписанием и одобрением, что у блока',
+    },
+    uk: {
+      question: 'Чи може віджет Widga показувати статус у рядку меню?', title: 'Widga: статус віджета в рядку меню',
+      answer: ['У 0.13.1 — ні', 'Refresh Now', 'Якщо приховати елемент, джерела віджета працюватимуть далі; якщо вимкнути віджет — зупиняться'],
+      mark: 'Ще не випущено: з’явиться в наступній версії після 0.13.1.', fields: ['Полів чотири', 'block обов’язкове', 'хоча б одне з полів icon і text'],
+      limits: 'Будь-яке інше поле — помилка: власних кольорів, індикаторів прогресу, графіків, дій за клацанням і рядків меню елемент не має.', deferred: /кольор|прогрес|графік|ді[йїя] за клацанням|рядків меню/i,
+      states: ['чекає на перший результат', 'оновлення не вдалося', 'вважається простроченим, якщо результату немає довше за два інтервали', 'немає схвалення або не надано доступність'],
+      approval: 'ні відкриття меню, ні Refresh Now нічого не схвалюють',
+      visibility: ['власний прапорець Menu bar у Settings › Widga', 'не залежить ні від значка самого Ting у рядку меню, ні від віджета на робочому столі', 'desktop: false'],
+      hiding: ['зникне лише елемент: джерело працюватиме далі', 'джерело зупиниться, якщо ним не користується інший увімкнений віджет'], reuse: 'з тим самим джерелом, розкладом і схваленням, що й у блоку',
+    },
+  };
+  const between = (text, start, end, label) => {
+    const from = text.indexOf(start);
+    assert.ok(from >= 0, `${label}: ${start}`);
+    const to = text.indexOf(end, from);
+    assert.ok(to > from, `${label}: no end of «${start}»`);
+    return text.slice(from, to);
+  };
+  for (const locale of locales) {
+    const f = facts[locale];
+    const copy = between(source, `\n  ${locale}: {`, '\n  },', locale);
+    const answer = between(copy, `question: '${f.question}'`, '\n', locale);
+    const section = between(copy, `title: '${f.title}'`, '\n      ] }', locale);
+    for (const text of f.answer) assert.ok(answer.includes(text), `${locale} answer: ${text}`);
+    const all = [f.mark, 'menuBar', 'icon', 'text', 'tooltip', ...f.fields, f.limits, ...f.states, ...actions, f.approval, ...f.visibility, ...f.hiding, f.reuse];
+    for (const text of all) assert.ok(section.includes(text), `${locale} section: ${text}`);
+    // The one sentence that names the deferred features denies them; nothing else may mention them.
+    assert.doesNotMatch(answer + section.replace(f.limits, ''), f.deferred, `${locale}: a deferred feature`);
+    assert.ok(!between(copy, 'features: [', '\n    ],', locale).includes('menuBar'), `${locale}: an unreleased feature is announced`);
+    if (!installable('ting')) continue;
+    assert.ok((await html(pathFor(locale, 'apps/ting'))).includes(f.question), `${locale}: the app page`);
+    const support = await html(pathFor(locale, 'apps/ting/support'));
+    for (const text of [f.title, f.mark, f.limits, f.approval, ...f.hiding]) assert.ok(support.includes(text), `${locale} support page: ${text}`);
+  }
+});
+
 test('Ting calculation source privacy in every locale', async () => {
   if (!installable('ting')) return;
   const facts = {
