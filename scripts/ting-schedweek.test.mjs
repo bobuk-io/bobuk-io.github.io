@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 // My Schedule in Ting 0.10.0 and 0.11.0: the feature and support blocks of 0.10.0 are history and keep
-// its facts (docs/releases/v0.10.0.md of bobuk-io/ting). The FAQ and the guide describe 0.13.1;
+// its facts (docs/releases/v0.10.0.md of bobuk-io/ting). The FAQ and the guide describe 0.14.0;
 // here are the facts that hold in both, site.test.mjs has the rest of the current behavior, and
 // ting-schededges.test.mjs what 0.13.0 changed.
 // The test reads only the built pages in dist/.
@@ -36,7 +36,7 @@ const facts = {
     },
     faq: {
       heading: 'Can I hide event titles in My Schedule?',
-      release: 'In 0.13.1', control: 'press H in the panel, on any keyboard layout', older: 'For 0.10.0 and 0.11.0 see Support',
+      release: 'In 0.14.0', control: 'press H in the panel, on any keyboard layout', older: 'For 0.10.0 and 0.11.0 see Support',
       sharing: 'Ting does not detect screen sharing', boundary: 'nothing is hidden in selecta, Calendar or meeting apps',
     },
     support: {
@@ -55,7 +55,7 @@ const facts = {
     },
     guide: {
       heading: 'Built into Ting: My Schedule',
-      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', release: 'about 0.13.1',
+      builtIn: 'built into Ting, not a micro-app', install: 'nothing to install from the gallery', release: 'about 0.14.0',
       date: 'Changing the view keeps the date.',
       boundary: 'only inside My Schedule: it hides nothing in selecta, Calendar or meeting apps', sharing: 'Ting does not detect screen sharing',
       statuses: currentStatuses, reported: 'when Calendar reports it', travel: 'Travel time is not available: macOS gives apps no public way to read it', guess: 'Ting does not guess it',
@@ -74,7 +74,7 @@ const facts = {
     },
     faq: {
       heading: 'Можно ли скрыть названия событий в My Schedule?',
-      release: 'В версии 0.13.1', control: 'нажмите H в панели при любой раскладке', older: 'О версиях 0.10.0 и 0.11.0 — на странице поддержки',
+      release: 'В версии 0.14.0', control: 'нажмите H в панели при любой раскладке', older: 'О версиях 0.10.0 и 0.11.0 — на странице поддержки',
       sharing: 'до демонстрации экрана: Ting её не распознаёт', boundary: 'в selecta, Календаре и приложениях для встреч ничего не скрывается',
     },
     support: {
@@ -93,7 +93,7 @@ const facts = {
     },
     guide: {
       heading: 'Встроено в Ting: My Schedule',
-      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', release: 'о версии 0.13.1',
+      builtIn: 'встроенная в Ting, а не микро-приложение', install: 'устанавливать из галереи нечего', release: 'о версии 0.14.0',
       date: 'При смене вида дата сохраняется.',
       boundary: 'только внутри My Schedule: в selecta, Календаре и приложениях для встреч ничего не скрывается', sharing: 'демонстрацию экрана Ting не распознаёт',
       statuses: currentStatuses, reported: 'если его сообщает Календарь', travel: 'Время в пути недоступно: macOS не даёт приложениям открытого способа его прочитать', guess: 'Ting его не угадывает',
@@ -112,7 +112,7 @@ const facts = {
     },
     faq: {
       heading: 'Чи можна приховати назви подій у My Schedule?',
-      release: 'У версії 0.13.1', control: 'натисніть H у панелі за будь-якої розкладки', older: 'Про версії 0.10.0 і 0.11.0 — на сторінці підтримки',
+      release: 'У версії 0.14.0', control: 'натисніть H у панелі за будь-якої розкладки', older: 'Про версії 0.10.0 і 0.11.0 — на сторінці підтримки',
       sharing: 'до демонстрації екрана: Ting її не розпізнає', boundary: 'в selecta, Календарі та застосунках для зустрічей нічого не приховується',
     },
     support: {
@@ -131,7 +131,7 @@ const facts = {
     },
     guide: {
       heading: 'Вбудовано в Ting: My Schedule',
-      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', release: 'про версію 0.13.1',
+      builtIn: 'вбудована в Ting, а не мікрозастосунок', install: 'встановлювати з галереї нічого', release: 'про версію 0.14.0',
       date: 'Під час зміни вигляду дата зберігається.',
       boundary: 'лише всередині My Schedule: у selecta, Календарі та застосунках для зустрічей нічого не приховується', sharing: 'демонстрацію екрана Ting не розпізнає',
       statuses: currentStatuses, reported: 'якщо його повідомляє Календар', travel: 'Час у дорозі недоступний: macOS не дає застосункам відкритого способу його прочитати', guess: 'Ting його не вгадує',

@@ -241,10 +241,10 @@ const guides: Record<Locale, Guide> = {
           ['`url`', 'An HTTP request: `method`, `query`, `headers`, `body` (text or JSON) or `form`. The output is the response body.'],
           ['`ai`', 'A message to `openai` or `anthropic`, or any OpenAI-compatible server through `base_url` (Ollama, LM Studio, OpenRouter). The answer streams into the panel.'],
           ['`text`', 'Text with variables.'],
-          ['`json`', 'A field of the input JSON, such as `items.0.name`.'],
+          ['`json`', 'A field of the input JSON, such as `items.0.name`. Since 0.14.0 `entries: true` turns an object into a list and `map` picks what each item becomes, for example for `choose`.'],
           ['`open`', 'Opens a URL or a file, optionally in a given `app`.'],
           ['`notify`', 'Shows a notification.'],
-          ['`call`', 'Runs a library (see “Libraries”).'],
+          ['`call`', 'Runs a library (see “Libraries”). Since 0.14.0 also `lingva:translate` and `lingva:languages`, with the languages, engine and key of Settings › Lingva, which must be on.'],
           ['`keys`', 'Presses keys in the app you came from, such as `cmd+t` or `[cmd+a, return]`.'],
           ['`paste`', 'Pastes text into that app and puts the clipboard back.'],
         ] },
@@ -353,7 +353,7 @@ const guides: Record<Locale, Guide> = {
         'and read it as `${keychain.anthropic}`. Do not type secrets into parameters that Ting remembers: remembered values are stored as plain text.',
       ] },
       { id: 'terminal', title: 'Check and run in the terminal', blocks: [
-        '`ting-micro` inside Ting.app checks and runs micro-apps without the panels. `run` reads the input from stdin and prints the result; it never touches the clipboard, your config or the approvals. `open` and `notify` steps run only with `--allow-effects`. It reads no context: give values with `--context app.name=Safari`. `keys` and `paste` steps never send anything there.',
+        '`ting-micro` inside Ting.app checks and runs micro-apps without the panels. `run` reads the input from stdin and prints the result; it never touches the clipboard, your config or the approvals. `open` and `notify` steps run only with `--allow-effects`. It reads no context: give values with `--context app.name=Safari`. `keys` and `paste` steps never send anything there. Since 0.14.0 `calls` lists what a `call` step can use, and `calls NAME` describes one; `run` refuses the Lingva calls.',
         { code: code.cli },
         '`check-config` checks `config.json`: JSON errors, keys used twice, bad URLs and micro-app ids that do not load. A micro-app binding looks like this:',
         { code: code.binding },
@@ -362,7 +362,7 @@ const guides: Record<Locale, Guide> = {
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
       { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
-        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.13.1; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.14.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
         { table: [
           ['View', 'Key', 'Shows'],
           ['Schedule', '`S`', 'A list of days without an end, with the free time between events in green. The first view.'],
@@ -453,10 +453,10 @@ const guides: Record<Locale, Guide> = {
           ['`url`', 'HTTP-запрос: `method`, `query`, `headers`, `body` (текст или JSON) или `form`. Вывод — тело ответа.'],
           ['`ai`', 'Сообщение для `openai` или `anthropic` или любого OpenAI-совместимого сервера через `base_url` (Ollama, LM Studio, OpenRouter). Ответ появляется в панели по мере поступления.'],
           ['`text`', 'Текст с переменными.'],
-          ['`json`', 'Поле входного JSON, например `items.0.name`.'],
+          ['`json`', 'Поле входного JSON, например `items.0.name`. С 0.14.0 `entries: true` превращает объект в список, а `map` выбирает, чем станет каждый элемент, например для `choose`.'],
           ['`open`', 'Открывает URL или файл, при желании в указанном приложении (`app`).'],
           ['`notify`', 'Показывает уведомление.'],
-          ['`call`', 'Запускает библиотеку (см. «Библиотеки»).'],
+          ['`call`', 'Запускает библиотеку (см. «Библиотеки»). С 0.14.0 также `lingva:translate` и `lingva:languages` — с языками, сервисом перевода и ключом из Settings › Lingva; Lingva должна быть включена.'],
           ['`keys`', 'Нажимает клавиши в приложении, из которого вы пришли, например `cmd+t` или `[cmd+a, return]`.'],
           ['`paste`', 'Вставляет текст в это приложение и возвращает буфер обмена.'],
         ] },
@@ -565,7 +565,7 @@ const guides: Record<Locale, Guide> = {
         'и читайте его как `${keychain.anthropic}`. Не вводите секреты в параметры, которые Ting запоминает: запомненные значения хранятся обычным текстом.',
       ] },
       { id: 'terminal', title: 'Проверка и запуск в терминале', blocks: [
-        '`ting-micro` внутри Ting.app проверяет и запускает микро-приложения без панелей. `run` читает вход из stdin и печатает результат; он не трогает буфер обмена, конфигурацию и одобрения. Шаги `open` и `notify` выполняются только с `--allow-effects`. Контекст он не читает: значения задаются через `--context app.name=Safari`. Шаги `keys` и `paste` там ничего не отправляют.',
+        '`ting-micro` внутри Ting.app проверяет и запускает микро-приложения без панелей. `run` читает вход из stdin и печатает результат; он не трогает буфер обмена, конфигурацию и одобрения. Шаги `open` и `notify` выполняются только с `--allow-effects`. Контекст он не читает: значения задаются через `--context app.name=Safari`. Шаги `keys` и `paste` там ничего не отправляют. С 0.14.0 `calls` перечисляет, что доступно шагу `call`, а `calls NAME` описывает один вызов; вызовы Lingva `run` отклоняет.',
         { code: code.cli },
         '`check-config` проверяет `config.json`: ошибки JSON, повторные клавиши, плохие URL и id микро-приложений, которые не загружаются. Привязка микро-приложения выглядит так:',
         { code: code.binding },
@@ -574,7 +574,7 @@ const guides: Record<Locale, Guide> = {
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
       { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.13.1; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.14.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
         { table: [
           ['Вид', 'Клавиша', 'Что показывает'],
           ['Schedule', '`S`', 'Бесконечный список дней и свободное время между событиями, зелёным. Открывается первым.'],
@@ -665,10 +665,10 @@ const guides: Record<Locale, Guide> = {
           ['`url`', 'HTTP-запит: `method`, `query`, `headers`, `body` (текст або JSON) чи `form`. Вивід — тіло відповіді.'],
           ['`ai`', 'Повідомлення для `openai` або `anthropic` чи будь-якого OpenAI-сумісного сервера через `base_url` (Ollama, LM Studio, OpenRouter). Відповідь з’являється в панелі в міру надходження.'],
           ['`text`', 'Текст зі змінними.'],
-          ['`json`', 'Поле вхідного JSON, наприклад `items.0.name`.'],
+          ['`json`', 'Поле вхідного JSON, наприклад `items.0.name`. З 0.14.0 `entries: true` перетворює об’єкт на список, а `map` вибирає, чим стане кожен елемент, наприклад для `choose`.'],
           ['`open`', 'Відкриває URL або файл, за бажання у вказаному застосунку (`app`).'],
           ['`notify`', 'Показує сповіщення.'],
-          ['`call`', 'Запускає бібліотеку (див. «Бібліотеки»).'],
+          ['`call`', 'Запускає бібліотеку (див. «Бібліотеки»). З 0.14.0 також `lingva:translate` і `lingva:languages` — з мовами, сервісом перекладу та ключем із Settings › Lingva; Lingva має бути ввімкнена.'],
           ['`keys`', 'Натискає клавіші в застосунку, з якого ви прийшли, наприклад `cmd+t` або `[cmd+a, return]`.'],
           ['`paste`', 'Вставляє текст у цей застосунок і повертає буфер обміну.'],
         ] },
@@ -777,7 +777,7 @@ const guides: Record<Locale, Guide> = {
         'і читайте його як `${keychain.anthropic}`. Не вводьте секрети в параметри, які Ting запам’ятовує: запам’ятовані значення зберігаються звичайним текстом.',
       ] },
       { id: 'terminal', title: 'Перевірка й запуск у терміналі', blocks: [
-        '`ting-micro` усередині Ting.app перевіряє й запускає мікрозастосунки без панелей. `run` читає вхід зі stdin і друкує результат; він не чіпає буфер обміну, конфігурацію та схвалення. Кроки `open` і `notify` виконуються лише з `--allow-effects`. Контекст він не читає: значення задаються через `--context app.name=Safari`. Кроки `keys` і `paste` там нічого не надсилають.',
+        '`ting-micro` усередині Ting.app перевіряє й запускає мікрозастосунки без панелей. `run` читає вхід зі stdin і друкує результат; він не чіпає буфер обміну, конфігурацію та схвалення. Кроки `open` і `notify` виконуються лише з `--allow-effects`. Контекст він не читає: значення задаються через `--context app.name=Safari`. Кроки `keys` і `paste` там нічого не надсилають. З 0.14.0 `calls` перелічує, що доступно кроку `call`, а `calls NAME` описує один виклик; виклики Lingva `run` відхиляє.',
         { code: code.cli },
         '`check-config` перевіряє `config.json`: помилки JSON, повторні клавіші, погані URL та id мікрозастосунків, які не завантажуються. Прив’язка мікрозастосунку виглядає так:',
         { code: code.binding },
@@ -786,7 +786,7 @@ const guides: Record<Locale, Guide> = {
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
       ] },
       { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.13.1; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.14.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
         { table: [
           ['Вигляд', 'Клавіша', 'Що показує'],
           ['Schedule', '`S`', 'Нескінченний список днів і вільний час між подіями, зеленим. Відкривається першим.'],

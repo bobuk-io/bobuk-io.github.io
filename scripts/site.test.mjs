@@ -667,6 +667,25 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+test('Ting 0.14.0 announcement has its facts on the app and support pages', async () => {
+  if (!installable('ting')) return;
+  const facts = {
+    'apps/ting': ['Refresh Now', 'Menu bar', 'Settings › Widga', 'menuBar', 'layout.yaml', 'Lingva', 'choose', 'JSON', 'ting-micro calls', 'Disconnecter', 'quetz'],
+    'apps/ting/support': ['menuBar', 'lingva:translate', 'lingva:languages', 'Settings › Lingva', 'entries: true', 'map', 'choose', 'ting-micro calls NAME', '--libs DIR', 'widga.hiddenMenuBar'],
+  };
+  for (const locale of locales) {
+    for (const [route, texts] of Object.entries(facts)) {
+      const page = await html(pathFor(locale, route));
+      const current = page.indexOf('<h2>Ting 0.14.0:');
+      const previous = page.indexOf('<h2>Ting 0.13.1:');
+      assert.ok(current >= 0 && previous > current, `${locale}: Ting 0.14.0 must come before Ting 0.13.1 on ${route}`);
+      for (const text of texts) assert.ok(page.slice(current, previous).includes(text), `${locale}: Ting 0.14.0 on ${route}: ${text}`);
+    }
+    const guide = await html(pathFor(locale, 'apps/ting/micro-apps'));
+    for (const text of ['lingva:translate', 'entries: true', 'calls NAME']) assert.ok(guide.includes(text), `${locale}: the micro-apps guide: ${text}`);
+  }
+});
+
 test('Ting 0.13.1 announcement has its facts on the app and support pages', async () => {
   const own = { en: 'on its own date', ru: 'на своей дате', uk: 'на своїй даті' };
   for (const locale of locales) {
@@ -1786,16 +1805,15 @@ test('Ting Chatta history', async () => {
   }
 });
 
-// The source copy is read directly, so this runs even when the catalog hides Ting. The feature comes after 0.13.1:
-// the release Ticket of that version drops the «not released» mark here and in the copy.
-test('Ting explains the Widga menu bar status, not released yet, in every locale', async () => {
+// The source copy is read directly, so this runs even when the catalog hides Ting. The feature needs 0.14.0.
+test('Ting explains the Widga menu bar status of 0.14.0 in every locale', async () => {
   const source = await readFile(new URL('../src/data/apps/ting.ts', import.meta.url), 'utf8');
   const actions = ['Refresh Now', 'Review Approval…', 'Allow Accessibility…', 'Reload Widga'];
   const facts = {
     en: {
       question: 'Can a Widga widget show its status in the menu bar?', title: 'Widga: a widget’s status in the menu bar',
-      answer: ['Not in 0.13.1', 'Refresh Now', 'Hiding the item does not stop the widget’s sources; disabling the widget does'],
-      mark: 'Not released yet: this comes in the next version after 0.13.1.', fields: ['It has four fields', 'block is required', 'at least one of icon and text'],
+      answer: ['Yes, in 0.14.0 or newer', 'Refresh Now', 'Hiding the item does not stop the widget’s sources; disabling the widget does'],
+      mark: 'This needs Ting 0.14.0 or newer.', fields: ['It has four fields', 'block is required', 'at least one of icon and text'],
       limits: 'Any other field is an error: the item has no colors, progress bars, charts, click actions or menu rows of its own.', deferred: /colou?r|progress|chart|click action|menu rows/i,
       states: ['waiting for its first result', 'the update failed', 'overdue when more than two intervals pass', 'approval or Accessibility access is missing'],
       approval: 'opening the menu or choosing Refresh Now never approves anything',
@@ -1804,8 +1822,8 @@ test('Ting explains the Widga menu bar status, not released yet, in every locale
     },
     ru: {
       question: 'Может ли виджет Widga показывать статус в строке меню?', title: 'Widga: статус виджета в строке меню',
-      answer: ['В 0.13.1 — нет', 'Refresh Now', 'Если скрыть элемент, источники виджета продолжат работать; если выключить виджет — остановятся'],
-      mark: 'Ещё не выпущено: появится в следующей версии после 0.13.1.', fields: ['Полей четыре', 'block обязателен', 'хотя бы одно из полей icon и text'],
+      answer: ['Да, в версии 0.14.0 и новее', 'Refresh Now', 'Если скрыть элемент, источники виджета продолжат работать; если выключить виджет — остановятся'],
+      mark: 'Нужен Ting 0.14.0 или новее.', fields: ['Полей четыре', 'block обязателен', 'хотя бы одно из полей icon и text'],
       limits: 'Любое другое поле — ошибка: своих цветов, индикаторов прогресса, графиков, действий по щелчку и строк меню у элемента нет.', deferred: /цвет|прогресс|график|действи[а-я]+ по щелчку|строк меню/i,
       states: ['ждёт первого результата', 'обновление не удалось', 'считается просроченным, если результата нет дольше двух интервалов', 'нет одобрения или универсального доступа'],
       approval: 'ни открытие меню, ни Refresh Now ничего не одобряют',
@@ -1814,8 +1832,8 @@ test('Ting explains the Widga menu bar status, not released yet, in every locale
     },
     uk: {
       question: 'Чи може віджет Widga показувати статус у рядку меню?', title: 'Widga: статус віджета в рядку меню',
-      answer: ['У 0.13.1 — ні', 'Refresh Now', 'Якщо приховати елемент, джерела віджета працюватимуть далі; якщо вимкнути віджет — зупиняться'],
-      mark: 'Ще не випущено: з’явиться в наступній версії після 0.13.1.', fields: ['Полів чотири', 'block обов’язкове', 'хоча б одне з полів icon і text'],
+      answer: ['Так, у версії 0.14.0 і новіших', 'Refresh Now', 'Якщо приховати елемент, джерела віджета працюватимуть далі; якщо вимкнути віджет — зупиняться'],
+      mark: 'Потрібен Ting 0.14.0 або новіший.', fields: ['Полів чотири', 'block обов’язкове', 'хоча б одне з полів icon і text'],
       limits: 'Будь-яке інше поле — помилка: власних кольорів, індикаторів прогресу, графіків, дій за клацанням і рядків меню елемент не має.', deferred: /кольор|прогрес|графік|ді[йїя] за клацанням|рядків меню/i,
       states: ['чекає на перший результат', 'оновлення не вдалося', 'вважається простроченим, якщо результату немає довше за два інтервали', 'немає схвалення або не надано доступність'],
       approval: 'ні відкриття меню, ні Refresh Now нічого не схвалюють',
@@ -1840,7 +1858,7 @@ test('Ting explains the Widga menu bar status, not released yet, in every locale
     for (const text of all) assert.ok(section.includes(text), `${locale} section: ${text}`);
     // The one sentence that names the deferred features denies them; nothing else may mention them.
     assert.doesNotMatch(answer + section.replace(f.limits, ''), f.deferred, `${locale}: a deferred feature`);
-    assert.ok(!between(copy, 'features: [', '\n    ],', locale).includes('menuBar'), `${locale}: an unreleased feature is announced`);
+    assert.doesNotMatch(answer + section, /not released|next version|не выпущен|следующей версии|не випущен|наступній версії/i, `${locale}: a released feature is called upcoming`);
     if (!installable('ting')) continue;
     assert.ok((await html(pathFor(locale, 'apps/ting'))).includes(f.question), `${locale}: the app page`);
     const support = await html(pathFor(locale, 'apps/ting/support'));
@@ -1893,7 +1911,7 @@ test('Ting calculation source privacy in every locale', async () => {
   }
 });
 
-// My Schedule in the released Ting 0.13.1. Facts come from its README and docs/releases/v0.13.0.md of
+// My Schedule in the released Ting 0.14.0. Facts come from its README and docs/releases/v0.13.0.md of
 // bobuk-io/ting; what changed since 0.12.0 is in ting-schededges.test.mjs. A block whose heading names a version («Ting 0.10.0: …»)
 // is history: its text never counts here, neither for a required fact nor as an old instruction.
 const plainText = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
@@ -1909,30 +1927,30 @@ const allButtons = /Back, (?:Today, )?Forward, (?:Today, )?Titles (?:and|и|і) 
 const scheduleFacts = {
   en: {
     'apps/ting': {
-      'Which views and keys does My Schedule have?': ['In 0.13.1', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
-      'Can I hide event titles in My Schedule?': ['In 0.13.1', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
+      'Which views and keys does My Schedule have?': ['In 0.14.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
+      'Can I hide event titles in My Schedule?': ['In 0.14.0', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
     },
-    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.13.1', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.14.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['after 0.11.0', 'it never creates, changes or deletes events', 'Only then does Ting load the people invited, with their replies, and the notes of that one event', 'clears them from memory when you close the details or the panel, or hide titles', 'no event contents on disk', 'only as My Schedule shows them', 'Ting still reads the events, and nothing changes in Calendar, meeting apps or selecta'] },
-    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.13.1', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
+    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.14.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
   },
   ru: {
     'apps/ting': {
-      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.13.1', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
-      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.13.1', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
+      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.14.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
+      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.14.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
     },
-    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.13.1', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.14.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['после 0.11.0', 'он никогда не создаёт, не меняет и не удаляет события', 'Только тогда Ting загружает для показа приглашённых с их ответами и заметки этого одного события', 'удаляет их из памяти, когда вы закрываете подробности или панель либо скрываете названия', 'Содержимое событий Ting на диске не хранит', 'только в самой панели My Schedule', 'Ting по-прежнему читает события, а в Календаре, приложениях для встреч и selecta, где есть своя настройка, ничего не меняется'] },
-    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.13.1', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
+    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.14.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
   },
   uk: {
     'apps/ting': {
-      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.13.1', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
-      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.13.1', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
+      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.14.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
+      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.14.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
     },
-    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.13.1', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.14.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['після 0.11.0', 'він ніколи не створює, не змінює й не видаляє події', 'Лише тоді Ting завантажує для показу запрошених з їхніми відповідями та нотатки цієї однієї події', 'видаляє їх із пам’яті, коли ви закриваєте подробиці чи панель або приховуєте назви', 'Вміст подій Ting на диску не зберігає', 'лише в самій панелі My Schedule', 'Ting і далі читає події, а в Календарі, застосунках для зустрічей і selecta, де є власне налаштування, нічого не змінюється'] },
-    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.13.1', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
+    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.14.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
   },
 };
 /** What Ting 0.7.26–0.11.0 did, in the words the site used for it. */
@@ -1943,7 +1961,7 @@ const oldSchedule = {
 };
 
 for (const locale of locales) for (const [route, sections] of Object.entries(scheduleFacts[locale])) {
-  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.13.1 and no older instruction`, async () => {
+  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.14.0 and no older instruction`, async () => {
     const blocks = currentSchedule(await html(pathFor(locale, route)));
     let checked = 0;
     for (const [heading, facts] of Object.entries(sections)) {
