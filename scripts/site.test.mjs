@@ -764,6 +764,53 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
+// Not released yet: announced for after 0.14.0. Facts come from docs/CONFIGURING.md and docs/releases/unreleased.md of Ting.
+test('Ting upcoming Scratchpad list keys in every locale', async () => {
+  if (!installable('ting')) return;
+  const keys = ['Return', 'Backspace', 'Tab', 'Shift-Tab', 'Option-Tab', 'Option-Return', 'listIndents', 'false'];
+  const facts = {
+    en: {
+      'apps/ting': ['Coming next: Scratchpad lists from the keyboard', [
+        'Not released yet: this comes in the next version of Ting, after 0.14.0', 'Return will start the next item, and Return or Backspace on an empty item will clear it',
+        'or all selected lines, in and out', 'Option-Tab will still type a tab and Option-Return a plain new line', 'whether listIndents is on or off: this setting is false by default and only aligns wrapped lines',
+        'Quotes and dashes will stay as you type them', 'a plain text file', 'The numbers you typed will stay too, and the items after a moved one will not be renumbered']],
+      'apps/ting/support': ['Coming next: list keys in Scratchpad', [
+        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'it will start the next item', 'Return or Backspace (⌫) on an empty item will clear the line',
+        'indent and outdent the item, or all selected lines', 'Option-Tab will type a tab, and Option-Return a plain new line', 'The default is false', 'The list keys do not depend on this setting',
+        'quotes and dashes will stay as typed', 'a plain text file', 'Any numbers you typed will stay, and the items after a moved one will not be renumbered']],
+    },
+    ru: {
+      'apps/ting': ['Скоро: списки в Scratchpad с клавиатуры', [
+        'Ещё не выпущено: это появится в следующей версии Ting, после 0.14.0', 'Return начнёт следующий пункт, а Return или Backspace на пустом пункте очистит его',
+        'или все выделенные строки вправо и обратно', 'Option-Tab по-прежнему вставит табуляцию, а Option-Return — обычную новую строку', 'настройкой listIndents: по умолчанию она равна false и только выравнивает перенесённые строки',
+        'Кавычки и тире останутся такими, как вы их набрали', 'обычным текстовым файлом', 'номера тоже сохранятся, и пункты после сдвинутого не перенумеруются']],
+      'apps/ting/support': ['Скоро: клавиши для списков в Scratchpad', [
+        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'он начнёт следующий пункт', 'Return или Backspace (⌫) на пустом пункте очистит строку',
+        'увеличат и уменьшат отступ пункта или сразу всех выделенных строк', 'Option-Tab вставит табуляцию, а Option-Return — обычную новую строку', 'По умолчанию значение false', 'от этой настройки не зависят',
+        'кавычки и тире останутся такими, как набраны', 'обычным текстовым файлом', 'номера сохранятся, и пункты после сдвинутого не перенумеруются']],
+    },
+    uk: {
+      'apps/ting': ['Незабаром: списки в Scratchpad із клавіатури', [
+        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.14.0', 'Return почне наступний пункт, а Return чи Backspace на порожньому пункті очистить його',
+        'або всі виділені рядки праворуч і назад', 'Option-Tab, як і раніше, вставить табуляцію, а Option-Return — звичайний новий рядок', 'налаштуванням listIndents: за замовчуванням воно дорівнює false і лише вирівнює перенесені рядки',
+        'Лапки й тире залишаться такими, як ви їх набрали', 'звичайним текстовим файлом', 'номери теж збережуться, і пункти після зсунутого не перенумеруються']],
+      'apps/ting/support': ['Незабаром: клавіші для списків у Scratchpad', [
+        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'він почне наступний пункт', 'Return або Backspace (⌫) на порожньому пункті очистить рядок',
+        'збільшать і зменшать відступ пункту або одразу всіх виділених рядків', 'Option-Tab вставить табуляцію, а Option-Return — звичайний новий рядок', 'За замовчуванням значення false', 'від цього налаштування не залежать',
+        'лапки й тире залишаться такими, як набрані', 'звичайним текстовим файлом', 'номери збережуться, і пункти після зсунутого не перенумеруються']],
+    },
+  };
+  for (const locale of locales) {
+    for (const [route, [title, texts]] of Object.entries(facts[locale])) {
+      const page = await html(pathFor(locale, route));
+      // Only the new section counts: it ends where the next heading starts.
+      const section = page.split(`<h2>${title}</h2>`)[1]?.split('<h2')[0];
+      assert.ok(section, `${locale}: no section "${title}" on ${route}`);
+      for (const text of [...keys, ...texts]) assert.ok(section.includes(text), `${locale}: "${title}" on ${route} is missing "${text}"`);
+    }
+  }
+});
+
 test('Ting 0.14.0 announcement has its facts on the app and support pages', async () => {
   if (!installable('ting')) return;
   const facts = {
