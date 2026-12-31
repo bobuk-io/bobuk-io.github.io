@@ -10,7 +10,7 @@ import { feedAnnouncement } from './feed-announcement.mjs';
 // the behavior of their versions.
 // The test reads the built pages in dist/, the copy in src/data/ and the release snapshot.
 // `latest` is the release that changed My Schedule; `announced` is the newest release on the pages.
-const latest = '0.13.0', previous = '0.12.0', announced = '0.14.0';
+const latest = '0.13.0', previous = '0.12.0', announced = '0.15.0';
 const dist = new URL('../dist/', import.meta.url);
 const locales = ['en', 'ru', 'uk'];
 const app = 'apps/ting', support = 'apps/ting/support', guide = 'apps/ting/micro-apps';
@@ -73,9 +73,9 @@ const copy = {
         'wholly out of view', 'scrolls to the nearest one without opening it', 'A double-click opens the event in Calendar', 'now Space does that', setting, 'join the meeting instead',
         'a crossed-out eye appears beside the title and nothing moves', 'right pane can be made wider or narrower', ...labels, ...thanks]],
       ['faq', 'Which views and keys does My Schedule have?</', [], [
-        'In 0.14.0', 'T also brings back the hours they open with', 'Space opens the details of an event, Return joins its meeting, and a double-click opens it in Calendar', '⌘↑ and ⌘↓ go to the first and the last one']],
+        'In 0.15.0', 'T also brings back the hours they open with', 'Space opens the details of an event, Return joins its meeting, and a double-click opens it in Calendar', '⌘↑ and ⌘↓ go to the first and the last one']],
       ['faq', 'Can I hide event titles in My Schedule?</', ['titles'], [
-        'In 0.14.0', 'nothing moves', 'A crossed-out eye beside the title of every view', '⌘O and a double-click set to Calendar do nothing then, since Calendar would show the event']],
+        'In 0.15.0', 'nothing moves', 'A crossed-out eye beside the title of every view', '⌘O and a double-click set to Calendar do nothing then, since Calendar would show the event']],
       ['faq', 'What does a double-click on an event do in My Schedule?</', ['double'], [
         'It opens the event in Calendar', 'now Space does that', `To join the meeting with a double-click instead, choose that in ${setting}`, 'Return joins the meeting',
         'While titles are hidden with H, a double-click set to Calendar does nothing, just like ⌘O, since Calendar would show the event']],
@@ -94,11 +94,11 @@ const copy = {
         '⌘↓ from an all-day event goes to the first timed event', 'are toasts', 'They name neither the event nor the meeting service', ...labels, 'The footer, the ⌘K list and VoiceOver name the same action',
         'What Return does has not changed', ...thanks]],
       ['support', 'My Schedule: views, keys and hidden titles</', [], [
-        'This section describes 0.14.0', 'T also brings back the hours they open with', '⌘↑ and ⌘↓ go to the first and the last event', 'its list has all-day events too', hoursSetting, 'opens nothing',
+        'This section describes 0.15.0', 'T also brings back the hours they open with', '⌘↑ and ⌘↓ go to the first and the last event', 'its list has all-day events too', hoursSetting, 'opens nothing',
         'Space on an event shows its place', '⌘O or a double-click opens the event in Calendar', setting, 'brings its own width back', 'a crossed-out eye beside the title, which every view shows then',
         '⌘O and a double-click set to Calendar do nothing then']],
       ['guide', 'Built into Ting: My Schedule</', ['double', 'hours', 'titles'], [
-        'about 0.14.0', 'open with 9:00 to midnight and scroll through all 24 hours', hoursSetting, '↑ 2 or ↓ 1', 'behind the all-day events', 'scrolls to the nearest one and opens nothing',
+        'about 0.15.0', 'open with 9:00 to midnight and scroll through all 24 hours', hoursSetting, '↑ 2 or ↓ 1', 'behind the all-day events', 'scrolls to the nearest one and opens nothing',
         /Space on an event shows its details/, 'A double-click opens the event in Calendar', setting, 'make the pane wider or narrower', 'list the selected day', 'at most two rows of all-day events',
         'A crossed-out eye beside the title of every view', 'in a place always kept for it', /⌘O and a double-click set to Calendar do nothing/, 'Messages are toasts']],
     ],
@@ -128,9 +128,9 @@ const copy = {
         'совсем не видно', 'прокручивает к ближайшему и не открывает его', 'Двойной щелчок открывает событие в Календаре', 'теперь их показывает пробел', setting, 'выбрать подключение к встрече',
         'рядом с заголовком появляется перечёркнутый глаз и ничего не сдвигается', 'Правую панель можно сделать шире или уже', ...labels, ...thanks]],
       ['faq', 'Какие виды и клавиши есть в My Schedule?</', [], [
-        'В версии 0.14.0', 'T ещё и возвращает часы, с которых они открываются', 'Пробел открывает подробности события, Return подключает к встрече, а двойной щелчок открывает событие в Календаре', '⌘↑ и ⌘↓ переходят к первому и последнему']],
+        'В версии 0.15.0', 'T ещё и возвращает часы, с которых они открываются', 'Пробел открывает подробности события, Return подключает к встрече, а двойной щелчок открывает событие в Календаре', '⌘↑ и ⌘↓ переходят к первому и последнему']],
       ['faq', 'Можно ли скрыть названия событий в My Schedule?</', ['titles'], [
-        'В версии 0.14.0', 'ничего не сдвинется', 'в каждом виде говорит перечёркнутый глаз рядом с заголовком', '⌘O и двойной щелчок, настроенный на Календарь, в это время ничего не делают: Календарь показал бы событие']],
+        'В версии 0.15.0', 'ничего не сдвинется', 'в каждом виде говорит перечёркнутый глаз рядом с заголовком', '⌘O и двойной щелчок, настроенный на Календарь, в это время ничего не делают: Календарь показал бы событие']],
       ['faq', 'Что делает двойной щелчок по событию в My Schedule?</', ['double'], [
         'Открывает событие в Календаре', 'теперь их открывает пробел', `Если двойной щелчок должен подключать к встрече, выберите это в ${setting}`, 'Return подключает к встрече',
         'Пока названия скрыты клавишей H, двойной щелчок, настроенный на Календарь, ничего не делает, как и ⌘O: Календарь показал бы событие']],
@@ -149,11 +149,11 @@ const copy = {
         '⌘↓ с события на весь день переходит к первому событию со временем', 'теперь всплывают', 'Они не называют ни событие, ни сервис встречи', ...labels, 'То же действие называют нижняя строка, список ⌘K и VoiceOver',
         'Само действие Return не изменилось', ...thanks]],
       ['support', 'My Schedule: виды, клавиши и скрытые названия</', [], [
-        'Этот раздел описывает 0.14.0', 'T ещё и возвращает часы, с которых они открываются', '⌘↑ и ⌘↓ переходят к первому и последнему событию', 'в его списке есть и события на весь день', hoursSetting, 'ничего не открывает',
+        'Этот раздел описывает 0.15.0', 'T ещё и возвращает часы, с которых они открываются', '⌘↑ и ⌘↓ переходят к первому и последнему событию', 'в его списке есть и события на весь день', hoursSetting, 'ничего не открывает',
         'пробел на событии показывает место', '⌘O или двойной щелчок открывает событие в Календаре', setting, 'возвращает обычную ширину', 'перечёркнутый глаз рядом с заголовком — его тогда показывает каждый вид',
         '⌘O и двойной щелчок, настроенный на Календарь, в это время ничего не делают']],
       ['guide', 'Встроено в Ting: My Schedule</', ['double', 'hours', 'titles'], [
-        'о версии 0.14.0', 'открываются с 9:00 до полуночи и прокручиваются на все 24 часа', hoursSetting, '↑ 2 или ↓ 1', 'за событиями на весь день', 'прокручивает к ближайшему и ничего не открывает',
+        'о версии 0.15.0', 'открываются с 9:00 до полуночи и прокручиваются на все 24 часа', hoursSetting, '↑ 2 или ↓ 1', 'за событиями на весь день', 'прокручивает к ближайшему и ничего не открывает',
         /Пробел на событии показывает подробности/, 'Двойной щелчок открывает событие в Календаре', setting, 'сделать панель шире или уже', 'список выбранного дня', 'не больше двух строк',
         'в каждом виде говорит перечёркнутый глаз рядом с заголовком', 'место для него занято всегда', /⌘O и двойной щелчок, настроенный на Календарь, ничего не делают/, 'Сообщения всплывают']],
     ],
@@ -183,9 +183,9 @@ const copy = {
         'зовсім не видно', 'прокручує до найближчої та не відкриває її', 'Подвійне клацання відкриває подію в Календарі', 'тепер їх показує пробіл', setting, 'вибрати під’єднання до зустрічі',
         'поруч із заголовком з’являється перекреслене око й ніщо не зсувається', 'Праву панель можна зробити ширшою або вужчою', ...labels, ...thanks]],
       ['faq', 'Які вигляди та клавіші є в My Schedule?</', [], [
-        'У версії 0.14.0', 'T ще й повертає години, з яких вони відкриваються', 'Пробіл відкриває подробиці події, Return під’єднує до зустрічі, а подвійне клацання відкриває подію в Календарі', '⌘↑ і ⌘↓ переходять до першої та останньої']],
+        'У версії 0.15.0', 'T ще й повертає години, з яких вони відкриваються', 'Пробіл відкриває подробиці події, Return під’єднує до зустрічі, а подвійне клацання відкриває подію в Календарі', '⌘↑ і ⌘↓ переходять до першої та останньої']],
       ['faq', 'Чи можна приховати назви подій у My Schedule?</', ['titles'], [
-        'У версії 0.14.0', 'ніщо не зсунеться', 'в кожному вигляді каже перекреслене око поруч із заголовком', '⌘O і подвійне клацання, налаштоване на Календар, у цей час нічого не роблять: Календар показав би подію']],
+        'У версії 0.15.0', 'ніщо не зсунеться', 'в кожному вигляді каже перекреслене око поруч із заголовком', '⌘O і подвійне клацання, налаштоване на Календар, у цей час нічого не роблять: Календар показав би подію']],
       ['faq', 'Що робить подвійне клацання на події в My Schedule?</', ['double'], [
         'Відкриває подію в Календарі', 'тепер їх відкриває пробіл', `Якщо подвійне клацання має під’єднувати до зустрічі, виберіть це в ${setting}`, 'Return під’єднує до зустрічі',
         'Поки назви приховано клавішею H, подвійне клацання, налаштоване на Календар, нічого не робить, як і ⌘O: Календар показав би подію']],
@@ -204,11 +204,11 @@ const copy = {
         '⌘↓ з події на весь день переходить до першої події з часом', 'тепер спливають', 'Вони не називають ні події, ні сервісу зустрічі', ...labels, 'Ту саму дію називають нижній рядок, список ⌘K і VoiceOver',
         'Сама дія Return не змінилася', ...thanks]],
       ['support', 'My Schedule: вигляди, клавіші та приховані назви</', [], [
-        'Цей розділ описує 0.14.0', 'T ще й повертає години, з яких вони відкриваються', '⌘↑ і ⌘↓ переходять до першої та останньої події', 'в його списку є й події на весь день', hoursSetting, 'нічого не відкриває',
+        'Цей розділ описує 0.15.0', 'T ще й повертає години, з яких вони відкриваються', '⌘↑ і ⌘↓ переходять до першої та останньої події', 'в його списку є й події на весь день', hoursSetting, 'нічого не відкриває',
         'пробіл на події показує місце', '⌘O або подвійне клацання відкриває подію в Календарі', setting, 'повертає звичайну ширину', 'перекреслене око поруч із заголовком — його тоді показує кожен вигляд',
         '⌘O і подвійне клацання, налаштоване на Календар, у цей час нічого не роблять']],
       ['guide', 'Вбудовано в Ting: My Schedule</', ['double', 'hours', 'titles'], [
-        'про версію 0.14.0', 'відкриваються з 9:00 до опівночі й прокручуються на всі 24 години', hoursSetting, '↑ 2 або ↓ 1', 'за подіями на весь день', 'прокручує до найближчої й нічого не відкриває',
+        'про версію 0.15.0', 'відкриваються з 9:00 до опівночі й прокручуються на всі 24 години', hoursSetting, '↑ 2 або ↓ 1', 'за подіями на весь день', 'прокручує до найближчої й нічого не відкриває',
         /Пробіл на події показує подробиці/, 'Подвійне клацання відкриває подію в Календарі', setting, 'зробити панель ширшою або вужчою', 'список вибраного дня', 'не більше двох рядків',
         'в кожному вигляді каже перекреслене око поруч із заголовком', 'місце для нього зайняте завжди', /⌘O і подвійне клацання, налаштоване на Календар, нічого не роблять/, 'Повідомлення спливають']],
     ],
@@ -272,7 +272,7 @@ for (const locale of locales) {
       const html = await page(locale, route);
       assert.ok(html.match(pattern)?.[1].startsWith(`Ting ${announced}: `), `${locale} ${route} leads with «${html.match(pattern)?.[1]}»`);
       const order = [...html.matchAll(/<h2>Ting (\d+\.\d+\.\d+):/g)].map(match => match[1]);
-      assert.deepEqual(order.slice(0, 5), [announced, '0.13.1', latest, previous, '0.11.0'], `${locale} ${route}: the order of the releases`);
+      assert.deepEqual(order.slice(0, 5), [announced, '0.14.0', '0.13.1', latest, previous], `${locale} ${route}: the order of the releases`);
     }
   });
 

@@ -764,40 +764,43 @@ test('Ting documents release 0.4.0 micro-apps and their security model in every 
   }
 });
 
-// Not released yet: announced for after 0.14.0. Facts come from docs/CONFIGURING.md and docs/releases/unreleased.md of Ting.
-test('Ting upcoming Scratchpad list keys in every locale', async () => {
+// How the pages say that a feature waits for the next version.
+const notReleased = /not released|next version|coming next|не выпущен|следующей версии|скоро:|не випущен|наступн(?:ій|у) версі|незабаром:/i;
+
+// Facts come from docs/CONFIGURING.md and docs/releases/v0.15.0.md of Ting.
+test('Ting explains the Scratchpad list keys of 0.15.0 in every locale', async () => {
   if (!installable('ting')) return;
   const keys = ['Return', 'Backspace', 'Tab', 'Shift-Tab', 'Option-Tab', 'Option-Return', 'listIndents', 'false'];
   const facts = {
     en: {
-      'apps/ting': ['Coming next: Scratchpad lists from the keyboard', [
-        'Not released yet: this comes in the next version of Ting, after 0.14.0', 'Return will start the next item, and Return or Backspace on an empty item will clear it',
-        'or all selected lines, in and out', 'Option-Tab will still type a tab and Option-Return a plain new line', 'whether listIndents is on or off: this setting is false by default and only aligns wrapped lines',
-        'Quotes and dashes will stay as you type them', 'a plain text file', 'The numbers you typed will stay too, and the items after a moved one will not be renumbered']],
-      'apps/ting/support': ['Coming next: list keys in Scratchpad', [
-        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'it will start the next item', 'Return or Backspace (⌫) on an empty item will clear the line',
-        'indent and outdent the item, or all selected lines', 'Option-Tab will type a tab, and Option-Return a plain new line', 'The default is false', 'The list keys do not depend on this setting',
-        'quotes and dashes will stay as typed', 'a plain text file', 'Any numbers you typed will stay, and the items after a moved one will not be renumbered']],
+      'apps/ting': ['Scratchpad lists from the keyboard', [
+        'This needs Ting 0.15.0 or newer.', 'Return starts the next item, and Return or Backspace on an empty item clears it',
+        'or all selected lines, in and out', 'Option-Tab still types a tab and Option-Return a plain new line', 'whether listIndents is on or off: this setting is false by default and only aligns wrapped lines',
+        'Quotes and dashes stay as you type them', 'a plain text file', 'The numbers you typed stay too, and the items after a moved one are not renumbered']],
+      'apps/ting/support': ['Scratchpad: list keys', [
+        'This needs Ting 0.15.0 or newer.', 'it starts the next item', 'Return or Backspace (⌫) on an empty item clears the line',
+        'indent and outdent the item, or all selected lines', 'Option-Tab types a tab, and Option-Return a plain new line', 'The default is false', 'The list keys do not depend on this setting',
+        'quotes and dashes stay as typed', 'a plain text file', 'Any numbers you typed stay, and the items after a moved one are not renumbered']],
     },
     ru: {
-      'apps/ting': ['Скоро: списки в Scratchpad с клавиатуры', [
-        'Ещё не выпущено: это появится в следующей версии Ting, после 0.14.0', 'Return начнёт следующий пункт, а Return или Backspace на пустом пункте очистит его',
-        'или все выделенные строки вправо и обратно', 'Option-Tab по-прежнему вставит табуляцию, а Option-Return — обычную новую строку', 'настройкой listIndents: по умолчанию она равна false и только выравнивает перенесённые строки',
-        'Кавычки и тире останутся такими, как вы их набрали', 'обычным текстовым файлом', 'номера тоже сохранятся, и пункты после сдвинутого не перенумеруются']],
-      'apps/ting/support': ['Скоро: клавиши для списков в Scratchpad', [
-        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'он начнёт следующий пункт', 'Return или Backspace (⌫) на пустом пункте очистит строку',
-        'увеличат и уменьшат отступ пункта или сразу всех выделенных строк', 'Option-Tab вставит табуляцию, а Option-Return — обычную новую строку', 'По умолчанию значение false', 'от этой настройки не зависят',
-        'кавычки и тире останутся такими, как набраны', 'обычным текстовым файлом', 'номера сохранятся, и пункты после сдвинутого не перенумеруются']],
+      'apps/ting': ['Списки в Scratchpad с клавиатуры', [
+        'Нужен Ting 0.15.0 или новее.', 'Return начинает следующий пункт, а Return или Backspace на пустом пункте очищает его',
+        'или все выделенные строки вправо и обратно', 'Option-Tab по-прежнему вставляет табуляцию, а Option-Return — обычную новую строку', 'настройкой listIndents: по умолчанию она равна false и только выравнивает перенесённые строки',
+        'Кавычки и тире остаются такими, как вы их набрали', 'обычным текстовым файлом', 'номера тоже сохраняются, и пункты после сдвинутого не перенумеровываются']],
+      'apps/ting/support': ['Scratchpad: клавиши для списков', [
+        'Нужен Ting 0.15.0 или новее.', 'он начинает следующий пункт', 'Return или Backspace (⌫) на пустом пункте очищает строку',
+        'увеличивают и уменьшают отступ пункта или сразу всех выделенных строк', 'Option-Tab вставляет табуляцию, а Option-Return — обычную новую строку', 'По умолчанию значение false', 'от этой настройки не зависят',
+        'кавычки и тире остаются такими, как набраны', 'обычным текстовым файлом', 'номера сохраняются, и пункты после сдвинутого не перенумеровываются']],
     },
     uk: {
-      'apps/ting': ['Незабаром: списки в Scratchpad із клавіатури', [
-        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.14.0', 'Return почне наступний пункт, а Return чи Backspace на порожньому пункті очистить його',
-        'або всі виділені рядки праворуч і назад', 'Option-Tab, як і раніше, вставить табуляцію, а Option-Return — звичайний новий рядок', 'налаштуванням listIndents: за замовчуванням воно дорівнює false і лише вирівнює перенесені рядки',
-        'Лапки й тире залишаться такими, як ви їх набрали', 'звичайним текстовим файлом', 'номери теж збережуться, і пункти після зсунутого не перенумеруються']],
-      'apps/ting/support': ['Незабаром: клавіші для списків у Scratchpad', [
-        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'він почне наступний пункт', 'Return або Backspace (⌫) на порожньому пункті очистить рядок',
-        'збільшать і зменшать відступ пункту або одразу всіх виділених рядків', 'Option-Tab вставить табуляцію, а Option-Return — звичайний новий рядок', 'За замовчуванням значення false', 'від цього налаштування не залежать',
-        'лапки й тире залишаться такими, як набрані', 'звичайним текстовим файлом', 'номери збережуться, і пункти після зсунутого не перенумеруються']],
+      'apps/ting': ['Списки в Scratchpad із клавіатури', [
+        'Потрібен Ting 0.15.0 або новіший.', 'Return починає наступний пункт, а Return чи Backspace на порожньому пункті очищає його',
+        'або всі виділені рядки праворуч і назад', 'Option-Tab, як і раніше, вставляє табуляцію, а Option-Return — звичайний новий рядок', 'налаштуванням listIndents: за замовчуванням воно дорівнює false і лише вирівнює перенесені рядки',
+        'Лапки й тире залишаються такими, як ви їх набрали', 'звичайним текстовим файлом', 'номери теж зберігаються, і пункти після зсунутого не перенумеровуються']],
+      'apps/ting/support': ['Scratchpad: клавіші для списків', [
+        'Потрібен Ting 0.15.0 або новіший.', 'він починає наступний пункт', 'Return або Backspace (⌫) на порожньому пункті очищає рядок',
+        'збільшують і зменшують відступ пункту або одразу всіх виділених рядків', 'Option-Tab вставляє табуляцію, а Option-Return — звичайний новий рядок', 'За замовчуванням значення false', 'від цього налаштування не залежать',
+        'лапки й тире залишаються такими, як набрані', 'звичайним текстовим файлом', 'номери зберігаються, і пункти після зсунутого не перенумеровуються']],
     },
   };
   for (const locale of locales) {
@@ -806,54 +809,55 @@ test('Ting upcoming Scratchpad list keys in every locale', async () => {
       // Only the new section counts: it ends where the next heading starts.
       const section = page.split(`<h2>${title}</h2>`)[1]?.split('<h2')[0];
       assert.ok(section, `${locale}: no section "${title}" on ${route}`);
+      assert.doesNotMatch(section, notReleased, `${locale}: "${title}" on ${route} calls a released feature upcoming`);
       for (const text of [...keys, ...texts]) assert.ok(section.includes(text), `${locale}: "${title}" on ${route} is missing "${text}"`);
     }
   }
 });
 
-// Not released yet: announced for after 0.14.0. Facts come from docs/micro-apps/JAVASCRIPT.md, SECURITY.md and docs/releases/unreleased.md of Ting.
+// Facts come from docs/micro-apps/JAVASCRIPT.md, SECURITY.md and docs/releases/v0.15.0.md of Ting.
 // This test must never pass without looking at the pages, so it has no early return.
-test('Ting JavaScript micro-apps are unreleased in every locale', async () => {
+test('Ting JavaScript micro-apps need 0.15.0 or newer in every locale', async () => {
   assert.ok(installable('ting'), 'Ting must be installable: its pages hold the facts of this test');
   // The facts of each page, in the words of each locale.
   const facts = {
     en: {
-      'apps/ting': ['Coming next: micro-apps in JavaScript', [
-        'Not released yet: this comes in the next version of Ting, after 0.14.0', 'one .js file', 'Ting does this work itself and will refuse a call that is not in the list', 'the whole file for approval',
-        'ask again after any change of the file or, for a script that translates, of the translation engine', 'the same ID, the YAML file will win', 'separate helper process, ting-micro',
-        '5 seconds of CPU time', '64 MiB JavaScript heap', '1 MiB stack', 'independent timeout', 'not a sandbox', 'with your user permissions', 'Widgets and the ting-micro run command will refuse scripts']],
-      'apps/ting/micro-apps': ['Coming next: JavaScript micro-apps', [
-        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'Permissions and services belong to Ting', 'Approval covers the whole file', 'again after any change of the file',
+      'apps/ting': ['Micro-apps in JavaScript', [
+        'This needs Ting 0.15.0 or newer.', 'one .js file', 'Ting does this work itself and refuses a call that is not in the list', 'the whole file for approval',
+        'asks again after any change of the file or, for a script that translates, of the translation engine', 'the same ID, the YAML file wins', 'separate helper process, ting-micro',
+        '5 seconds of CPU time', '64 MiB JavaScript heap', '1 MiB stack', 'independent timeout', 'not a sandbox', 'with your user permissions', 'Widgets and the ting-micro run command refuse scripts']],
+      'apps/ting/micro-apps': ['JavaScript micro-apps', [
+        'This needs Ting 0.15.0 or newer.', 'Permissions and services belong to Ting', 'Approval covers the whole file', 'again after any change of the file',
         'another engine asks again', 'has the same ID, Ting uses the YAML file', 'separate helper process, ting-micro', '5 seconds in all', '64 MiB', '1 MiB', 'independent timeout', 'not a sandbox', 'with your user permissions',
         'the JavaScript syntax and runs nothing', 'ting-micro run refuses scripts', 'A widget cannot use a script']],
-      'apps/ting/privacy': ['Coming next: JavaScript micro-apps', [
-        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'approve the whole file', 'after any change of the file', 'after a change of the translation engine', 'belong to Ting, not to the script',
+      'apps/ting/privacy': ['JavaScript micro-apps', [
+        'This needs Ting 0.15.0 or newer.', 'approve the whole file', 'after any change of the file', 'after a change of the translation engine', 'belong to Ting, not to the script',
         'separate helper process, ting-micro', '5 seconds of CPU time', '64 MiB JavaScript heap', '1 MiB stack', 'independent timeout', 'not a sandbox', 'with your user permissions']],
     },
     ru: {
-      'apps/ting': ['Скоро: микро-приложения на JavaScript', [
-        'Ещё не выпущено: это появится в следующей версии Ting, после 0.14.0', 'один файл .js', 'Всё это делает сам Ting, и вызов, которого нет в списке, он отклонит', 'для одобрения весь файл',
-        'после любого изменения файла, а если скрипт переводит — то и после смены сервиса перевода', 'такой же ID, будет работать файл YAML', 'отдельный вспомогательный процесс ting-micro',
-        '5 секунд процессорного времени', '64 МиБ памяти для JavaScript (куча)', 'стек 1 МиБ', 'независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи', 'Виджеты и команда ting-micro run скрипты отклонят']],
-      'apps/ting/micro-apps': ['Скоро: микро-приложения на JavaScript', [
-        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'Разрешения и сервисы принадлежат Ting', 'Одобряется весь файл', 'после любого изменения файла',
+      'apps/ting': ['Микро-приложения на JavaScript', [
+        'Нужен Ting 0.15.0 или новее.', 'один файл .js', 'Всё это делает сам Ting, и вызов, которого нет в списке, он отклоняет', 'для одобрения весь файл',
+        'после любого изменения файла, а если скрипт переводит — то и после смены сервиса перевода', 'такой же ID, работает файл YAML', 'отдельный вспомогательный процесс ting-micro',
+        '5 секунд процессорного времени', '64 МиБ памяти для JavaScript (куча)', 'стек 1 МиБ', 'независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи', 'Виджеты и команда ting-micro run скрипты отклоняют']],
+      'apps/ting/micro-apps': ['Микро-приложения на JavaScript', [
+        'Нужен Ting 0.15.0 или новее.', 'Разрешения и сервисы принадлежат Ting', 'Одобряется весь файл', 'после любого изменения файла',
         'если выбрать другой, Ting спросит снова', 'такой же ID, Ting берёт файл YAML', 'отдельный вспомогательный процесс ting-micro', '5 секунд на весь процесс', '64 МиБ', '1 МиБ', 'Независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи',
         'синтаксис JavaScript, но ничего не запускает', 'ting-micro run скрипты отклоняет', 'Виджет использовать скрипт не может']],
-      'apps/ting/privacy': ['Скоро: микро-приложения на JavaScript', [
-        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'одобрите весь файл', 'после любого изменения файла', 'после смены сервиса перевода', 'принадлежат Ting, а не скрипту',
+      'apps/ting/privacy': ['Микро-приложения на JavaScript', [
+        'Нужен Ting 0.15.0 или новее.', 'одобрите весь файл', 'после любого изменения файла', 'после смены сервиса перевода', 'принадлежат Ting, а не скрипту',
         'отдельный вспомогательный процесс ting-micro', '5 секунд процессорного времени', '64 МиБ памяти для JavaScript (куча)', 'стек 1 МиБ', 'независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи']],
     },
     uk: {
-      'apps/ting': ['Незабаром: мікрозастосунки на JavaScript', [
-        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.14.0', 'один файл .js', 'Усе це робить сам Ting, і виклик, якого немає в списку, він відхилить', 'для схвалення весь файл',
-        'після будь-якої зміни файлу, а якщо скрипт перекладає — то й після зміни сервісу перекладу', 'такий самий ID, працюватиме файл YAML', 'окремий допоміжний процес ting-micro',
-        '5 секунд процесорного часу', '64 МіБ пам’яті для JavaScript (купа)', 'стек 1 МіБ', 'незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису', 'Віджети й команда ting-micro run скрипти відхилять']],
-      'apps/ting/micro-apps': ['Незабаром: мікрозастосунки на JavaScript', [
-        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'Дозволи й сервіси належать Ting', 'Схвалюється весь файл', 'після будь-якої зміни файлу',
+      'apps/ting': ['Мікрозастосунки на JavaScript', [
+        'Потрібен Ting 0.15.0 або новіший.', 'один файл .js', 'Усе це робить сам Ting, і виклик, якого немає в списку, він відхиляє', 'для схвалення весь файл',
+        'після будь-якої зміни файлу, а якщо скрипт перекладає — то й після зміни сервісу перекладу', 'такий самий ID, працює файл YAML', 'окремий допоміжний процес ting-micro',
+        '5 секунд процесорного часу', '64 МіБ пам’яті для JavaScript (купа)', 'стек 1 МіБ', 'незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису', 'Віджети й команда ting-micro run скрипти відхиляють']],
+      'apps/ting/micro-apps': ['Мікрозастосунки на JavaScript', [
+        'Потрібен Ting 0.15.0 або новіший.', 'Дозволи й сервіси належать Ting', 'Схвалюється весь файл', 'після будь-якої зміни файлу',
         'якщо вибрати інший, Ting запитає знову', 'такий самий ID, Ting бере файл YAML', 'окремий допоміжний процес ting-micro', '5 секунд на весь процес', '64 МіБ', '1 МіБ', 'Незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису',
         'синтаксис JavaScript, але нічого не запускає', 'ting-micro run скрипти відхиляє', 'Віджет використовувати скрипт не може']],
-      'apps/ting/privacy': ['Незабаром: мікрозастосунки на JavaScript', [
-        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'схвалите весь файл', 'після будь-якої зміни файлу', 'після зміни сервісу перекладу', 'належать Ting, а не скрипту',
+      'apps/ting/privacy': ['Мікрозастосунки на JavaScript', [
+        'Потрібен Ting 0.15.0 або новіший.', 'схвалите весь файл', 'після будь-якої зміни файлу', 'після зміни сервісу перекладу', 'належать Ting, а не скрипту',
         'окремий допоміжний процес ting-micro', '5 секунд процесорного часу', '64 МіБ пам’яті для JavaScript (купа)', 'стек 1 МіБ', 'незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису']],
     },
   };
@@ -864,11 +868,30 @@ test('Ting JavaScript micro-apps are unreleased in every locale', async () => {
       const own = sections.filter(section => section.startsWith(`${title}</h2>`));
       assert.equal(own.length, 1, `${locale}: one section "${title}" on ${route}`);
       const text = own[0].replace(/<[^>]+>/g, '');
+      assert.doesNotMatch(text, notReleased, `${locale}: "${title}" on ${route} calls a released feature upcoming`);
       for (const fact of texts) assert.ok(text.includes(fact), `${locale}: "${title}" on ${route} is missing "${fact}"`);
-      for (const section of sections.filter(section => /^Ting \d/.test(section))) {
-        assert.doesNotMatch(section, /JavaScript|ting\.app\/1/, `${locale}: a released version on ${route} must not announce JavaScript micro-apps`);
+      for (const section of sections.filter(section => /^Ting \d/.test(section) && !section.startsWith('Ting 0.15.0:'))) {
+        assert.doesNotMatch(section, /JavaScript|ting\.app\/1/, `${locale}: a version before 0.15.0 on ${route} must not announce JavaScript micro-apps`);
       }
     }
+  }
+});
+
+test('Ting 0.15.0 announcement has its facts on the app and support pages', async () => {
+  if (!installable('ting')) return;
+  const facts = {
+    'apps/ting': ['JavaScript', '.js', 'Scratchpad', 'system: audio', 'choose', 'quetz', 'Pavel Alay'],
+    'apps/ting/support': ['Scratchpad', 'Return', 'Shift-Tab', 'system: audio', 'HDMI', '.js', 'Settings › Micro-apps', 'ting-micro check', 'choose', 'scratchpad.listIndents'],
+  };
+  for (const locale of locales) {
+    for (const [route, texts] of Object.entries(facts)) {
+      const page = await html(pathFor(locale, route));
+      const [, section] = page.split('<h2>Ting 0.15.0:');
+      assert.ok(section?.includes('<h2>Ting 0.14.0:'), `${locale}: Ting 0.15.0 must come before Ting 0.14.0 on ${route}`);
+      const own = section.split('<h2')[0];
+      for (const text of texts) assert.ok(own.includes(text), `${locale}: Ting 0.15.0 on ${route}: ${text}`);
+    }
+    assert.ok((await html(pathFor(locale, 'apps/ting/privacy'))).includes('system: audio'), `${locale}: the privacy page names the audio source`);
   }
 });
 
@@ -2116,7 +2139,7 @@ test('Ting calculation source privacy in every locale', async () => {
   }
 });
 
-// My Schedule in the released Ting 0.14.0. Facts come from its README and docs/releases/v0.13.0.md of
+// My Schedule in the released Ting 0.15.0. Facts come from its README and docs/releases/v0.13.0.md of
 // bobuk-io/ting; what changed since 0.12.0 is in ting-schededges.test.mjs. A block whose heading names a version («Ting 0.10.0: …»)
 // is history: its text never counts here, neither for a required fact nor as an old instruction.
 const plainText = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
@@ -2132,30 +2155,30 @@ const allButtons = /Back, (?:Today, )?Forward, (?:Today, )?Titles (?:and|и|і) 
 const scheduleFacts = {
   en: {
     'apps/ting': {
-      'Which views and keys does My Schedule have?': ['In 0.14.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
-      'Can I hide event titles in My Schedule?': ['In 0.14.0', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
+      'Which views and keys does My Schedule have?': ['In 0.15.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
+      'Can I hide event titles in My Schedule?': ['In 0.15.0', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
     },
-    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.14.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.15.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['after 0.11.0', 'it never creates, changes or deletes events', 'Only then does Ting load the people invited, with their replies, and the notes of that one event', 'clears them from memory when you close the details or the panel, or hide titles', 'no event contents on disk', 'only as My Schedule shows them', 'Ting still reads the events, and nothing changes in Calendar, meeting apps or selecta'] },
-    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.14.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
+    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.15.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
   },
   ru: {
     'apps/ting': {
-      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.14.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
-      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.14.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
+      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.15.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
+      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.15.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
     },
-    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.14.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.15.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['после 0.11.0', 'он никогда не создаёт, не меняет и не удаляет события', 'Только тогда Ting загружает для показа приглашённых с их ответами и заметки этого одного события', 'удаляет их из памяти, когда вы закрываете подробности или панель либо скрываете названия', 'Содержимое событий Ting на диске не хранит', 'только в самой панели My Schedule', 'Ting по-прежнему читает события, а в Календаре, приложениях для встреч и selecta, где есть своя настройка, ничего не меняется'] },
-    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.14.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
+    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.15.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
   },
   uk: {
     'apps/ting': {
-      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.14.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
-      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.14.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
+      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.15.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
+      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.15.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
     },
-    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.14.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.15.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['після 0.11.0', 'він ніколи не створює, не змінює й не видаляє події', 'Лише тоді Ting завантажує для показу запрошених з їхніми відповідями та нотатки цієї однієї події', 'видаляє їх із пам’яті, коли ви закриваєте подробиці чи панель або приховуєте назви', 'Вміст подій Ting на диску не зберігає', 'лише в самій панелі My Schedule', 'Ting і далі читає події, а в Календарі, застосунках для зустрічей і selecta, де є власне налаштування, нічого не змінюється'] },
-    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.14.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
+    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.15.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
   },
 };
 /** What Ting 0.7.26–0.11.0 did, in the words the site used for it. */
@@ -2166,7 +2189,7 @@ const oldSchedule = {
 };
 
 for (const locale of locales) for (const [route, sections] of Object.entries(scheduleFacts[locale])) {
-  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.14.0 and no older instruction`, async () => {
+  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.15.0 and no older instruction`, async () => {
     const blocks = currentSchedule(await html(pathFor(locale, route)));
     let checked = 0;
     for (const [heading, facts] of Object.entries(sections)) {

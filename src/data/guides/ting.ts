@@ -7,8 +7,8 @@ import type { Locale } from '../../i18n';
 const format = 'https://github.com/bobuk-io/ting/blob/v0.7.16/docs/micro-apps/FORMAT.md';
 const configuring = 'https://github.com/bobuk-io/ting/blob/v0.7.6/docs/CONFIGURING.md';
 
-// Not released yet: the JavaScript section is about the version after 0.14.0. Its facts and its example come from JAVASCRIPT.md.
-const javascript = 'https://github.com/bobuk-io/ting/blob/main/docs/micro-apps/JAVASCRIPT.md';
+// The JavaScript section needs Ting 0.15.0. Its facts and its example come from JAVASCRIPT.md.
+const javascript = 'https://github.com/bobuk-io/ting/blob/v0.15.0/docs/micro-apps/JAVASCRIPT.md';
 
 const code = {
   script: `/*---
@@ -374,9 +374,9 @@ const guides: Record<Locale, Guide> = {
         '`check-config` checks `config.json`: JSON errors, keys used twice, bad URLs and micro-app ids that do not load. A micro-app binding looks like this:',
         { code: code.binding },
       ] },
-      { id: 'javascript', title: 'Coming next: JavaScript micro-apps', blocks: [
-        'Not released yet: this section is about the next version of Ting, after 0.14.0. The released version does not run `.js` files.',
-        'A micro-app can then be one JavaScript file in `~/.config/ting/micro/`, next to the YAML files. Use it for loops, conditions and error handling. For a command, an HTTP request or a short pipeline stay with YAML: a script cannot start programs or reach the network. This is `translate-clipboard.js`; the file name is the ID and must be kebab-case:',
+      { id: 'javascript', title: 'JavaScript micro-apps', blocks: [
+        'This needs Ting 0.15.0 or newer. Ting 0.14.0 and older ignore `.js` files.',
+        'A micro-app can also be one JavaScript file in `~/.config/ting/micro/`, next to the YAML files. Use it for loops, conditions and error handling. For a command, an HTTP request or a short pipeline stay with YAML: a script cannot start programs or reach the network. This is `translate-clipboard.js`; the file name is the ID and must be kebab-case:',
         { code: code.script },
         'The lines between `/*---` and `---*/` are YAML, and Ting reads them without running the file. `format`, `name`, `description` and `permissions` are required; write `permissions: []` when the script needs none. Ting then calls the function `run`. There is no `import`, `fetch` or timer.',
         'Permissions and services belong to Ting. The script only asks, and Ting does the work after it checks the call against the permissions of the approved file. A call without its permission fails. Questions (`ting.ask`, `ting.choose`) and the result (`ting.show`) need no permission.',
@@ -410,7 +410,7 @@ const guides: Record<Locale, Guide> = {
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
       { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
-        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.14.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.15.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
         { table: [
           ['View', 'Key', 'Shows'],
           ['Schedule', '`S`', 'A list of days without an end, with the free time between events in green. The first view.'],
@@ -618,9 +618,9 @@ const guides: Record<Locale, Guide> = {
         '`check-config` проверяет `config.json`: ошибки JSON, повторные клавиши, плохие URL и id микро-приложений, которые не загружаются. Привязка микро-приложения выглядит так:',
         { code: code.binding },
       ] },
-      { id: 'javascript', title: 'Скоро: микро-приложения на JavaScript', blocks: [
-        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0. Выпущенная версия файлы `.js` не запускает.',
-        'Микро-приложением сможет быть и один файл JavaScript в `~/.config/ting/micro/`, рядом с файлами YAML. Он нужен для циклов, условий и обработки ошибок. Для команды, HTTP-запроса или короткой цепочки шагов оставайтесь с YAML: скрипт не может запускать программы и выходить в сеть. Вот `translate-clipboard.js`; имя файла — это ID, оно пишется в kebab-case:',
+      { id: 'javascript', title: 'Микро-приложения на JavaScript', blocks: [
+        'Нужен Ting 0.15.0 или новее. Ting 0.14.0 и более ранние версии файлы `.js` игнорируют.',
+        'Микро-приложением может быть и один файл JavaScript в `~/.config/ting/micro/`, рядом с файлами YAML. Он нужен для циклов, условий и обработки ошибок. Для команды, HTTP-запроса или короткой цепочки шагов оставайтесь с YAML: скрипт не может запускать программы и выходить в сеть. Вот `translate-clipboard.js`; имя файла — это ID, оно пишется в kebab-case:',
         { code: code.script },
         'Строки между `/*---` и `---*/` — это YAML, Ting читает их, не запуская файл. Обязательны `format`, `name`, `description` и `permissions`; если разрешения не нужны, напишите `permissions: []`. Затем Ting вызывает функцию `run`. `import`, `fetch` и таймеров нет.',
         'Разрешения и сервисы принадлежат Ting. Скрипт только просит, а Ting сверяет вызов с разрешениями одобренного файла и делает работу сам. Вызов без разрешения завершается ошибкой. Для вопросов (`ting.ask`, `ting.choose`) и результата (`ting.show`) разрешения не нужны.',
@@ -654,7 +654,7 @@ const guides: Record<Locale, Guide> = {
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
       { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.14.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.15.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
         { table: [
           ['Вид', 'Клавиша', 'Что показывает'],
           ['Schedule', '`S`', 'Бесконечный список дней и свободное время между событиями, зелёным. Открывается первым.'],
@@ -862,9 +862,9 @@ const guides: Record<Locale, Guide> = {
         '`check-config` перевіряє `config.json`: помилки JSON, повторні клавіші, погані URL та id мікрозастосунків, які не завантажуються. Прив’язка мікрозастосунку виглядає так:',
         { code: code.binding },
       ] },
-      { id: 'javascript', title: 'Незабаром: мікрозастосунки на JavaScript', blocks: [
-        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0. Випущена версія файли `.js` не запускає.',
-        'Мікрозастосунком зможе бути й один файл JavaScript у `~/.config/ting/micro/`, поруч із файлами YAML. Він потрібен для циклів, умов і обробки помилок. Для команди, HTTP-запиту чи короткого ланцюжка кроків залишайтеся з YAML: скрипт не може запускати програми й виходити в мережу. Ось `translate-clipboard.js`; ім’я файлу — це ID, воно пишеться в kebab-case:',
+      { id: 'javascript', title: 'Мікрозастосунки на JavaScript', blocks: [
+        'Потрібен Ting 0.15.0 або новіший. Ting 0.14.0 і старіші файли `.js` ігнорують.',
+        'Мікрозастосунком може бути й один файл JavaScript у `~/.config/ting/micro/`, поруч із файлами YAML. Він потрібен для циклів, умов і обробки помилок. Для команди, HTTP-запиту чи короткого ланцюжка кроків залишайтеся з YAML: скрипт не може запускати програми й виходити в мережу. Ось `translate-clipboard.js`; ім’я файлу — це ID, воно пишеться в kebab-case:',
         { code: code.script },
         'Рядки між `/*---` і `---*/` — це YAML, Ting читає їх, не запускаючи файл. Обов’язкові `format`, `name`, `description` і `permissions`; якщо дозволи не потрібні, напишіть `permissions: []`. Потім Ting викликає функцію `run`. `import`, `fetch` і таймерів немає.',
         'Дозволи й сервіси належать Ting. Скрипт лише просить, а Ting звіряє виклик із дозволами схваленого файлу й робить роботу сам. Виклик без дозволу завершується помилкою. Для запитань (`ting.ask`, `ting.choose`) і результату (`ting.show`) дозволи не потрібні.',
@@ -898,7 +898,7 @@ const guides: Record<Locale, Guide> = {
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
       ] },
       { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.14.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.15.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
         { table: [
           ['Вигляд', 'Клавіша', 'Що показує'],
           ['Schedule', '`S`', 'Нескінченний список днів і вільний час між подіями, зеленим. Відкривається першим.'],
