@@ -811,6 +811,67 @@ test('Ting upcoming Scratchpad list keys in every locale', async () => {
   }
 });
 
+// Not released yet: announced for after 0.14.0. Facts come from docs/micro-apps/JAVASCRIPT.md, SECURITY.md and docs/releases/unreleased.md of Ting.
+// This test must never pass without looking at the pages, so it has no early return.
+test('Ting JavaScript micro-apps are unreleased in every locale', async () => {
+  assert.ok(installable('ting'), 'Ting must be installable: its pages hold the facts of this test');
+  // The facts of each page, in the words of each locale.
+  const facts = {
+    en: {
+      'apps/ting': ['Coming next: micro-apps in JavaScript', [
+        'Not released yet: this comes in the next version of Ting, after 0.14.0', 'one .js file', 'Ting does this work itself and will refuse a call that is not in the list', 'the whole file for approval',
+        'ask again after any change of the file or, for a script that translates, of the translation engine', 'the same ID, the YAML file will win', 'separate helper process, ting-micro',
+        '5 seconds of CPU time', '64 MiB JavaScript heap', '1 MiB stack', 'independent timeout', 'not a sandbox', 'with your user permissions', 'Widgets and the ting-micro run command will refuse scripts']],
+      'apps/ting/micro-apps': ['Coming next: JavaScript micro-apps', [
+        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'Permissions and services belong to Ting', 'Approval covers the whole file', 'again after any change of the file',
+        'another engine asks again', 'has the same ID, Ting uses the YAML file', 'separate helper process, ting-micro', '5 seconds in all', '64 MiB', '1 MiB', 'independent timeout', 'not a sandbox', 'with your user permissions',
+        'the JavaScript syntax and runs nothing', 'ting-micro run refuses scripts', 'A widget cannot use a script']],
+      'apps/ting/privacy': ['Coming next: JavaScript micro-apps', [
+        'Not released yet: this section is about the next version of Ting, after 0.14.0', 'approve the whole file', 'after any change of the file', 'after a change of the translation engine', 'belong to Ting, not to the script',
+        'separate helper process, ting-micro', '5 seconds of CPU time', '64 MiB JavaScript heap', '1 MiB stack', 'independent timeout', 'not a sandbox', 'with your user permissions']],
+    },
+    ru: {
+      'apps/ting': ['Скоро: микро-приложения на JavaScript', [
+        'Ещё не выпущено: это появится в следующей версии Ting, после 0.14.0', 'один файл .js', 'Всё это делает сам Ting, и вызов, которого нет в списке, он отклонит', 'для одобрения весь файл',
+        'после любого изменения файла, а если скрипт переводит — то и после смены сервиса перевода', 'такой же ID, будет работать файл YAML', 'отдельный вспомогательный процесс ting-micro',
+        '5 секунд процессорного времени', '64 МиБ памяти для JavaScript (куча)', 'стек 1 МиБ', 'независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи', 'Виджеты и команда ting-micro run скрипты отклонят']],
+      'apps/ting/micro-apps': ['Скоро: микро-приложения на JavaScript', [
+        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'Разрешения и сервисы принадлежат Ting', 'Одобряется весь файл', 'после любого изменения файла',
+        'если выбрать другой, Ting спросит снова', 'такой же ID, Ting берёт файл YAML', 'отдельный вспомогательный процесс ting-micro', '5 секунд на весь процесс', '64 МиБ', '1 МиБ', 'Независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи',
+        'синтаксис JavaScript, но ничего не запускает', 'ting-micro run скрипты отклоняет', 'Виджет использовать скрипт не может']],
+      'apps/ting/privacy': ['Скоро: микро-приложения на JavaScript', [
+        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0', 'одобрите весь файл', 'после любого изменения файла', 'после смены сервиса перевода', 'принадлежат Ting, а не скрипту',
+        'отдельный вспомогательный процесс ting-micro', '5 секунд процессорного времени', '64 МиБ памяти для JavaScript (куча)', 'стек 1 МиБ', 'независимый тайм-аут', 'не песочница', 'с правами вашей учётной записи']],
+    },
+    uk: {
+      'apps/ting': ['Незабаром: мікрозастосунки на JavaScript', [
+        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.14.0', 'один файл .js', 'Усе це робить сам Ting, і виклик, якого немає в списку, він відхилить', 'для схвалення весь файл',
+        'після будь-якої зміни файлу, а якщо скрипт перекладає — то й після зміни сервісу перекладу', 'такий самий ID, працюватиме файл YAML', 'окремий допоміжний процес ting-micro',
+        '5 секунд процесорного часу', '64 МіБ пам’яті для JavaScript (купа)', 'стек 1 МіБ', 'незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису', 'Віджети й команда ting-micro run скрипти відхилять']],
+      'apps/ting/micro-apps': ['Незабаром: мікрозастосунки на JavaScript', [
+        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'Дозволи й сервіси належать Ting', 'Схвалюється весь файл', 'після будь-якої зміни файлу',
+        'якщо вибрати інший, Ting запитає знову', 'такий самий ID, Ting бере файл YAML', 'окремий допоміжний процес ting-micro', '5 секунд на весь процес', '64 МіБ', '1 МіБ', 'Незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису',
+        'синтаксис JavaScript, але нічого не запускає', 'ting-micro run скрипти відхиляє', 'Віджет використовувати скрипт не може']],
+      'apps/ting/privacy': ['Незабаром: мікрозастосунки на JavaScript', [
+        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0', 'схвалите весь файл', 'після будь-якої зміни файлу', 'після зміни сервісу перекладу', 'належать Ting, а не скрипту',
+        'окремий допоміжний процес ting-micro', '5 секунд процесорного часу', '64 МіБ пам’яті для JavaScript (купа)', 'стек 1 МіБ', 'незалежний тайм-аут', 'не пісочниця', 'з правами вашого облікового запису']],
+    },
+  };
+  for (const locale of locales) {
+    for (const [route, [title, texts]] of Object.entries(facts[locale])) {
+      // Each part starts with its heading; tags go away, so `code` in a sentence does not split it.
+      const [, ...sections] = (await html(pathFor(locale, route))).split('<h2>');
+      const own = sections.filter(section => section.startsWith(`${title}</h2>`));
+      assert.equal(own.length, 1, `${locale}: one section "${title}" on ${route}`);
+      const text = own[0].replace(/<[^>]+>/g, '');
+      for (const fact of texts) assert.ok(text.includes(fact), `${locale}: "${title}" on ${route} is missing "${fact}"`);
+      for (const section of sections.filter(section => /^Ting \d/.test(section))) {
+        assert.doesNotMatch(section, /JavaScript|ting\.app\/1/, `${locale}: a released version on ${route} must not announce JavaScript micro-apps`);
+      }
+    }
+  }
+});
+
 test('Ting 0.14.0 announcement has its facts on the app and support pages', async () => {
   if (!installable('ting')) return;
   const facts = {

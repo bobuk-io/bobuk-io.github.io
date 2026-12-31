@@ -7,7 +7,23 @@ import type { Locale } from '../../i18n';
 const format = 'https://github.com/bobuk-io/ting/blob/v0.7.16/docs/micro-apps/FORMAT.md';
 const configuring = 'https://github.com/bobuk-io/ting/blob/v0.7.6/docs/CONFIGURING.md';
 
+// Not released yet: the JavaScript section is about the version after 0.14.0. Its facts and its example come from JAVASCRIPT.md.
+const javascript = 'https://github.com/bobuk-io/ting/blob/main/docs/micro-apps/JAVASCRIPT.md';
+
 const code = {
+  script: `/*---
+format: ting.app/1
+name: Translate Clipboard
+icon: globe
+description: Translate the clipboard into German.
+permissions: [clipboard.read, clipboard.write, lingva:translate]
+---*/
+
+async function run(ting) {
+    const text = await ting.clipboard.read()
+    await ting.clipboard.write(await ting.lingva.translate({ text, to: "de" }))
+}`,
+  scriptCheck: '/Applications/Ting.app/Contents/MacOS/ting-micro check translate-clipboard.js',
   lowkeyPDF: `format: ting.microapp/2
 description: Save a demo page as PDF.
 input: none
@@ -358,6 +374,38 @@ const guides: Record<Locale, Guide> = {
         '`check-config` checks `config.json`: JSON errors, keys used twice, bad URLs and micro-app ids that do not load. A micro-app binding looks like this:',
         { code: code.binding },
       ] },
+      { id: 'javascript', title: 'Coming next: JavaScript micro-apps', blocks: [
+        'Not released yet: this section is about the next version of Ting, after 0.14.0. The released version does not run `.js` files.',
+        'A micro-app can then be one JavaScript file in `~/.config/ting/micro/`, next to the YAML files. Use it for loops, conditions and error handling. For a command, an HTTP request or a short pipeline stay with YAML: a script cannot start programs or reach the network. This is `translate-clipboard.js`; the file name is the ID and must be kebab-case:',
+        { code: code.script },
+        'The lines between `/*---` and `---*/` are YAML, and Ting reads them without running the file. `format`, `name`, `description` and `permissions` are required; write `permissions: []` when the script needs none. Ting then calls the function `run`. There is no `import`, `fetch` or timer.',
+        'Permissions and services belong to Ting. The script only asks, and Ting does the work after it checks the call against the permissions of the approved file. A call without its permission fails. Questions (`ting.ask`, `ting.choose`) and the result (`ting.show`) need no permission.',
+        { table: [
+          ['Permission', 'What Ting does for the script'],
+          ['`clipboard.read`', 'Reads the text of the clipboard.'],
+          ['`clipboard.write`', 'Replaces the clipboard.'],
+          ['`notify`', 'Shows a notification.'],
+          ['`lingva:translate`', 'Translates text with the engine of Settings › Lingva, which must be on.'],
+          ['`lingva:languages`', 'Lists the languages of Lingva.'],
+        ] },
+        { list: [
+          'Approval covers the whole file. Ting shows it with its permissions before the first run, and again after any change of the file. A script that translates is approved for the current translation engine: another engine asks again.',
+          'When a `.yaml` file has the same ID, Ting uses the YAML file and ignores the script, also while the YAML file has errors. Settings › Micro-apps names the ignored script.',
+        ] },
+        'Each run gets a separate helper process, `ting-micro`, with its own JavaScript engine. It ends with the run, also when you press Esc or Ting quits. Its limits:',
+        { table: [
+          ['Limit', 'Value'],
+          ['CPU time', '5 seconds in all for the process. Waiting for Ting takes none.'],
+          ['JavaScript heap', '64 MiB for values and code. The process itself needs some more.'],
+          ['Stack', '1 MiB'],
+          ['`timeout`', 'An independent timeout for the whole run, 60 seconds by default. The time while a question is open does not count.'],
+        ] },
+        'The helper is not a sandbox. It runs with your user permissions, so a flaw in the JavaScript engine could give hostile code the rights of your account. Approve only scripts you trust.',
+        'Check a script in the terminal:',
+        { code: code.scriptCheck },
+        '`check` reads the metadata and the JavaScript syntax and runs nothing, so it does not find a wrong name or a missing permission. `ting-micro run` refuses scripts: they run only in Ting. A widget cannot use a script, and libraries stay YAML.',
+        `All calls and limits are in JAVASCRIPT.md (${javascript}).`,
+      ] },
       { id: 'safety', title: 'Safety', blocks: [
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
@@ -570,6 +618,38 @@ const guides: Record<Locale, Guide> = {
         '`check-config` проверяет `config.json`: ошибки JSON, повторные клавиши, плохие URL и id микро-приложений, которые не загружаются. Привязка микро-приложения выглядит так:',
         { code: code.binding },
       ] },
+      { id: 'javascript', title: 'Скоро: микро-приложения на JavaScript', blocks: [
+        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.14.0. Выпущенная версия файлы `.js` не запускает.',
+        'Микро-приложением сможет быть и один файл JavaScript в `~/.config/ting/micro/`, рядом с файлами YAML. Он нужен для циклов, условий и обработки ошибок. Для команды, HTTP-запроса или короткой цепочки шагов оставайтесь с YAML: скрипт не может запускать программы и выходить в сеть. Вот `translate-clipboard.js`; имя файла — это ID, оно пишется в kebab-case:',
+        { code: code.script },
+        'Строки между `/*---` и `---*/` — это YAML, Ting читает их, не запуская файл. Обязательны `format`, `name`, `description` и `permissions`; если разрешения не нужны, напишите `permissions: []`. Затем Ting вызывает функцию `run`. `import`, `fetch` и таймеров нет.',
+        'Разрешения и сервисы принадлежат Ting. Скрипт только просит, а Ting сверяет вызов с разрешениями одобренного файла и делает работу сам. Вызов без разрешения завершается ошибкой. Для вопросов (`ting.ask`, `ting.choose`) и результата (`ting.show`) разрешения не нужны.',
+        { table: [
+          ['Разрешение', 'Что Ting делает для скрипта'],
+          ['`clipboard.read`', 'Читает текст из буфера обмена.'],
+          ['`clipboard.write`', 'Заменяет содержимое буфера обмена.'],
+          ['`notify`', 'Показывает уведомление.'],
+          ['`lingva:translate`', 'Переводит текст через сервис из Settings › Lingva; Lingva должна быть включена.'],
+          ['`lingva:languages`', 'Выдаёт список языков Lingva.'],
+        ] },
+        { list: [
+          'Одобряется весь файл. Ting показывает его вместе с разрешениями перед первым запуском и снова — после любого изменения файла. Скрипт, который переводит, одобряется для текущего сервиса перевода: если выбрать другой, Ting спросит снова.',
+          'Если у файла `.yaml` такой же ID, Ting берёт файл YAML и пропускает скрипт, даже когда в файле YAML есть ошибки. Пропущенный скрипт назван в Settings › Micro-apps.',
+        ] },
+        'Каждый запуск получает отдельный вспомогательный процесс `ting-micro` со своим движком JavaScript. Процесс завершается вместе с запуском, в том числе когда вы нажимаете Esc или закрываете Ting. Его пределы:',
+        { table: [
+          ['Предел', 'Значение'],
+          ['Процессорное время', '5 секунд на весь процесс. Ожидание ответа Ting не считается.'],
+          ['Куча JavaScript', '64 МиБ для значений и кода. Самому процессу нужно немного больше.'],
+          ['Стек', '1 МиБ'],
+          ['`timeout`', 'Независимый тайм-аут всего запуска, по умолчанию 60 секунд. Время, пока открыт вопрос, не считается.'],
+        ] },
+        'Вспомогательный процесс — не песочница. Он работает с правами вашей учётной записи, поэтому ошибка в движке JavaScript может дать враждебному коду все ваши права. Одобряйте только скрипты, которым доверяете.',
+        'Проверьте скрипт в терминале:',
+        { code: code.scriptCheck },
+        '`check` читает метаданные и проверяет синтаксис JavaScript, но ничего не запускает, поэтому неверное имя или недостающее разрешение не найдёт. `ting-micro run` скрипты отклоняет: они работают только в Ting. Виджет использовать скрипт не может, а библиотеки остаются в YAML.',
+        `Все вызовы и пределы описаны в JAVASCRIPT.md (${javascript}).`,
+      ] },
       { id: 'safety', title: 'Безопасность', blocks: [
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
@@ -781,6 +861,38 @@ const guides: Record<Locale, Guide> = {
         { code: code.cli },
         '`check-config` перевіряє `config.json`: помилки JSON, повторні клавіші, погані URL та id мікрозастосунків, які не завантажуються. Прив’язка мікрозастосунку виглядає так:',
         { code: code.binding },
+      ] },
+      { id: 'javascript', title: 'Незабаром: мікрозастосунки на JavaScript', blocks: [
+        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.14.0. Випущена версія файли `.js` не запускає.',
+        'Мікрозастосунком зможе бути й один файл JavaScript у `~/.config/ting/micro/`, поруч із файлами YAML. Він потрібен для циклів, умов і обробки помилок. Для команди, HTTP-запиту чи короткого ланцюжка кроків залишайтеся з YAML: скрипт не може запускати програми й виходити в мережу. Ось `translate-clipboard.js`; ім’я файлу — це ID, воно пишеться в kebab-case:',
+        { code: code.script },
+        'Рядки між `/*---` і `---*/` — це YAML, Ting читає їх, не запускаючи файл. Обов’язкові `format`, `name`, `description` і `permissions`; якщо дозволи не потрібні, напишіть `permissions: []`. Потім Ting викликає функцію `run`. `import`, `fetch` і таймерів немає.',
+        'Дозволи й сервіси належать Ting. Скрипт лише просить, а Ting звіряє виклик із дозволами схваленого файлу й робить роботу сам. Виклик без дозволу завершується помилкою. Для запитань (`ting.ask`, `ting.choose`) і результату (`ting.show`) дозволи не потрібні.',
+        { table: [
+          ['Дозвіл', 'Що Ting робить для скрипту'],
+          ['`clipboard.read`', 'Читає текст із буфера обміну.'],
+          ['`clipboard.write`', 'Замінює вміст буфера обміну.'],
+          ['`notify`', 'Показує сповіщення.'],
+          ['`lingva:translate`', 'Перекладає текст через сервіс із Settings › Lingva; Lingva має бути ввімкнена.'],
+          ['`lingva:languages`', 'Видає список мов Lingva.'],
+        ] },
+        { list: [
+          'Схвалюється весь файл. Ting показує його разом із дозволами перед першим запуском і знову — після будь-якої зміни файлу. Скрипт, який перекладає, схвалюється для поточного сервісу перекладу: якщо вибрати інший, Ting запитає знову.',
+          'Якщо файл `.yaml` має такий самий ID, Ting бере файл YAML і пропускає скрипт, навіть коли у файлі YAML є помилки. Пропущений скрипт названо в Settings › Micro-apps.',
+        ] },
+        'Кожен запуск отримує окремий допоміжний процес `ting-micro` із власним рушієм JavaScript. Процес завершується разом із запуском, зокрема коли ви натискаєте Esc або закриваєте Ting. Його межі:',
+        { table: [
+          ['Межа', 'Значення'],
+          ['Процесорний час', '5 секунд на весь процес. Очікування відповіді Ting не враховується.'],
+          ['Купа JavaScript', '64 МіБ для значень і коду. Самому процесу потрібно трохи більше.'],
+          ['Стек', '1 МіБ'],
+          ['`timeout`', 'Незалежний тайм-аут усього запуску, за замовчуванням 60 секунд. Час, поки відкрите запитання, не враховується.'],
+        ] },
+        'Допоміжний процес — не пісочниця. Він працює з правами вашого облікового запису, тому помилка в рушії JavaScript може дати ворожому коду всі ваші права. Схвалюйте лише скрипти, яким довіряєте.',
+        'Перевірте скрипт у терміналі:',
+        { code: code.scriptCheck },
+        '`check` читає метадані й перевіряє синтаксис JavaScript, але нічого не запускає, тому хибного імені чи відсутнього дозволу не знайде. `ting-micro run` скрипти відхиляє: вони працюють лише в Ting. Віджет використовувати скрипт не може, а бібліотеки залишаються в YAML.',
+        `Усі виклики й межі описано в JAVASCRIPT.md (${javascript}).`,
       ] },
       { id: 'safety', title: 'Безпека', blocks: [
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
