@@ -877,6 +877,54 @@ test('Ting JavaScript micro-apps need 0.15.0 or newer in every locale', async ()
   }
 });
 
+// Not released yet: announced for after 0.15.0. Facts come from README.md, docs/CONFIGURING.md and docs/releases/unreleased.md of Ting.
+// This test must never pass without looking at the pages, so it has no early return.
+test('Ting upcoming My Schedule placement and Restore in every locale', async () => {
+  assert.ok(installable('ting'), 'Ting must be installable: its pages hold the facts of this test');
+  const names = ['My Schedule', 'Settings › Windows', 'Restore', 'Next Display'];
+  const facts = {
+    en: {
+      'apps/ting': ['Coming next: move My Schedule and bring it back with Restore', [
+        'Not released yet: this comes in the next version of Ting, after 0.15.0', 'Drag the header of My Schedule to move the panel', 'a double-click on the header will bring it back to its own position and keep its size',
+        'will act on it instead of the window behind it, without Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
+        'If you drag or resize the panel or double-click its header, Restore starts afresh', 'on the current display, the one under the pointer; it will not remember a display chosen with Next Display']],
+      'apps/ting/support': ['Coming next: move and restore My Schedule', [
+        'Not released yet: this section is about the next version of Ting, after 0.15.0', 'drag the header to move the panel', 'A double-click on the header will reset the position only',
+        'will move or resize the panel, not the window behind it. This will not need Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
+        'the next window command will start a new Restore sequence', 'on the current display, the one under the pointer', 'Ting will not remember that display']],
+    },
+    ru: {
+      'apps/ting': ['Скоро: перемещение My Schedule и возврат через Restore', [
+        'Ещё не выпущено: это появится в следующей версии Ting, после 0.15.0', 'можно будет перетащить за заголовок', 'двойной щелчок по заголовку вернёт её на обычное место и сохранит размер',
+        'будут управлять ею, а не окном позади, и без универсального доступа', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
+        'Если перетащить панель, изменить её размер или дважды щёлкнуть по заголовку, отсчёт для Restore начнётся заново', 'на текущем дисплее, то есть там, где указатель: дисплей, выбранный через Next Display, не запомнится']],
+      'apps/ting/support': ['Скоро: перемещение My Schedule и Restore', [
+        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.15.0', 'перетащите панель за заголовок', 'Двойной щелчок по заголовку сбросит только положение',
+        'а окно позади не тронет. Универсальный доступ для этого не понадобится', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
+        'следующая команда окна начнёт новый отсчёт для Restore', 'на текущем дисплее, то есть там, где указатель', 'Ting этот дисплей не запомнит']],
+    },
+    uk: {
+      'apps/ting': ['Незабаром: переміщення My Schedule і повернення через Restore', [
+        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.15.0', 'можна буде перетягнути за заголовок', 'подвійне клацання на заголовку поверне її на звичайне місце й збереже розмір',
+        'керуватимуть нею, а не вікном позаду, і без дозволу на доступність', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
+        'Якщо перетягнути панель, змінити її розмір або двічі клацнути на заголовку, відлік для Restore почнеться заново', 'на поточному дисплеї, тобто там, де вказівник: дисплей, вибраний через Next Display, не запам’ятається']],
+      'apps/ting/support': ['Незабаром: переміщення My Schedule і Restore', [
+        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.15.0', 'перетягніть панель за заголовок', 'Подвійне клацання на заголовку скине лише положення',
+        'а вікна позаду не зачепить. Дозвіл на доступність для цього не знадобиться', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
+        'наступна команда вікна почне новий відлік для Restore', 'на поточному дисплеї, тобто там, де вказівник', 'Ting цей дисплей не запам’ятає']],
+    },
+  };
+  for (const locale of locales) {
+    for (const [route, [title, texts]] of Object.entries(facts[locale])) {
+      // Only the new section counts: it ends where the next heading starts.
+      const [, ...sections] = (await html(pathFor(locale, route))).split('<h2>');
+      const own = sections.filter(section => section.startsWith(`${title}</h2>`));
+      assert.equal(own.length, 1, `${locale}: one section "${title}" on ${route}`);
+      for (const text of [...names, ...texts]) assert.ok(own[0].includes(text), `${locale}: "${title}" on ${route} is missing "${text}"`);
+    }
+  }
+});
+
 test('Ting 0.15.0 announcement has its facts on the app and support pages', async () => {
   if (!installable('ting')) return;
   const facts = {

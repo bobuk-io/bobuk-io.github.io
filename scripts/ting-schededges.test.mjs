@@ -11,6 +11,13 @@ import { feedAnnouncement } from './feed-announcement.mjs';
 // The test reads the built pages in dist/, the copy in src/data/ and the release snapshot.
 // `latest` is the release that changed My Schedule; `announced` is the newest release on the pages.
 const latest = '0.13.0', previous = '0.12.0', announced = '0.15.0';
+// The start of an entry about the version after `announced`. A new release raises `announced`, and an old label then fails.
+const after = announced.replaceAll('.', '\\.');
+const later = {
+  en: new RegExp(`^ *\\{ title: 'Coming next: [^']+', (?:text: |paragraphs: \\[)'Not released yet: [^.]+ the next version of Ting, after ${after}\\. `),
+  ru: new RegExp(`^ *\\{ title: 'Скоро: [^']+', (?:text: |paragraphs: \\[)'Ещё не выпущено: [^.]+ следующей версии Ting, после ${after}\\. `),
+  uk: new RegExp(`^ *\\{ title: 'Незабаром: [^']+', (?:text: |paragraphs: \\[)'Ще не випущено: [^.]+ наступн(?:ій версії|у версію) Ting, після ${after}\\. `),
+};
 const dist = new URL('../dist/', import.meta.url);
 const locales = ['en', 'ru', 'uk'];
 const app = 'apps/ting', support = 'apps/ting/support', guide = 'apps/ting/micro-apps';
@@ -287,7 +294,8 @@ for (const locale of locales) {
       const start = source.indexOf(`\n  ${locale}: {`), end = source.indexOf('\n  },', start);
       assert.ok(start > 0 && end > start, `${file}: no ${locale} copy`);
       // One entry a line: only those about My Schedule or launcha.
-      const lines = source.slice(start, end).split('\n').filter(line => /My Schedule|launcha|Day (?:and|и|і) Week/.test(line));
+      // An entry that opens as news for after the newest release is about later changes, not about the current version.
+      const lines = source.slice(start, end).split('\n').filter(line => /My Schedule|launcha|Day (?:and|и|і) Week/.test(line) && !later[locale].test(line));
       assert.ok(lines.length > 0, `${file}: no ${locale} text about My Schedule`);
       for (const [index, line] of lines.entries()) texts[`src/data/${file} ${locale} ${index}`] = line;
     }
