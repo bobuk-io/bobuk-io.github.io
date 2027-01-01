@@ -60,7 +60,8 @@ test('Ahti documents what it knows, Homebrew, the Trash and its three languages 
   for (const locale of locales) {
     const app = await html(pathFor(locale, 'apps/ahti'));
     for (const text of [...brew,
-      'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', languages[locale], `/images/shots/ahti/map-${locale}.webp`]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
+      'node_modules', 'DerivedData', 'Claude Code', 'Codex', 'git', 'simctl', languages[locale],
+      ...['map', 'applications', 'processes', 'duplicates', 'agents', 'settings'].map(name => `/images/shots/ahti/${name}-${locale}.webp`)]) assert.ok(app.includes(text), `${locale}: missing ${text}`);
     const support = await html(pathFor(locale, 'apps/ahti/support'));
     for (const text of ['brew uninstall --cask bobuk-io/tap/ahti', '--zap', 'SECURITY.md']) assert.ok(support.includes(text), `${locale}: support missing ${text}`);
     const privacy = await html(pathFor(locale, 'apps/ahti/privacy'));
