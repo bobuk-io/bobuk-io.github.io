@@ -877,41 +877,41 @@ test('Ting JavaScript micro-apps need 0.15.0 or newer in every locale', async ()
   }
 });
 
-// Not released yet: announced for after 0.15.0. Facts come from README.md, docs/CONFIGURING.md and docs/releases/unreleased.md of Ting.
+// Facts come from README.md, docs/CONFIGURING.md and docs/releases/v0.16.0.md of Ting.
 // This test must never pass without looking at the pages, so it has no early return.
-test('Ting upcoming My Schedule placement and Restore in every locale', async () => {
+test('Ting My Schedule placement and Restore need 0.16.0 or newer in every locale', async () => {
   assert.ok(installable('ting'), 'Ting must be installable: its pages hold the facts of this test');
   const names = ['My Schedule', 'Settings › Windows', 'Restore', 'Next Display'];
   const facts = {
     en: {
-      'apps/ting': ['Coming next: move My Schedule and bring it back with Restore', [
-        'Not released yet: this comes in the next version of Ting, after 0.15.0', 'Drag the header of My Schedule to move the panel', 'a double-click on the header will bring it back to its own position and keep its size',
-        'will act on it instead of the window behind it, without Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
-        'If you drag or resize the panel or double-click its header, Restore starts afresh', 'on the current display, the one under the pointer; it will not remember a display chosen with Next Display']],
-      'apps/ting/support': ['Coming next: move and restore My Schedule', [
-        'Not released yet: this section is about the next version of Ting, after 0.15.0', 'drag the header to move the panel', 'A double-click on the header will reset the position only',
-        'will move or resize the panel, not the window behind it. This will not need Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
-        'the next window command will start a new Restore sequence', 'on the current display, the one under the pointer', 'Ting will not remember that display']],
+      'apps/ting': ['Move My Schedule and bring it back with Restore', [
+        'This needs Ting 0.16.0 or newer.', 'Drag the header of My Schedule to move the panel', 'a double-click on the header brings it back to its own position and keeps its size',
+        'act on it instead of the window behind it, without Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
+        'If you drag or resize the panel or double-click its header, Restore starts afresh', 'on the current display, the one under the pointer; it does not remember a display chosen with Next Display']],
+      'apps/ting/support': ['My Schedule: move and restore', [
+        'This needs Ting 0.16.0 or newer.', 'drag the header to move the panel', 'A double-click on the header resets the position only',
+        'moves or resizes the panel, not the window behind it. This does not need Accessibility permission', 'the size and position from before the first window command, also after you close the panel or restart Ting',
+        'the next window command starts a new Restore sequence', 'on the current display, the one under the pointer', 'Ting does not remember that display']],
     },
     ru: {
-      'apps/ting': ['Скоро: перемещение My Schedule и возврат через Restore', [
-        'Ещё не выпущено: это появится в следующей версии Ting, после 0.15.0', 'можно будет перетащить за заголовок', 'двойной щелчок по заголовку вернёт её на обычное место и сохранит размер',
-        'будут управлять ею, а не окном позади, и без универсального доступа', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
-        'Если перетащить панель, изменить её размер или дважды щёлкнуть по заголовку, отсчёт для Restore начнётся заново', 'на текущем дисплее, то есть там, где указатель: дисплей, выбранный через Next Display, не запомнится']],
-      'apps/ting/support': ['Скоро: перемещение My Schedule и Restore', [
-        'Ещё не выпущено: этот раздел — о следующей версии Ting, после 0.15.0', 'перетащите панель за заголовок', 'Двойной щелчок по заголовку сбросит только положение',
-        'а окно позади не тронет. Универсальный доступ для этого не понадобится', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
-        'следующая команда окна начнёт новый отсчёт для Restore', 'на текущем дисплее, то есть там, где указатель', 'Ting этот дисплей не запомнит']],
+      'apps/ting': ['Перемещение My Schedule и возврат через Restore', [
+        'Нужен Ting 0.16.0 или новее.', 'можно перетащить за заголовок', 'двойной щелчок по заголовку возвращает её на обычное место и сохраняет размер',
+        'управляют ею, а не окном позади, и без универсального доступа', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
+        'Если перетащить панель, изменить её размер или дважды щёлкнуть по заголовку, отсчёт для Restore начинается заново', 'на текущем дисплее, то есть там, где указатель: дисплей, выбранный через Next Display, не запоминается']],
+      'apps/ting/support': ['My Schedule: перемещение и Restore', [
+        'Нужен Ting 0.16.0 или новее.', 'перетащите панель за заголовок', 'Двойной щелчок по заголовку сбрасывает только положение',
+        'а окно позади не трогает. Универсальный доступ для этого не нужен', 'размер и положение, которые были до первой команды окна, даже если закрыть панель или перезапустить Ting',
+        'следующая команда окна начинает новый отсчёт для Restore', 'на текущем дисплее, то есть там, где указатель', 'Ting этот дисплей не запоминает']],
     },
     uk: {
-      'apps/ting': ['Незабаром: переміщення My Schedule і повернення через Restore', [
-        'Ще не випущено: це з’явиться в наступній версії Ting, після 0.15.0', 'можна буде перетягнути за заголовок', 'подвійне клацання на заголовку поверне її на звичайне місце й збереже розмір',
-        'керуватимуть нею, а не вікном позаду, і без дозволу на доступність', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
-        'Якщо перетягнути панель, змінити її розмір або двічі клацнути на заголовку, відлік для Restore почнеться заново', 'на поточному дисплеї, тобто там, де вказівник: дисплей, вибраний через Next Display, не запам’ятається']],
-      'apps/ting/support': ['Незабаром: переміщення My Schedule і Restore', [
-        'Ще не випущено: цей розділ — про наступну версію Ting, після 0.15.0', 'перетягніть панель за заголовок', 'Подвійне клацання на заголовку скине лише положення',
-        'а вікна позаду не зачепить. Дозвіл на доступність для цього не знадобиться', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
-        'наступна команда вікна почне новий відлік для Restore', 'на поточному дисплеї, тобто там, де вказівник', 'Ting цей дисплей не запам’ятає']],
+      'apps/ting': ['Переміщення My Schedule і повернення через Restore', [
+        'Потрібен Ting 0.16.0 або новіший.', 'можна перетягнути за заголовок', 'подвійне клацання на заголовку повертає її на звичайне місце й зберігає розмір',
+        'керують нею, а не вікном позаду, і без дозволу на доступність', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
+        'Якщо перетягнути панель, змінити її розмір або двічі клацнути на заголовку, відлік для Restore починається заново', 'на поточному дисплеї, тобто там, де вказівник: дисплей, вибраний через Next Display, не запам’ятовується']],
+      'apps/ting/support': ['My Schedule: переміщення і Restore', [
+        'Потрібен Ting 0.16.0 або новіший.', 'перетягніть панель за заголовок', 'Подвійне клацання на заголовку скидає лише положення',
+        'а вікна позаду не зачіпає. Дозвіл на доступність для цього не потрібен', 'розмір і положення, які були до першої команди вікна, навіть якщо закрити панель або перезапустити Ting',
+        'наступна команда вікна починає новий відлік для Restore', 'на поточному дисплеї, тобто там, де вказівник', 'Ting цей дисплей не запам’ятовує']],
     },
   };
   for (const locale of locales) {
@@ -920,7 +920,32 @@ test('Ting upcoming My Schedule placement and Restore in every locale', async ()
       const [, ...sections] = (await html(pathFor(locale, route))).split('<h2>');
       const own = sections.filter(section => section.startsWith(`${title}</h2>`));
       assert.equal(own.length, 1, `${locale}: one section "${title}" on ${route}`);
+      assert.doesNotMatch(own[0], notReleased, `${locale}: "${title}" on ${route} calls a released feature upcoming`);
       for (const text of [...names, ...texts]) assert.ok(own[0].includes(text), `${locale}: "${title}" on ${route} is missing "${text}"`);
+    }
+  }
+});
+
+test('Ting 0.16.0 announcement has its facts on the app and support pages', async () => {
+  assert.ok(installable('ting'), 'Ting must be installable: its pages hold the facts of this test');
+  const facts = {
+    'apps/ting': {
+      en: ['by its header', 'also after a restart', 'Maximize', 'Restore', 'launcha', 'straight columns', 'Pavel Alay'],
+      ru: ['за заголовок', 'в том числе после перезапуска', 'Maximize', 'Restore', 'launcha', 'ровными столбцами', 'Pavel Alay'],
+      uk: ['за заголовок', 'також після перезапуску', 'Maximize', 'Restore', 'launcha', 'рівними стовпцями', 'Pavel Alay'],
+    },
+    'apps/ting/support': {
+      en: ['Settings › Windows', 'no longer center a panel you moved', 'the same icon column at any text size', 'Settings are compatible with 0.15.0'],
+      ru: ['Settings › Windows', 'больше не возвращают перемещённую панель в центр', 'столбец значков во всех строках одинаковый', 'Настройки совместимы с 0.15.0'],
+      uk: ['Settings › Windows', 'більше не повертають переміщену панель у центр', 'стовпець значків у всіх рядках однаковий', 'Налаштування сумісні з 0.15.0'],
+    },
+  };
+  for (const locale of locales) {
+    for (const [route, texts] of Object.entries(facts)) {
+      const [, section] = (await html(pathFor(locale, route))).split('<h2>Ting 0.16.0:');
+      assert.ok(section?.includes('<h2>Ting 0.15.0:'), `${locale}: Ting 0.16.0 must come before Ting 0.15.0 on ${route}`);
+      const own = section.split('<h2')[0];
+      for (const text of texts[locale]) assert.ok(own.includes(text), `${locale}: Ting 0.16.0 on ${route}: ${text}`);
     }
   }
 });
@@ -2187,7 +2212,7 @@ test('Ting calculation source privacy in every locale', async () => {
   }
 });
 
-// My Schedule in the released Ting 0.15.0. Facts come from its README and docs/releases/v0.13.0.md of
+// My Schedule in the released Ting 0.16.0. Facts come from its README and docs/releases/v0.13.0.md of
 // bobuk-io/ting; what changed since 0.12.0 is in ting-schededges.test.mjs. A block whose heading names a version («Ting 0.10.0: …»)
 // is history: its text never counts here, neither for a required fact nor as an old instruction.
 const plainText = markup => markup.replace(/<[^>]*>/g, ' ').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
@@ -2203,30 +2228,30 @@ const allButtons = /Back, (?:Today, )?Forward, (?:Today, )?Titles (?:and|и|і) 
 const scheduleFacts = {
   en: {
     'apps/ting': {
-      'Which views and keys does My Schedule have?': ['In 0.15.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
-      'Can I hide event titles in My Schedule?': ['In 0.15.0', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
+      'Which views and keys does My Schedule have?': ['In 0.16.0', 'S is Schedule, a list of days', 'D is Day, an hour grid', 'T goes to today, ⌘← and ⌘→ go back and forward, and ⌘R refreshes', 'these keys and H replace', allButtons, 'a double-click opens it in Calendar', 'Return joins', 'In Month and Year, arrows or a click pick a date', 'Year does not mark days with events'],
+      'Can I hide event titles in My Schedule?': ['In 0.16.0', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'nothing is hidden in selecta, Calendar or meeting apps'],
     },
-    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.15.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: views, keys and hidden titles': ['This section describes 0.16.0', 'Schedule (S) is a list of days', 'Day (D) is an hour grid of one to five days', allButtons, 'buttons are gone', '⌘← for Back, T for Today, ⌘→ for Forward, H for Titles and ⌘R for Refresh', 'Dates in Month and Year: ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date', 'four weeks in Month and by a year in Year', 'Space shows the events of that date', 'Year does not mark days with events', '⌘O or a double-click opens the event in Calendar', 'also after a restart, until you press H again', 'a crossed-out eye beside the title', 'Return still joins the meeting of the selected event while titles are hidden', 'the message names neither the event nor the meeting service', 'It hides nothing in selecta', 'nothing in Calendar or meeting apps', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['after 0.11.0', 'it never creates, changes or deletes events', 'Only then does Ting load the people invited, with their replies, and the notes of that one event', 'clears them from memory when you close the details or the panel, or hide titles', 'no event contents on disk', 'only as My Schedule shows them', 'Ting still reads the events, and nothing changes in Calendar, meeting apps or selecta'] },
-    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.15.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
+    'apps/ting/micro-apps': { 'Built into Ting: My Schedule': ['This section is about 0.16.0', 'Schedule S A list of days', 'Day D An hour grid of one to five days that scrolls', 'Year Y All 12 months, without marks on days with events', /These keys and H replace the Back, Today, Forward, Titles and Refresh buttons/, /In Month and Year, ← and → move the date by a day, ↑ and ↓ by a week, and a click picks a date/, 'A double-click opens the event in Calendar', 'also after a restart, until you press H again', 'A crossed-out eye beside the title of every view', 'Return still joins the selected meeting', 'the message names neither the event nor the meeting service'] },
   },
   ru: {
     'apps/ting': {
-      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.15.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
-      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.15.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
+      'Какие виды и клавиши есть в My Schedule?': ['В версии 0.16.0', 'S — Schedule, список дней', 'D — Day, почасовая сетка', 'T переходит на сегодня, ⌘← и ⌘→ листают назад и вперёд, ⌘R обновляет', 'эти клавиши и H заменяют', allButtons, 'двойной щелчок открывает событие в Календаре', 'Return подключает к встрече', 'В Month и Year дату выбирают стрелками или щелчком', 'Year не отмечает дни с событиями'],
+      'Можно ли скрыть названия событий в My Schedule?': ['В версии 0.16.0', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'в selecta, Календаре и приложениях для встреч ничего не скрывается'],
     },
-    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.15.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: виды, клавиши и скрытые названия': ['Этот раздел описывает 0.16.0', 'Schedule (S) — бесконечный список дней', 'Day (D) — почасовая сетка на 1–5 дней', allButtons, 'больше нет', '⌘← вместо Back, T вместо Today, ⌘→ вместо Forward, H вместо Titles и ⌘R вместо Refresh', 'Даты в Month и Year: ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату', 'четыре недели в Month и по году в Year', 'Пробел показывает события этой даты', 'Year не отмечает дни с событиями', '⌘O или двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'перечёркнутый глаз рядом с заголовком', 'Return и при скрытых названиях подключает к встрече выбранного события', 'сообщение не называет ни событие, ни сервис встречи', 'Оно ничего не скрывает в selecta', 'а также в Календаре и приложениях для встреч', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['после 0.11.0', 'он никогда не создаёт, не меняет и не удаляет события', 'Только тогда Ting загружает для показа приглашённых с их ответами и заметки этого одного события', 'удаляет их из памяти, когда вы закрываете подробности или панель либо скрываете названия', 'Содержимое событий Ting на диске не хранит', 'только в самой панели My Schedule', 'Ting по-прежнему читает события, а в Календаре, приложениях для встреч и selecta, где есть своя настройка, ничего не меняется'] },
-    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.15.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
+    'apps/ting/micro-apps': { 'Встроено в Ting: My Schedule': ['Этот раздел — о версии 0.16.0', 'Schedule S Бесконечный список дней', 'Day D Почасовая сетка на 1–5 дней с прокруткой', 'Year Y Все 12 месяцев, без отметок на днях с событиями', /Эти клавиши и H заменяют кнопки Back, Today, Forward, Titles и Refresh/, /В Month и Year ← и → сдвигают дату на день, ↑ и ↓ — на неделю, щелчок выбирает дату/, 'Двойной щелчок открывает событие в Календаре', 'скрытыми и после перезапуска, пока вы снова не нажмёте H', 'в каждом виде говорит перечёркнутый глаз', 'Return по-прежнему подключает к выбранной встрече', 'сообщение не называет ни событие, ни сервис встречи'] },
   },
   uk: {
     'apps/ting': {
-      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.15.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
-      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.15.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
+      'Які вигляди та клавіші є в My Schedule?': ['У версії 0.16.0', 'S — Schedule, список днів', 'D — Day, погодинна сітка', 'T переходить на сьогодні, ⌘← і ⌘→ гортають назад і вперед, ⌘R оновлює', 'ці клавіші та H замінюють', allButtons, 'подвійне клацання відкриває подію в Календарі', 'Return під’єднує до зустрічі', 'У Month і Year дату вибирають стрілками або клацанням', 'Year не позначає дні з подіями'],
+      'Чи можна приховати назви подій у My Schedule?': ['У версії 0.16.0', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'в selecta, Календарі та застосунках для зустрічей нічого не приховується'],
     },
-    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.15.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
+    'apps/ting/support': { 'My Schedule: вигляди, клавіші та приховані назви': ['Цей розділ описує 0.16.0', 'Schedule (S) — нескінченний список днів', 'Day (D) — погодинна сітка на 1–5 днів', allButtons, 'більше немає', '⌘← замість Back, T замість Today, ⌘→ замість Forward, H замість Titles і ⌘R замість Refresh', 'Дати в Month і Year: ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату', 'чотири тижні в Month і по року в Year', 'Пробіл показує події цієї дати', 'Year не позначає дні з подіями', '⌘O або подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'перекреслене око поруч із заголовком', 'Return і з прихованими назвами під’єднує до зустрічі вибраної події', 'повідомлення не називає ні події, ні сервісу зустрічі', 'Воно нічого не приховує в selecta', 'а також у Календарі та застосунках для зустрічей', 'Not answered'] },
     'apps/ting/privacy': { 'My Schedule': ['після 0.11.0', 'він ніколи не створює, не змінює й не видаляє події', 'Лише тоді Ting завантажує для показу запрошених з їхніми відповідями та нотатки цієї однієї події', 'видаляє їх із пам’яті, коли ви закриваєте подробиці чи панель або приховуєте назви', 'Вміст подій Ting на диску не зберігає', 'лише в самій панелі My Schedule', 'Ting і далі читає події, а в Календарі, застосунках для зустрічей і selecta, де є власне налаштування, нічого не змінюється'] },
-    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.15.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
+    'apps/ting/micro-apps': { 'Вбудовано в Ting: My Schedule': ['Цей розділ — про версію 0.16.0', 'Schedule S Нескінченний список днів', 'Day D Погодинна сітка на 1–5 днів із прокручуванням', 'Year Y Усі 12 місяців, без позначок на днях із подіями', /Ці клавіші та H замінюють кнопки Back, Today, Forward, Titles і Refresh/, /У Month і Year ← і → зсувають дату на день, ↑ і ↓ — на тиждень, клацання вибирає дату/, 'Подвійне клацання відкриває подію в Календарі', 'прихованими й після перезапуску, доки ви знову не натиснете H', 'в кожному вигляді каже перекреслене око', 'Return і далі під’єднує до вибраної зустрічі', 'повідомлення не називає ні події, ні сервісу зустрічі'] },
   },
 };
 /** What Ting 0.7.26–0.11.0 did, in the words the site used for it. */
@@ -2237,7 +2262,7 @@ const oldSchedule = {
 };
 
 for (const locale of locales) for (const [route, sections] of Object.entries(scheduleFacts[locale])) {
-  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.15.0 and no older instruction`, async () => {
+  test(`${locale} ${route}: the current My Schedule text has the behavior of 0.16.0 and no older instruction`, async () => {
     const blocks = currentSchedule(await html(pathFor(locale, route)));
     let checked = 0;
     for (const [heading, facts] of Object.entries(sections)) {

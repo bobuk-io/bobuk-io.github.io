@@ -410,7 +410,7 @@ const guides: Record<Locale, Guide> = {
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
       { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
-        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.15.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.16.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
         { table: [
           ['View', 'Key', 'Shows'],
           ['Schedule', '`S`', 'A list of days without an end, with the free time between events in green. The first view.'],
@@ -426,6 +426,7 @@ const guides: Record<Locale, Guide> = {
           'In Month and Year, `←` and `→` move the date by a day, `↑` and `↓` by a week, and a click picks a date. `Space` or `Return` shows the events of that date; `S`, `D` or `W` opens it in another view. In the list of that date, `⌘↑` and `⌘↓` go to the first and the last event.',
           '`Space` on an event shows its details: the place, your reply, the people invited and the notes. `Return` joins the meeting.',
           'A double-click opens the event in Calendar, as `⌘O` does. In 0.12.0 it opened the details. Settings › My Schedule › Double-click on an event can make it join the meeting instead.',
+          'Drag the header to move the panel; a double-click on it brings the panel back to its own place. While the panel is open, a window hotkey from Settings › Windows moves it too, and Restore undoes that.',
           'Drag the line beside the right pane to make the pane wider or narrower; a double-click on the line brings its own width back. With no event selected, Day and Week list the selected day there.',
           'Press `H` in the panel to hide event titles: every event becomes a grey “Busy” with its time. Titles stay hidden, also after a restart, until you press `H` again. A crossed-out eye beside the title of every view says so, in a place always kept for it, so nothing moves. In 0.12.0 it was the line “Titles hidden · H to show”.',
           'While titles are hidden, `Return` still joins the selected meeting, but `⌘O` and a double-click set to Calendar do nothing, since Calendar would show the event. Messages are toasts, and the message names neither the event nor the meeting service.',
@@ -654,7 +655,7 @@ const guides: Record<Locale, Guide> = {
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
       { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.15.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.16.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
         { table: [
           ['Вид', 'Клавиша', 'Что показывает'],
           ['Schedule', '`S`', 'Бесконечный список дней и свободное время между событиями, зелёным. Открывается первым.'],
@@ -670,6 +671,7 @@ const guides: Record<Locale, Guide> = {
           'В Month и Year `←` и `→` сдвигают дату на день, `↑` и `↓` — на неделю, щелчок выбирает дату. Пробел или `Return` показывают события этой даты; `S`, `D` или `W` открывают её в другом виде. В списке этой даты `⌘↑` и `⌘↓` переходят к первому и последнему событию.',
           'Пробел на событии показывает подробности: место, ваш ответ, приглашённых и заметки. `Return` подключает к встрече.',
           'Двойной щелчок открывает событие в Календаре, как и `⌘O`. В 0.12.0 он открывал подробности. В Settings › My Schedule › Double-click on an event вместо этого можно выбрать подключение к встрече.',
+          'Панель можно перетащить за заголовок; двойной щелчок по нему возвращает её на обычное место. Пока панель открыта, её двигают и хоткеи окон из Settings › Windows, а Restore это отменяет.',
           'Потяните линию рядом с правой панелью, чтобы сделать панель шире или уже; двойной щелчок по линии возвращает обычную ширину. Если событие не выбрано, Day и Week показывают там список выбранного дня.',
           'Нажмите `H` в панели, чтобы скрыть названия событий: каждое станет серым блоком «Busy» со временем. Названия остаются скрытыми и после перезапуска, пока вы снова не нажмёте `H`. Об этом в каждом виде говорит перечёркнутый глаз рядом с заголовком; место для него занято всегда, поэтому ничего не сдвигается. В 0.12.0 это была строка «Titles hidden · H to show».',
           'При скрытых названиях `Return` по-прежнему подключает к выбранной встрече, а `⌘O` и двойной щелчок, настроенный на Календарь, ничего не делают: Календарь показал бы событие. Сообщения всплывают, и ни одно сообщение не называет ни событие, ни сервис встречи.',
@@ -898,7 +900,7 @@ const guides: Record<Locale, Guide> = {
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
       ] },
       { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.15.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.16.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
         { table: [
           ['Вигляд', 'Клавіша', 'Що показує'],
           ['Schedule', '`S`', 'Нескінченний список днів і вільний час між подіями, зеленим. Відкривається першим.'],
@@ -914,6 +916,7 @@ const guides: Record<Locale, Guide> = {
           'У Month і Year `←` і `→` зсувають дату на день, `↑` і `↓` — на тиждень, клацання вибирає дату. Пробіл або `Return` показують події цієї дати; `S`, `D` або `W` відкривають її в іншому вигляді. У списку цієї дати `⌘↑` і `⌘↓` переходять до першої та останньої події.',
           'Пробіл на події показує подробиці: місце, вашу відповідь, запрошених і нотатки. `Return` під’єднує до зустрічі.',
           'Подвійне клацання відкриває подію в Календарі, як і `⌘O`. У 0.12.0 воно відкривало подробиці. У Settings › My Schedule › Double-click on an event натомість можна вибрати під’єднання до зустрічі.',
+          'Панель можна перетягнути за заголовок; подвійне клацання на ньому повертає її на звичайне місце. Поки панель відкрита, її рухають і гарячі клавіші вікон із Settings › Windows, а Restore це скасовує.',
           'Потягніть лінію поруч із правою панеллю, щоб зробити панель ширшою або вужчою; подвійне клацання на лінії повертає звичайну ширину. Якщо подію не вибрано, Day і Week показують там список вибраного дня.',
           'Натисніть `H` у панелі, щоб приховати назви подій: кожна стане сірим блоком «Busy» із часом. Назви лишаються прихованими й після перезапуску, доки ви знову не натиснете `H`. Про це в кожному вигляді каже перекреслене око поруч із заголовком; місце для нього зайняте завжди, тому ніщо не зсувається. У 0.12.0 це був рядок «Titles hidden · H to show».',
           'З прихованими назвами `Return` і далі під’єднує до вибраної зустрічі, а `⌘O` і подвійне клацання, налаштоване на Календар, нічого не роблять: Календар показав би подію. Повідомлення спливають, і жодне повідомлення не називає ні події, ні сервісу зустрічі.',
