@@ -352,7 +352,17 @@ const guides: Record<Locale, Guide> = {
         { code: code.context },
         'And this one opens a new browser tab and searches there for the clipboard text:',
         { code: code.keys },
-        'macOS asks once to let Ting control Finder or the browser; without that, the micro-app does not start and the panel says what to allow. Without Accessibility, Ting opens a window that shows how to turn it on: drag the Ting icon from it into System Settings › Privacy & Security › Accessibility. Settings › Advanced shows whether Ting has it.',
+        'macOS asks once to let Ting control Finder or the browser; without that, the micro-app does not start and the panel says what to allow. Without Accessibility, Ting opens a window that shows how to turn it on: drag the Ting icon from it into System Settings › Privacy & Security › Accessibility. From macOS 27.3, add Ting in Privacy & Security › System & App Protection Override instead. Settings › Micro-apps shows whether Ting has Accessibility, not which apps it may reach.',
+      ] },
+      { id: 'chosen-apps', title: 'When Ting may reach only chosen apps', blocks: [
+        'From macOS 27.3, Choose Apps in System Settings › Privacy & Security › System & App Protection Override can limit Ting to the apps you choose. A micro-app that uses `keys`, `paste`, `to: [app]`, `selection` or `window` then needs the app you start it from on that list:',
+        { steps: [
+          'Click ⓘ next to Ting and add the destination app, for example your editor.',
+          'Choose At Any Time for it. With Ask First, macOS asks you first, and that first paste or key may be lost.',
+          'Run the micro-app again from that app. Restart Ting if the change has no effect.',
+        ] },
+        'Accessibility trust and global posting access are different things: macOS can trust Ting and still not let it send keys to every app. Not released yet, coming in the next version after 0.16.0: Ting will check both, show such access as Limited in Settings › Micro-apps and send `keys`, `paste`, `to: [app]` and its Command-C directly to the app you came from.',
+        'Ting cannot tell whether a key arrived and does not name a blocked app, so a finished run does not confirm that the text was pasted. A paste that does nothing or a clipboard that did not change does not prove that access is denied either.',
       ] },
       { id: 'libraries', title: 'Libraries', blocks: [
         'Steps that several micro-apps share live once in `~/.config/ting/micro/libs/NAME.yaml`, with `format: ting.microlib/1`. A library has no key and is not listed in launcha.',
@@ -597,7 +607,17 @@ const guides: Record<Locale, Guide> = {
         { code: code.context },
         'А это открывает новую вкладку браузера и ищет там текст из буфера обмена:',
         { code: code.keys },
-        'macOS один раз спросит, можно ли Ting управлять Finder или браузером; без этого микро-приложение не запускается, а панель говорит, что нужно разрешить. Без универсального доступа Ting открывает окно, которое показывает, как его включить: перетащите иконку Ting из окна в список универсального доступа в настройках конфиденциальности и безопасности. Есть ли доступ у Ting, видно в Settings › Advanced.',
+        'macOS один раз спросит, можно ли Ting управлять Finder или браузером; без этого микро-приложение не запускается, а панель говорит, что нужно разрешить. Без универсального доступа Ting открывает окно, которое показывает, как его включить: перетащите иконку Ting из окна в список универсального доступа в настройках конфиденциальности и безопасности. С macOS 27.3 вместо этого добавьте Ting в Privacy & Security › System & App Protection Override. Settings › Micro-apps показывает, есть ли у Ting универсальный доступ, но не к каким приложениям он может обращаться.',
+      ] },
+      { id: 'chosen-apps', title: 'Если Ting доступны только выбранные приложения', blocks: [
+        'С macOS 27.3 вариант Choose Apps в System Settings › Privacy & Security › System & App Protection Override (названия — как в английской macOS) ограничивает Ting выбранными приложениями. Тогда для микро-приложения с `keys`, `paste`, `to: [app]`, `selection` или `window` в этом списке должно быть приложение, из которого вы его запускаете:',
+        { steps: [
+          'Нажмите ⓘ рядом с Ting и добавьте приложение-получатель, например свой редактор.',
+          'Выберите для него At Any Time. С Ask First macOS сначала спросит вас, и эта первая вставка или клавиша может пропасть.',
+          'Запустите микро-приложение из этого приложения ещё раз. Если изменение не подействовало, перезапустите Ting.',
+        ] },
+        'Доверие универсального доступа и право отправлять клавиши глобально — разные вещи: macOS может доверять Ting и всё же не давать ему отправлять клавиши любому приложению. Ещё не выпущено, появится в следующей версии после 0.16.0: Ting будет проверять и то и другое, покажет такой доступ как Limited в Settings › Micro-apps и отправит `keys`, `paste`, `to: [app]` и свой Command-C прямо в приложение, из которого вы пришли.',
+        'Ting не знает, дошла ли клавиша, и не называет заблокированное приложение, поэтому завершённый запуск не подтверждает, что текст вставлен. Если вставка ничего не сделала или буфер обмена не изменился, это тоже не доказывает, что доступ запрещён.',
       ] },
       { id: 'libraries', title: 'Библиотеки', blocks: [
         'Шаги, общие для нескольких микро-приложений, хранятся один раз в `~/.config/ting/micro/libs/NAME.yaml` с `format: ting.microlib/1`. У библиотеки нет клавиши, и в launcha её нет.',
@@ -842,7 +862,17 @@ const guides: Record<Locale, Guide> = {
         { code: code.context },
         'А цей відкриває нову вкладку браузера й шукає там текст із буфера обміну:',
         { code: code.keys },
-        'macOS один раз запитає, чи можна Ting керувати Finder або браузером; без цього мікрозастосунок не запускається, а панель каже, що треба дозволити. Без доступності Ting відкриває вікно, яке показує, як її ввімкнути: перетягніть іконку Ting із вікна до списку доступності в налаштуваннях приватності й безпеки. Чи має Ting доступ, видно в Settings › Advanced.',
+        'macOS один раз запитає, чи можна Ting керувати Finder або браузером; без цього мікрозастосунок не запускається, а панель каже, що треба дозволити. Без доступності Ting відкриває вікно, яке показує, як її ввімкнути: перетягніть іконку Ting із вікна до списку доступності в налаштуваннях приватності й безпеки. З macOS 27.3 натомість додайте Ting у Privacy & Security › System & App Protection Override. Settings › Micro-apps показує, чи має Ting доступність, але не до яких застосунків він може звертатися.',
+      ] },
+      { id: 'chosen-apps', title: 'Якщо Ting доступні лише вибрані застосунки', blocks: [
+        'З macOS 27.3 варіант Choose Apps у System Settings › Privacy & Security › System & App Protection Override (назви — як в англійській macOS) обмежує Ting вибраними застосунками. Тоді для мікрозастосунку з `keys`, `paste`, `to: [app]`, `selection` або `window` у цьому списку має бути застосунок, з якого ви його запускаєте:',
+        { steps: [
+          'Натисніть ⓘ поруч із Ting і додайте застосунок-отримувач, наприклад свій редактор.',
+          'Виберіть для нього At Any Time. З Ask First macOS спершу запитає вас, і це перше вставлення або клавіша може зникнути.',
+          'Запустіть мікрозастосунок із цього застосунку ще раз. Якщо зміна не подіяла, перезапустіть Ting.',
+        ] },
+        'Довіра доступності й право надсилати клавіші глобально — різні речі: macOS може довіряти Ting і все ж не давати йому надсилати клавіші будь-якому застосунку. Ще не випущено, з’явиться в наступній версії після 0.16.0: Ting перевірятиме і те, і те, покаже такий доступ як Limited у Settings › Micro-apps і надішле `keys`, `paste`, `to: [app]` і свій Command-C прямо в застосунок, з якого ви прийшли.',
+        'Ting не знає, чи дійшла клавіша, і не називає заблокований застосунок, тому завершений запуск не підтверджує, що текст вставлено. Якщо вставлення нічого не зробило або буфер обміну не змінився, це теж не доводить, що доступ заборонено.',
       ] },
       { id: 'libraries', title: 'Бібліотеки', blocks: [
         'Кроки, спільні для кількох мікрозастосунків, зберігаються один раз у `~/.config/ting/micro/libs/NAME.yaml` з `format: ting.microlib/1`. Бібліотека не має клавіші, і в launcha її немає.',

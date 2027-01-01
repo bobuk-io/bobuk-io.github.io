@@ -1581,7 +1581,39 @@ test('Ting documents release 0.6.1 Accessibility window in every locale', async 
 });
 
 test('Ting documents release 0.6.0 context, keys and paste in every locale', async () => {
-  if (!installable('ting')) return;
+  // No silent return: without Ting in the snapshot nothing below would be checked.
+  assert.ok(installable('ting'), 'Ting must be installable in public-repos.json, or its pages are not built');
+  const pane = 'System &amp; App Protection Override';
+  // Facts come from «Accessibility for chosen apps only (macOS 27.3)» in the README of Ting.
+  const chosen = {
+    en: {
+      title: 'Accessibility for chosen apps only (macOS 27.3)', question: 'Paste or keys do nothing with Choose Apps on macOS 27.3', guide: 'When Ting may reach only chosen apps',
+      pending: 'Not released yet, coming in the next version after 0.16.0',
+      app: ['Ting may reach only the apps you choose', 'does not name a blocked app and cannot tell whether a key arrived'],
+      support: ['not which apps it may reach', 'With Choose Apps Ting can have the first without the second', 'macOS does not report whether a key arrived', 'did not change does not prove that access is denied', 'Add each app that should get pasted text or keys'],
+      privacy: ['Accessibility trust does not show which apps those are', 'never asks for access to all apps by itself', 'macOS does not report whether they arrived'],
+      micro: ['add the destination app', 'Accessibility trust and global posting access are different things', 'does not confirm that the text was pasted', 'did not change does not prove that access is denied'],
+      wrong: /tested (?:on|with) macOS 27|Ting (?:names|detects|warns about) (?:a|the) blocked|guarantee|(?:can|may) reach (?:every|any|all) app/i,
+    },
+    ru: {
+      title: 'Универсальный доступ только для выбранных приложений (macOS 27.3)', question: 'На macOS 27.3 выбрано Choose Apps', guide: 'Если Ting доступны только выбранные приложения',
+      pending: 'Ещё не выпущено, появится в следующей версии после 0.16.0',
+      app: ['Ting может обращаться только к выбранным приложениям', 'не называет заблокированное приложение и не знает, дошла ли клавиша'],
+      support: ['но не говорит, к каким приложениям', 'При Choose Apps первое может быть без второго', 'macOS не сообщает, дошла ли клавиша', 'не изменился, это не доказывает, что доступ запрещён', 'Добавьте каждое приложение, которое должно получать вставленный текст или клавиши'],
+      privacy: ['Доверие универсального доступа не показывает, какие это приложения', 'никогда не запрашивает доступ ко всем приложениям', 'macOS не сообщает, дошли ли они'],
+      micro: ['добавьте приложение-получатель', 'право отправлять клавиши глобально — разные вещи', 'не подтверждает, что текст вставлен', 'не изменился, это тоже не доказывает, что доступ запрещён'],
+      wrong: /(?:проверен|протестирован)\S* на macOS 27|Ting (?:называет|обнаруживает|предупреждает о) заблокированн|гарантир|может обращаться (?:к любому|ко всем)/i,
+    },
+    uk: {
+      title: 'Доступність лише для вибраних застосунків (macOS 27.3)', question: 'На macOS 27.3 вибрано Choose Apps', guide: 'Якщо Ting доступні лише вибрані застосунки',
+      pending: 'Ще не випущено, з’явиться в наступній версії після 0.16.0',
+      app: ['Ting може звертатися лише до вибраних застосунків', 'не називає заблокований застосунок і не знає, чи дійшла клавіша'],
+      support: ['але не каже, до яких застосунків', 'З Choose Apps перше може бути без другого', 'macOS не повідомляє, чи дійшла клавіша', 'не змінився, це не доводить, що доступ заборонено', 'Додайте кожен застосунок, який має отримувати вставлений текст або клавіші'],
+      privacy: ['Довіра доступності не показує, які це застосунки', 'ніколи не запитує доступу до всіх застосунків', 'macOS не повідомляє, чи вони дійшли'],
+      micro: ['додайте застосунок-отримувач', 'право надсилати клавіші глобально — різні речі', 'не підтверджує, що текст вставлено', 'не змінився, це теж не доводить, що доступ заборонено'],
+      wrong: /(?:перевірен|протестован)\S* на macOS 27|Ting (?:називає|виявляє|попереджає про) заблокован|гаранту|може звертатися до (?:будь-якого|всіх)/i,
+    },
+  };
   const permissions = {
     en: ['Accessibility', 'Automation'],
     ru: ['универсальный доступ', 'автоматизаци'],
@@ -1603,6 +1635,27 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
     for (const text of ['context: [selection]', '${context.SOURCE.FIELD}', '$TING_CONTEXT_SOURCE_FIELD', 'keys: cmd+t', 'to: [app]', '--context']) {
       assert.ok(guide.includes(text), `${locale}: missing ${text} on the guide page`);
     }
+
+    const access = chosen[locale];
+    const current = {
+      app: (await html(pathFor(locale, 'apps/ting'))).split('<details').find(part => part.includes(access.question)),
+      support: support.split('<section').find(part => part.includes(`<h2>${access.title}</h2>`)),
+      privacy: privacy.split('<section').find(part => part.includes(`<h2>${access.title.replace(' (macOS 27.3)', '')}</h2>`)),
+      micro: guide.split('<section').find(part => part.includes(`<h2>${access.guide}</h2>`)),
+    };
+    for (const [page, part] of Object.entries(current)) {
+      assert.ok(part, `${locale}: no Choose Apps guidance on the ${page} page`);
+      const shared = ['Choose Apps', pane, 'macOS 27.3', access.pending, ...(page === 'privacy' ? [] : ['Limited'])];
+      for (const text of [...shared, ...access[page]]) {
+        assert.ok(part.includes(text), `${locale}: missing ${text} in the Choose Apps guidance of the ${page} page`);
+      }
+      assert.doesNotMatch(part, access.wrong, `${locale}: wrong access claim on the ${page} page`);
+    }
+    for (const text of ['Ask First', 'At Any Time']) for (const page of ['support', 'micro']) assert.ok(current[page].includes(text), `${locale}: missing ${text} on the ${page} page`);
+    assert.ok(current.support.includes('How to Allow an App…'), `${locale}: missing the button of Settings`);
+    // The row of Settings that shows the access is on Micro-apps since 0.7.17.
+    const context = guide.split('<section').find(part => part.includes('id="context"'));
+    assert.ok(context.includes('Settings › Micro-apps') && !context.includes('Settings › Advanced'), `${locale}: the guide sends people to the old place of the Accessibility row`);
   }
 });
 
