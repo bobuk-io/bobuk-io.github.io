@@ -25,8 +25,8 @@ Never run `npm run deploy`: it publishes the site.
 - An app: `/apps/<slug>/`, its help at `/apps/<slug>/support/` and its privacy page at `/apps/<slug>/privacy/`; the same under `/ru/` and `/uk/`.
 - Slugs: `ting`, `splash-finish`, `hascs`, `groundwork`, `ahti`, `lowkey`.
 - On an app page the first feature cards are always open. The rest are behind "All updates": click it. Each question lower on the page opens with a click.
-- What is not released yet has a title that starts with "Coming next" ("Скоро", "Незабаром") and a text that starts with "Not released yet".
-  For Ahti see cards 5 to 8 behind "All updates", the questions "Coming next: …", and the same sections on its support and privacy pages.
+- What is not released yet says so itself: the text starts with "Not released yet" ("Ещё не выпущено", "Ще не випущено"), and the title
+  mostly starts with "Coming next" ("Скоро", "Незабаром"). Released features have no such mark; Ahti has none at all now.
 
 ## 3. What to expect, and the limits
 

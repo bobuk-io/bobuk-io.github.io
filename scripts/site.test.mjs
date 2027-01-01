@@ -79,7 +79,6 @@ test('Ahti names the button that deletes the Jev key as the app does in every lo
 
 test('Ahti map and removal: displaced names, estimates, risks and the Trash in every locale', async () => {
   assert.ok(installable('ahti'), noAhti);
-  // All of this is released; what is still to come has its own test below.
   const facts = {
     en: {
       removal: ['What stands beside the removal button?', ['“Marked 3 of 12”', 'about how much space comes free', 'for the Trash, when you empty it',
@@ -114,7 +113,6 @@ test('Ahti map and removal: displaced names, estimates, risks and the Trash in e
       assert.equal(answers.length, 2, `${locale}: Ahti must ask "${question}" once`);
       const answer = answers[1].split('</details>')[0];
       for (const text of texts) assert.ok(answer.includes(text), `${locale}: "${question}" missing "${text}"`);
-      if (question !== back[0]) assert.ok(!/Not released yet|Ещё не выпущено|Ще не випущено/.test(answer), `${locale}: "${question}" is released`);
     }
     const cards = app.split('<section class="features wrap">')[1]?.split('</section>')[0];
     assert.ok(cards, `${locale}: Ahti has no feature cards`);
@@ -122,111 +120,117 @@ test('Ahti map and removal: displaced names, estimates, risks and the Trash in e
   }
 });
 
-test('Ahti marks builds, removed apps, Docker cache, What Grew, duplicates, removal of apps and CPU and Memory as not released and gives their limits in every locale', async () => {
+test('Ahti 0.3.0: builds, removed apps, Docker cache, What Grew, duplicates, removal of apps and CPU and Memory are released and give their limits in every locale', async () => {
   assert.ok(installable('ahti'), noAhti);
-  // Facts of the README of Ahti in main. Each block must say by itself that it is not released yet.
+  // Facts of the README and of the release notes of 0.2.2, 0.2.3 and 0.3.0.
   const history = 'Application Support/Ahti/history';
   const docker = ['docker builder prune', 'Docker Desktop, OrbStack, Colima, Lima', 'Docker Offload'];
   const facts = {
     en: {
-      status: 'Not released yet', inline: 'Coming next, not released yet:',
-      cards: { 'Coming next: a closer look': ['Docker'], 'Coming next: exact duplicates': ['exactly the same contents', 'only on your click', 'only on this Mac', 'marks nothing in advance', 'at least one file of every group'],
-        'Coming next: removing apps': ['provably its own', 'separately, and none is chosen in advance', 'go to the Trash and can come back', 'deleted for good after a question'],
-        'Coming next: CPU and memory': ['RSS', 'PID', 'only to look at', 'needs no scan of the disk'] },
-      intro: ['An ordinary scan reads names, sizes and dates', 'only you start', 'will read the contents of files, only on this Mac'],
+      cards: { 'It looks before it marks': ['Docker'], 'Exact duplicates': ['exactly the same contents', 'only on your click', 'only on this Mac', 'marks nothing in advance', 'at least one file of every group'],
+        'Removing apps': ['provably its own', 'separately, and none is chosen in advance', 'go to the Trash and can come back', 'deleted for good after a question'],
+        'CPU and memory': ['RSS', 'PID', 'only to look at', 'needs no scan of the disk'] },
+      intro: ['An ordinary scan reads names, sizes and dates', 'Only the search for duplicates, which you start yourself, reads the contents of files, and only on this Mac'],
       faq: {
-        'Coming next: how will Ahti check a build before it marks it?': ['7 days', 'files that git keeps there', '*-keypair.json', 'cannot be read', 'git gives no answer', 'stays unmarked too', 'You can still mark it yourself', 'nothing moves until you answer'],
-        'Coming next: what will “App removed” mean?': ['~/Library/Containers', 'neither on this Mac nor running', 'proves nothing', 'never marked in advance', 'It goes to the Trash', 'Command-Z brings it back'],
-        'Coming next: how will Ahti clean the Docker build cache?': [...docker, '200 MB', 'After a separate question', 'deleted for good, past the Trash and with no way back', 'the next builds take longer', 'Images, containers and volumes stay', 'is not contacted, not even to measure'],
-        'Coming next: what will What Grew show?': ['nothing to compare yet', 'not what a removal would free', '“Cannot be compared”', 'stays on this Mac', '20 scans and 50 MB', 'One scan or all of them can be deleted', 'Agents and Jev never get the history'],
-        'Coming next: how will Ahti search for duplicates?': ['Command-D', 'only when you press Find Duplicates', '10 MB or more', 'not by the space it takes', 'Write another size', 'The 200 MB of the map do not matter', 'byte by byte to the end', 'Stop ends the search', 'nothing is shown'],
-        'Coming next: where will Ahti look for duplicates?': ['builds, caches, folders of AI agents', 'A file that git keeps in a repository or a worktree is never offered', 'when git gives no answer', 'never downloaded', '“Not compared”'],
-        'Coming next: how will Ahti remove extra copies?': ['Nothing is marked in advance', 'by hand', 'the oldest file, the newest one or those in a folder you pick', 'At least one file of every group always stays', '(a hard link) does not count as a copy', 'compares the whole contents again', 'What has changed stays where it is', 'only to the Trash', 'Command-Z', 'never over a file that has taken the place'],
-        'Coming next: how much space will removing duplicates free?': ['estimate', 'once the Trash is empty', 'not a promise', 'Blocks shared with a clone', '“not known”', 'by less, or later', 'snapshots'],
-        'Coming next: which apps will Ahti offer to remove?': ['/Applications and ~/Applications', 'right inside these two', 'Apple’s own apps and Ahti itself', 'is called unknown'],
-        'Coming next: which files of an app will Ahti find?': ['six places of ~/Library', 'exactly the identifier of this app', 'Shared containers', 'no files are offered at all', 'settings, caches with logs, and data', 'nothing is chosen in advance', 'does not find every trace'],
-        'Coming next: how will an app go to the Trash and come back?': ['A running app stays', 'Ahti does not close it', 'until you empty the Trash', 'never over something that has taken the place'],
-        'Coming next: what if Homebrew installed the app?': ['a question of its own', 'cannot be undone', 'at exactly this path', 'brew uninstall --cask NAME', 'the very Homebrew that owns the app', 'no --zap', 'does not trust a cask for you', 'fails, is stopped or takes too long', 'does not move the app to the Trash instead', '“Way unknown”'],
-        'Coming next: what will CPU and Memory show?': ['RSS', 'PID', 'between two measurements', '100% is one core', 'more than 100%', 'not the memory of the whole system', '“Not available”', 'ends no process and frees no memory'],
-        'Coming next: when will CPU and Memory measure?': ['About every two seconds', 'does not depend on the scan of the disk', 'closed, minimized, hidden', 'stops at once', 'nothing is measured in the background', '“Measuring…”', 'the old numbers go'],
+        'What do the four buttons at the top do?': ['Map (Command-1)', 'Duplicates (Command-D)', 'Applications (Command-U)', 'CPU and Memory (Command-P)'],
+        'What’s new in 0.3.0?': ['Applications and CPU and Memory', '0.2.3', '0.2.2'],
+        'How does Ahti check a build before it marks it?': ['Seven days', 'files that git keeps there', '*-keypair.json', 'cannot be read', 'git gives no answer', 'stays unmarked too', 'You can still mark it yourself', 'nothing moves until you answer'],
+        'What does “App removed” mean?': ['~/Library/Containers', 'neither on this Mac nor running', 'proves nothing', 'never marked in advance', 'It goes to the Trash', 'Command-Z brings it back'],
+        'How does Ahti clean the Docker build cache?': [...docker, '200 MB', 'After a separate question', 'deleted for good, past the Trash and with no way back', 'the next builds take longer', 'Images, containers and volumes stay', 'is not contacted, not even to measure'],
+        'What does What Grew show?': ['nothing to compare yet', 'not what a removal would free', '“Cannot be compared”', 'stays on this Mac', '20 scans and 50 MB', 'One scan or all of them can be deleted', 'Agents and Jev never get the history'],
+        'How does Ahti search for duplicates?': ['Command-D', 'only when you press Find Duplicates', '10 MB or more', 'not by the space it takes', 'Write another size', 'The 200 MB of the map do not matter', 'byte by byte to the end', 'Stop ends the search', 'nothing is shown'],
+        'Where does Ahti look for duplicates?': ['builds, caches, folders of AI agents', 'A file that git keeps in a repository or a worktree is never offered', 'when git gives no answer', 'never downloaded', '“Not compared”'],
+        'How does Ahti remove extra copies?': ['Nothing is marked in advance', 'by hand', 'the oldest file, the newest one or those in a folder you pick', 'At least one file of every group always stays', '(a hard link) does not count as a copy', 'compares the whole contents again', 'What has changed stays where it is', 'only to the Trash', 'Command-Z', 'never over a file that has taken the place'],
+        'How much space does removing duplicates free?': ['estimate', 'once the Trash is empty', 'not a promise', 'Blocks shared with a clone', '“not known”', 'by less, or later', 'snapshots'],
+        'Which apps does Ahti offer to remove?': ['/Applications and ~/Applications', 'right inside these two', 'Apple’s own apps and Ahti itself', 'is called unknown'],
+        'Which files of an app does Ahti find?': ['six places of ~/Library', 'exactly the identifier of this app', 'Shared containers', 'no files are offered at all', 'settings, caches with logs, and data', 'nothing is chosen in advance', 'does not find every trace'],
+        'How does an app go to the Trash and come back?': ['A running app stays', 'Ahti does not close it', 'until you empty the Trash', 'never over something that has taken the place'],
+        'What if Homebrew installed the app?': ['a question of its own', 'cannot be undone', 'at exactly this path', 'brew uninstall --cask NAME', 'the very Homebrew that owns the app', 'no --zap', 'does not trust a cask for you', 'fails, is stopped or takes too long', 'does not move the app to the Trash instead', '“Way unknown”'],
+        'What does CPU and Memory show?': ['RSS', 'PID', 'between two measurements', '100% is one core', 'more than 100%', 'not the memory of the whole system', '“Not available”', 'ends no process and frees no memory'],
+        'When does CPU and Memory measure?': ['About every two seconds', 'does not depend on the scan of the disk', 'closed, minimized, hidden', 'stops at once', 'nothing is measured in the background', '“Measuring…”', 'the old numbers go'],
       },
-      support: [['Coming next: builds, removed apps, Docker and What Grew', ['got no answer from git', '“App removed”', 'under 200 MB', 'when that disk shrinks', '“Cannot be compared”']],
-        ['Coming next: duplicates', ['10 MB at first', '“Not compared”', 'at least one always stays', 'has changed since the search', 'does not overwrite it', 'The number is an estimate', 'a very short moment remains']],
-        ['Coming next: removing apps', ['press Try Again', '“Way unknown”', '“Not offered”', 'does not move the app to the Trash instead', 'does not find every trace']],
-        ['Coming next: CPU and Memory', ['“Measuring…”', 'more than 100%', '“Not available”', 'RSS', '“No measurement”']]],
-      privacy: [['Coming next: saved scans, removed apps and Docker', [history, 'no file content', '20 scans and 50 MB', 'never leaves the Mac', 'agents and Jev do not get it', 'only through a local Docker']],
-        ['Coming next: what the search for duplicates reads', ['An ordinary scan goes by names, sizes and dates', 'short samples first, then the whole contents', 'only when you press Find Duplicates', 'only on this Mac', 'Contents, samples and results are not saved', 'not sent to Jev, chat agents or any other service', 'never downloaded']],
-        ['Coming next: what removing apps reads', ['Info.plist', 'never your documents', 'goes to no agent', 'unless you choose them', 'only after your yes']],
-        ['Coming next: what CPU and Memory reads', ['in memory only', 'No snapshots are saved', 'none are sent to chat agents, Jev or any other service']]],
-      removal: ['Uninstall', '--zap will also delete the saved scans'], deletion: ['Deleting data', 'one saved scan or all of them can be deleted in What Grew'],
+      support: [['Builds, removed apps, Docker and What Grew', ['got no answer from git', '“App removed”', 'under 200 MB', 'when that disk shrinks', '“Cannot be compared”']],
+        ['Duplicates', ['10 MB at first', '“Not compared”', 'at least one always stays', 'has changed since the search', 'does not overwrite it', 'The number is an estimate', 'a very short moment remains']],
+        ['Removing apps', ['press Try Again', '“Way unknown”', '“Not offered”', 'does not move the app to the Trash instead', 'does not find every trace']],
+        ['CPU and Memory', ['“Measuring…”', 'more than 100%', '“Not available”', 'RSS', '“No measurement”']]],
+      privacy: [['Data stored on the Mac', [history, 'no file content', '20 scans and 50 MB', 'never leaves the Mac', 'agents and Jev do not get it']],
+        ['What a scan asks about removed apps and Docker', ['~/Library/Containers', 'only through a local Docker']],
+        ['What the search for duplicates reads', ['the one place where Ahti reads what is inside your files', 'short samples first, then the whole contents', 'only when you press Find Duplicates', 'only on this Mac', 'Contents, samples and results are not saved', 'not sent to Jev, chat agents or any other service', 'never downloaded']],
+        ['What removing apps reads', ['Info.plist', 'never your documents', 'goes to no agent', 'unless you choose them', 'only after your yes']],
+        ['What CPU and Memory reads', ['in memory only', 'No snapshots are saved', 'none are sent to chat agents, Jev or any other service']]],
+      removal: ['Uninstall', 'Add --zap to delete Ahti’s settings and the saved scans too'], deletion: ['Deleting data', 'One saved scan or all of them can be deleted in What Grew'],
     },
     ru: {
-      status: 'Ещё не выпущено', inline: 'Скоро, ещё не выпущено:',
-      cards: { 'Скоро: более внимательный взгляд': ['Docker'], 'Скоро: одинаковые файлы': ['полностью одинаковым содержимым', 'только по вашему нажатию', 'только на этом Mac', 'ничего не отмечает заранее', 'хотя бы один файл в каждой группе'],
-        'Скоро: удаление программ': ['точно известно, что они её', 'выбираются отдельно, и заранее не выбрано ничего', 'уходит в Корзину, и их можно вернуть', 'удаляется навсегда после отдельного вопроса'],
-        'Скоро: процессор и память': ['RSS', 'PID', 'только для просмотра', 'не требует проверки диска'] },
-      intro: ['Обычная проверка диска читает имена, размеры и даты', 'запускаете только вы', 'будет читать содержимое файлов, и только на этом Mac'],
+      cards: { 'Сначала смотрит, потом отмечает': ['Docker'], 'Одинаковые файлы': ['полностью одинаковым содержимым', 'только по вашему нажатию', 'только на этом Mac', 'ничего не отмечает заранее', 'хотя бы один файл в каждой группе'],
+        'Удаление программ': ['точно известно, что они её', 'выбираются отдельно, и заранее не выбрано ничего', 'уходит в Корзину, и их можно вернуть', 'удаляется навсегда после отдельного вопроса'],
+        'Процессор и память': ['RSS', 'PID', 'только для просмотра', 'не требует проверки диска'] },
+      intro: ['Обычная проверка диска читает имена, размеры и даты', 'Содержимое файлов читает только поиск одинаковых файлов', 'только на этом Mac'],
       faq: {
-        'Скоро: как Ahti будет проверять сборку, прежде чем отметить её?': ['7 дней', 'файлы, которые хранит git', '*-keypair.json', 'не удалось прочитать', 'git не ответил', 'отметки тоже не будет', 'Отметить такую сборку можно самостоятельно', 'до ответа ничего не тронет'],
-        'Скоро: что будет означать «Программа удалена»?': ['~/Library/Containers', 'на этом Mac её нет и она не запущена', 'ничего не доказывают', 'заранее она не отмечается никогда', 'Она уходит в Корзину', '⌘Z возвращает её'],
-        'Скоро: как Ahti будет чистить кэш сборок Docker?': [...docker, '200 МБ', 'После отдельного вопроса', 'удаляется навсегда, минуя Корзину, вернуть его нельзя', 'следующие сборки пройдут дольше', 'Образы, контейнеры и тома останутся', 'не обращается даже для измерения'],
-        'Скоро: что покажет «Что выросло»?': ['сравнивать пока не с чем', 'а не то, сколько освободит удаление', '«Нельзя сравнить»', 'остаётся на этом Mac', '20 проверок и 50 МБ', 'Одну проверку или все сразу можно удалить', 'Агенты и Jev историю не получают никогда'],
-        'Скоро: как Ahti будет искать одинаковые файлы?': ['⌘D', 'только когда вы нажмёте «Найти одинаковые»', 'от 10 МБ', 'а не место, которое он занимает', 'Порог можно изменить', 'Граница карты в 200 МБ здесь не действует', 'байт за байтом до конца', '«Остановить» сразу прерывает поиск', 'ничего не показывается'],
-        'Скоро: где Ahti будет искать одинаковые файлы?': ['сборки, кэши, папки ИИ-агентов', 'Файл, который git хранит в репозитории или worktree, не предлагается никогда', 'если git не ответил', 'никогда не скачивается', '«Не сравнивались»'],
-        'Скоро: как Ahti будет убирать лишние копии?': ['Заранее ничего не отмечено', 'вручную', 'самый старый файл, самый новый или файлы из указанной папки', 'Хотя бы один файл каждой группы остаётся всегда', '(жёсткая ссылка) копией не считается', 'снова целиком сравнивает содержимое', 'То, что изменилось, остаётся на месте', 'только в Корзину', '⌘Z', 'никогда не перезаписывает файл'],
-        'Скоро: сколько места освободят одинаковые файлы?': ['оценка', 'после очистки Корзины', 'не обещание', 'Блоки, общие с клоном', '«неизвестно»', 'меньше или позже', 'снимки диска'],
-        'Скоро: какие программы Ahti предложит удалить?': ['/Applications и ~/Applications', 'лежащих прямо в них', 'программ Apple и самого Ahti', '«неизвестно»'],
-        'Скоро: какие файлы программы найдёт Ahti?': ['шесть мест в ~/Library', 'точно идентификатором этой программы', 'Общие контейнеры', 'файлы не предлагаются вовсе', 'настройки, кэши с журналами и данные', 'заранее не выбрано ничего', 'Все следы программы так не найти'],
-        'Скоро: как программа уйдёт в Корзину и как её вернуть?': ['Запущенная программа останется', 'Ahti её не закрывает', 'пока вы не очистили Корзину', 'никогда не перезаписывает'],
-        'Скоро: что, если программу поставил Homebrew?': ['с отдельным вопросом', 'отменить его нельзя', 'именно по этому пути', 'brew uninstall --cask ИМЯ', 'того самого Homebrew, которому принадлежит программа', 'ни --zap', 'не доверяет cask за вас', 'не справился, был остановлен или работал слишком долго', 'не убирает программу в Корзину взамен', '«Способ неизвестен»'],
-        'Скоро: что покажет «Процессор и память»?': ['RSS', 'PID', 'между двумя измерениями', '100% — это одно ядро', 'больше 100%', 'не память всей системы', '«Недоступно»', 'не завершает процессы и не освобождает память'],
-        'Скоро: когда «Процессор и память» измеряет?': ['Примерно раз в две секунды', 'От проверки диска он не зависит', 'закрыто, свёрнуто, скрыто', 'сразу прекращаются', 'в фоне ничего не измеряется', '«Измеряю…»', 'старые числа исчезают'],
+        'Что делают четыре кнопки вверху?': ['«Карта» (⌘1)', '«Одинаковые файлы» (⌘D)', '«Программы» (⌘U)', '«Процессор и память» (⌘P)'],
+        'Что нового в 0.3.0?': ['«Программы» и «Процессор и память»', '0.2.3', '0.2.2'],
+        'Как Ahti проверяет сборку, прежде чем отметить её?': ['7 дней', 'файлы, которые хранит git', '*-keypair.json', 'не удалось прочитать', 'git не ответил', 'отметки тоже нет', 'Отметить такую сборку можно самостоятельно', 'до ответа ничего не трогает'],
+        'Что означает «Программа удалена»?': ['~/Library/Containers', 'на этом Mac её нет и она не запущена', 'ничего не доказывают', 'заранее она не отмечается никогда', 'Она уходит в Корзину', '⌘Z возвращает её'],
+        'Как Ahti чистит кэш сборок Docker?': [...docker, '200 МБ', 'После отдельного вопроса', 'удаляется навсегда, минуя Корзину, вернуть его нельзя', 'следующие сборки пройдут дольше', 'Образы, контейнеры и тома остаются', 'не обращается даже для измерения'],
+        'Что показывает «Что выросло»?': ['сравнивать пока не с чем', 'а не то, сколько освободит удаление', '«Нельзя сравнить»', 'остаётся на этом Mac', '20 проверок и 50 МБ', 'Одну проверку или все сразу можно удалить', 'Агенты и Jev историю не получают никогда'],
+        'Как Ahti ищет одинаковые файлы?': ['⌘D', 'только когда вы нажмёте «Найти одинаковые»', 'от 10 МБ', 'а не место, которое он занимает', 'Порог можно изменить', 'Граница карты в 200 МБ здесь не действует', 'байт за байтом до конца', '«Остановить» сразу прерывает поиск', 'ничего не показывается'],
+        'Где Ahti ищет одинаковые файлы?': ['сборки, кэши, папки ИИ-агентов', 'Файл, который git хранит в репозитории или worktree, не предлагается никогда', 'если git не ответил', 'никогда не скачивается', '«Не сравнивались»'],
+        'Как Ahti убирает лишние копии?': ['Заранее ничего не отмечено', 'вручную', 'самый старый файл, самый новый или файлы из указанной папки', 'Хотя бы один файл каждой группы остаётся всегда', '(жёсткая ссылка) копией не считается', 'снова целиком сравнивает содержимое', 'То, что изменилось, остаётся на месте', 'только в Корзину', '⌘Z', 'никогда не перезаписывает файл'],
+        'Сколько места освободит удаление одинаковых файлов?': ['оценка', 'после очистки Корзины', 'не обещание', 'Блоки, общие с клоном', '«неизвестно»', 'меньше или позже', 'снимки диска'],
+        'Какие программы Ahti предлагает удалить?': ['/Applications и ~/Applications', 'лежащих прямо в них', 'программ Apple и самого Ahti', '«неизвестно»'],
+        'Какие файлы программы находит Ahti?': ['шесть мест в ~/Library', 'точно идентификатором этой программы', 'Общие контейнеры', 'файлы не предлагаются вовсе', 'настройки, кэши с журналами и данные', 'заранее не выбрано ничего', 'Все следы программы так не найти'],
+        'Как программа уходит в Корзину и как её вернуть?': ['Запущенная программа останется', 'Ahti её не закрывает', 'пока вы не очистили Корзину', 'никогда не перезаписывает'],
+        'Что, если программу поставил Homebrew?': ['с отдельным вопросом', 'отменить его нельзя', 'именно по этому пути', 'brew uninstall --cask ИМЯ', 'того самого Homebrew, которому принадлежит программа', 'ни --zap', 'не доверяет cask за вас', 'не справился, был остановлен или работал слишком долго', 'не убирает программу в Корзину взамен', '«Способ неизвестен»'],
+        'Что показывает «Процессор и память»?': ['RSS', 'PID', 'между двумя измерениями', '100% — это одно ядро', 'больше 100%', 'не память всей системы', '«Недоступно»', 'не завершает процессы и не освобождает память'],
+        'Когда «Процессор и память» измеряет?': ['Примерно раз в две секунды', 'От проверки диска он не зависит', 'закрыто, свёрнуто, скрыто', 'сразу прекращаются', 'в фоне ничего не измеряется', '«Измеряю…»', 'старые числа исчезают'],
       },
-      support: [['Скоро: сборки, удалённые программы, Docker и «Что выросло»', ['не получил ответа от git', '«Программа удалена»', 'меньше 200 МБ', 'когда этот диск уменьшится', '«Нельзя сравнить»']],
-        ['Скоро: одинаковые файлы', ['сначала это 10 МБ', '«Не сравнивались»', 'хотя бы один остаётся всегда', 'изменились после поиска', 'не перезаписывает его', 'Число — это оценка', 'очень короткий миг']],
-        ['Скоро: удаление программ', ['«Попробовать снова»', '«Способ неизвестен»', '«Не предлагается»', 'в Корзину взамен Ahti программу не убирает', 'все следы Ahti не находит']],
-        ['Скоро: «Процессор и память»', ['«Измеряю…»', 'больше 100%', '«Недоступно»', 'RSS', '«Нет измерения»']]],
-      privacy: [['Скоро: сохранённые проверки, удалённые программы и Docker', [history, 'не содержимое файлов', '20 проверок и 50 МБ', 'не покидает Mac', 'агенты и Jev её не получают', 'только через локальный Docker']],
-        ['Скоро: что читает поиск одинаковых файлов', ['Обычной проверке диска хватает имён, размеров и дат', 'сначала короткие образцы, затем целиком содержимое', 'только когда вы нажмёте «Найти одинаковые»', 'только на этом Mac', 'Содержимое, образцы и результаты не сохраняются', 'не отправляются ни Jev, ни агентам в чате, ни другим сервисам', 'никогда не скачивается']],
-        ['Скоро: что читает удаление программ', ['Info.plist', 'никогда не ваши документы', 'не попадает ни к агентам', 'если вы их не выбрали', 'только после вашего согласия']],
-        ['Скоро: что читает «Процессор и память»', ['только в памяти', 'Снимки не сохраняются', 'не отправляются ни агентам в чате, ни Jev, ни другим сервисам']]],
-      removal: ['Удаление', '--zap удалит и сохранённые проверки'], deletion: ['Удаление данных', 'одну сохранённую проверку или все сразу можно будет удалить'],
+      support: [['Сборки, удалённые программы, Docker и «Что выросло»', ['не получил ответа от git', '«Программа удалена»', 'меньше 200 МБ', 'когда этот диск уменьшится', '«Нельзя сравнить»']],
+        ['Одинаковые файлы', ['сначала это 10 МБ', '«Не сравнивались»', 'хотя бы один остаётся всегда', 'изменились после поиска', 'не перезаписывает его', 'Число — это оценка', 'очень короткий миг']],
+        ['Удаление программ', ['«Попробовать снова»', '«Способ неизвестен»', '«Не предлагается»', 'в Корзину взамен Ahti программу не убирает', 'все следы Ahti не находит']],
+        ['«Процессор и память»', ['«Измеряю…»', 'больше 100%', '«Недоступно»', 'RSS', '«Нет измерения»']]],
+      privacy: [['Что хранится на Mac', [history, 'не содержимое файлов', '20 проверок и 50 МБ', 'не покидает Mac', 'агенты и Jev её не получают']],
+        ['Что проверка узнаёт об удалённых программах и Docker', ['~/Library/Containers', 'только через локальный Docker']],
+        ['Что читает поиск одинаковых файлов', ['единственное место, где Ahti читает, что у ваших файлов внутри', 'сначала короткие образцы, затем целиком содержимое', 'только когда вы нажмёте «Найти одинаковые»', 'только на этом Mac', 'Содержимое, образцы и результаты не сохраняются', 'не отправляются ни Jev, ни агентам в чате, ни другим сервисам', 'никогда не скачивается']],
+        ['Что читает удаление программ', ['Info.plist', 'никогда не ваши документы', 'не попадает ни к агентам', 'если вы их не выбрали', 'только после вашего согласия']],
+        ['Что читает «Процессор и память»', ['только в памяти', 'Снимки не сохраняются', 'не отправляются ни агентам в чате, ни Jev, ни другим сервисам']]],
+      removal: ['Удаление', 'С --zap удалятся и настройки Ahti, и сохранённые проверки диска'], deletion: ['Удаление данных', 'Одну сохранённую проверку или все сразу можно удалить'],
     },
     uk: {
-      status: 'Ще не випущено', inline: 'Незабаром, ще не випущено:',
-      cards: { 'Незабаром: уважніший погляд': ['Docker'], 'Незабаром: однакові файли': ['повністю однаковим вмістом', 'лише за вашим натисканням', 'лише на цьому Mac', 'нічого не позначає заздалегідь', 'хоча б один файл у кожній групі'],
-        'Незабаром: видалення програм': ['точно відомо, що вони її', 'вибираються окремо, і заздалегідь не вибрано нічого', 'іде до Смітника, і їх можна повернути', 'видаляється назавжди після окремого запитання'],
-        'Незабаром: процесор і пам’ять': ['RSS', 'PID', 'лише для перегляду', 'не потребує перевірки диска'] },
-      intro: ['Звичайна перевірка диска читає назви, розміри й дати', 'запускаєте лише ви', 'читатиме вміст файлів, і лише на цьому Mac'],
+      cards: { 'Спершу дивиться, потім позначає': ['Docker'], 'Однакові файли': ['повністю однаковим вмістом', 'лише за вашим натисканням', 'лише на цьому Mac', 'нічого не позначає заздалегідь', 'хоча б один файл у кожній групі'],
+        'Видалення програм': ['точно відомо, що вони її', 'вибираються окремо, і заздалегідь не вибрано нічого', 'іде до Смітника, і їх можна повернути', 'видаляється назавжди після окремого запитання'],
+        'Процесор і пам’ять': ['RSS', 'PID', 'лише для перегляду', 'не потребує перевірки диска'] },
+      intro: ['Звичайна перевірка диска читає назви, розміри й дати', 'Вміст файлів читає лише пошук однакових файлів', 'лише на цьому Mac'],
       faq: {
-        'Незабаром: як Ahti перевірятиме збірку, перш ніж позначити її?': ['7 днів', 'файли, які зберігає git', '*-keypair.json', 'не вдалося прочитати', 'git не відповів', 'позначки теж не буде', 'Позначити таку збірку можна самостійно', 'до відповіді нічого не чіпатиме'],
-        'Незабаром: що означатиме «Програму видалено»?': ['~/Library/Containers', 'на цьому Mac її немає і вона не запущена', 'нічого не доводять', 'заздалегідь вона не позначається ніколи', 'Вона йде до Смітника', '⌘Z повертає її'],
-        'Незабаром: як Ahti чиститиме кеш збірок Docker?': [...docker, '200 МБ', 'Після окремого запитання', 'видаляється назавжди, оминаючи Смітник, повернути його не можна', 'наступні збірки триватимуть довше', 'Образи, контейнери й томи залишаться', 'не звертається навіть для вимірювання'],
-        'Незабаром: що покаже «Що виросло»?': ['порівнювати поки немає з чим', 'а не те, скільки звільнить видалення', '«Не можна порівняти»', 'лишається на цьому Mac', '20 перевірок і 50 МБ', 'Одну перевірку або всі одразу можна видалити', 'Агенти й Jev не отримують історію ніколи'],
-        'Незабаром: як Ahti шукатиме однакові файли?': ['⌘D', 'лише коли ви натиснете «Знайти однакові»', 'від 10 МБ', 'а не місце, яке він займає', 'Поріг можна змінити', 'Межа карти у 200 МБ тут не діє', 'байт за байтом до кінця', '«Зупинити» одразу перериває пошук', 'нічого не показується'],
-        'Незабаром: де Ahti шукатиме однакові файли?': ['збірки, кеші, папки ШІ-агентів', 'Файл, який git зберігає в репозиторії або worktree, не пропонується ніколи', 'якщо git не відповів', 'ніколи не завантажується', '«Не порівнювалися»'],
-        'Незабаром: як Ahti прибиратиме зайві копії?': ['Заздалегідь нічого не позначено', 'вручну', 'найстаріший файл, найновіший або файли з указаної папки', 'Хоча б один файл кожної групи залишається завжди', '(жорстке посилання) копією не вважається', 'знову повністю порівнює вміст', 'Те, що змінилося, залишається на місці', 'лише до Смітника', '⌘Z', 'ніколи не перезаписує файл'],
-        'Незабаром: скільки місця звільнять однакові файли?': ['оцінка', 'після очищення Смітника', 'не обіцянка', 'Блоки, спільні з клоном', '«невідомо»', 'менше або пізніше', 'знімки диска'],
-        'Незабаром: які програми Ahti запропонує видалити?': ['/Applications і ~/Applications', 'лежать просто в них', 'програм Apple і самого Ahti', '«невідомо»'],
-        'Незабаром: які файли програми знайде Ahti?': ['шість місць у ~/Library', 'точно ідентифікатором цієї програми', 'Спільні контейнери', 'файли не пропонуються зовсім', 'налаштування, кеші з журналами й дані', 'заздалегідь не вибрано нічого', 'Усіх слідів програми так не знайти'],
-        'Незабаром: як програма піде до Смітника і як її повернути?': ['Запущена програма лишиться', 'Ahti її не закриває', 'доки ви не очистили Смітник', 'ніколи не перезаписує'],
-        'Незабаром: що, якщо програму встановив Homebrew?': ['з окремим запитанням', 'скасувати її не можна', 'саме за цим шляхом', 'brew uninstall --cask НАЗВА', 'того самого Homebrew, якому належить програма', 'ні --zap', 'не довіряє cask замість вас', 'не впорався, був зупинений або працював надто довго', 'не прибирає програму до Смітника натомість', '«Спосіб невідомий»'],
-        'Незабаром: що покаже «Процесор і пам’ять»?': ['RSS', 'PID', 'між двома вимірюваннями', '100% — це одне ядро', 'понад 100%', 'не пам’ять усієї системи', '«Недоступно»', 'не завершує процеси й не звільняє пам’ять'],
-        'Незабаром: коли «Процесор і пам’ять» вимірює?': ['Приблизно раз на дві секунди', 'Від перевірки диска він не залежить', 'закрите, згорнуте, приховане', 'одразу припиняються', 'у фоні нічого не вимірюється', '«Вимірюю…»', 'старі числа зникають'],
+        'Що роблять чотири кнопки вгорі?': ['«Карта» (⌘1)', '«Однакові файли» (⌘D)', '«Програми» (⌘U)', '«Процесор і пам’ять» (⌘P)'],
+        'Що нового в 0.3.0?': ['«Програми» та «Процесор і пам’ять»', '0.2.3', '0.2.2'],
+        'Як Ahti перевіряє збірку, перш ніж позначити її?': ['7 днів', 'файли, які зберігає git', '*-keypair.json', 'не вдалося прочитати', 'git не відповів', 'позначки теж немає', 'Позначити таку збірку можна самостійно', 'до відповіді нічого не чіпає'],
+        'Що означає «Програму видалено»?': ['~/Library/Containers', 'на цьому Mac її немає і вона не запущена', 'нічого не доводять', 'заздалегідь вона не позначається ніколи', 'Вона йде до Смітника', '⌘Z повертає її'],
+        'Як Ahti чистить кеш збірок Docker?': [...docker, '200 МБ', 'Після окремого запитання', 'видаляється назавжди, оминаючи Смітник, повернути його не можна', 'наступні збірки триватимуть довше', 'Образи, контейнери й томи залишаються', 'не звертається навіть для вимірювання'],
+        'Що показує «Що виросло»?': ['порівнювати поки немає з чим', 'а не те, скільки звільнить видалення', '«Не можна порівняти»', 'лишається на цьому Mac', '20 перевірок і 50 МБ', 'Одну перевірку або всі одразу можна видалити', 'Агенти й Jev не отримують історію ніколи'],
+        'Як Ahti шукає однакові файли?': ['⌘D', 'лише коли ви натиснете «Знайти однакові»', 'від 10 МБ', 'а не місце, яке він займає', 'Поріг можна змінити', 'Межа карти у 200 МБ тут не діє', 'байт за байтом до кінця', '«Зупинити» одразу перериває пошук', 'нічого не показується'],
+        'Де Ahti шукає однакові файли?': ['збірки, кеші, папки ШІ-агентів', 'Файл, який git зберігає в репозиторії або worktree, не пропонується ніколи', 'якщо git не відповів', 'ніколи не завантажується', '«Не порівнювалися»'],
+        'Як Ahti прибирає зайві копії?': ['Заздалегідь нічого не позначено', 'вручну', 'найстаріший файл, найновіший або файли з указаної папки', 'Хоча б один файл кожної групи залишається завжди', '(жорстке посилання) копією не вважається', 'знову повністю порівнює вміст', 'Те, що змінилося, залишається на місці', 'лише до Смітника', '⌘Z', 'ніколи не перезаписує файл'],
+        'Скільки місця звільнить видалення однакових файлів?': ['оцінка', 'після очищення Смітника', 'не обіцянка', 'Блоки, спільні з клоном', '«невідомо»', 'менше або пізніше', 'знімки диска'],
+        'Які програми Ahti пропонує видалити?': ['/Applications і ~/Applications', 'лежать просто в них', 'програм Apple і самого Ahti', '«невідомо»'],
+        'Які файли програми знаходить Ahti?': ['шість місць у ~/Library', 'точно ідентифікатором цієї програми', 'Спільні контейнери', 'файли не пропонуються зовсім', 'налаштування, кеші з журналами й дані', 'заздалегідь не вибрано нічого', 'Усіх слідів програми так не знайти'],
+        'Як програма йде до Смітника і як її повернути?': ['Запущена програма лишиться', 'Ahti її не закриває', 'доки ви не очистили Смітник', 'ніколи не перезаписує'],
+        'Що, якщо програму встановив Homebrew?': ['з окремим запитанням', 'скасувати її не можна', 'саме за цим шляхом', 'brew uninstall --cask НАЗВА', 'того самого Homebrew, якому належить програма', 'ні --zap', 'не довіряє cask замість вас', 'не впорався, був зупинений або працював надто довго', 'не прибирає програму до Смітника натомість', '«Спосіб невідомий»'],
+        'Що показує «Процесор і пам’ять»?': ['RSS', 'PID', 'між двома вимірюваннями', '100% — це одне ядро', 'понад 100%', 'не пам’ять усієї системи', '«Недоступно»', 'не завершує процеси й не звільняє пам’ять'],
+        'Коли «Процесор і пам’ять» вимірює?': ['Приблизно раз на дві секунди', 'Від перевірки диска він не залежить', 'закрите, згорнуте, приховане', 'одразу припиняються', 'у фоні нічого не вимірюється', '«Вимірюю…»', 'старі числа зникають'],
       },
-      support: [['Незабаром: збірки, видалені програми, Docker і «Що виросло»', ['не отримав відповіді від git', '«Програму видалено»', 'менший за 200 МБ', 'коли цей диск зменшиться', '«Не можна порівняти»']],
-        ['Незабаром: однакові файли', ['спершу це 10 МБ', '«Не порівнювалися»', 'хоча б один залишається завжди', 'змінилися після пошуку', 'не перезаписує його', 'Число — це оцінка', 'дуже коротка мить']],
-        ['Незабаром: видалення програм', ['«Спробувати знову»', '«Спосіб невідомий»', '«Не пропонується»', 'до Смітника натомість Ahti програму не прибирає', 'усіх слідів Ahti не знаходить']],
-        ['Незабаром: «Процесор і пам’ять»', ['«Вимірюю…»', 'понад 100%', '«Недоступно»', 'RSS', '«Немає вимірювання»']]],
-      privacy: [['Незабаром: збережені перевірки, видалені програми й Docker', [history, 'не вміст файлів', '20 перевірок і 50 МБ', 'не залишає Mac', 'агенти й Jev її не отримують', 'лише через локальний Docker']],
-        ['Незабаром: що читає пошук однакових файлів', ['Звичайній перевірці диска досить назв, розмірів і дат', 'спершу короткі зразки, потім повністю вміст', 'лише коли ви натиснете «Знайти однакові»', 'лише на цьому Mac', 'Вміст, зразки й результати не зберігаються', 'не надсилаються ні Jev, ні агентам у чаті, ні іншим сервісам', 'ніколи не завантажується']],
-        ['Незабаром: що читає видалення програм', ['Info.plist', 'ніколи не ваші документи', 'не потрапляє ні до агентів', 'якщо ви їх не вибрали', 'лише після вашої згоди']],
-        ['Незабаром: що читає «Процесор і пам’ять»', ['лише в пам’яті', 'Знімки не зберігаються', 'не надсилаються ні агентам у чаті, ні Jev, ні іншим сервісам']]],
-      removal: ['Видалення', '--zap видалить і збережені перевірки'], deletion: ['Видалення даних', 'одну збережену перевірку або всі одразу можна буде видалити'],
+      support: [['Збірки, видалені програми, Docker і «Що виросло»', ['не отримав відповіді від git', '«Програму видалено»', 'менший за 200 МБ', 'коли цей диск зменшиться', '«Не можна порівняти»']],
+        ['Однакові файли', ['спершу це 10 МБ', '«Не порівнювалися»', 'хоча б один залишається завжди', 'змінилися після пошуку', 'не перезаписує його', 'Число — це оцінка', 'дуже коротка мить']],
+        ['Видалення програм', ['«Спробувати знову»', '«Спосіб невідомий»', '«Не пропонується»', 'до Смітника натомість Ahti програму не прибирає', 'усіх слідів Ahti не знаходить']],
+        ['«Процесор і пам’ять»', ['«Вимірюю…»', 'понад 100%', '«Недоступно»', 'RSS', '«Немає вимірювання»']]],
+      privacy: [['Що зберігається на Mac', [history, 'не вміст файлів', '20 перевірок і 50 МБ', 'не залишає Mac', 'агенти й Jev її не отримують']],
+        ['Що перевірка дізнається про видалені програми й Docker', ['~/Library/Containers', 'лише через локальний Docker']],
+        ['Що читає пошук однакових файлів', ['єдине місце, де Ahti читає, що у ваших файлах усередині', 'спершу короткі зразки, потім повністю вміст', 'лише коли ви натиснете «Знайти однакові»', 'лише на цьому Mac', 'Вміст, зразки й результати не зберігаються', 'не надсилаються ні Jev, ні агентам у чаті, ні іншим сервісам', 'ніколи не завантажується']],
+        ['Що читає видалення програм', ['Info.plist', 'ніколи не ваші документи', 'не потрапляє ні до агентів', 'якщо ви їх не вибрали', 'лише після вашої згоди']],
+        ['Що читає «Процесор і пам’ять»', ['лише в пам’яті', 'Знімки не зберігаються', 'не надсилаються ні агентам у чаті, ні Jev, ні іншим сервісам']]],
+      removal: ['Видалення', 'З --zap видаляться й налаштування Ahti, і збережені перевірки диска'], deletion: ['Видалення даних', 'Одну збережену перевірку або всі одразу можна видалити'],
     },
   };
   for (const locale of locales) {
-    const { status, inline, cards, intro, faq, support, privacy, removal, deletion } = facts[locale];
+    const { cards, intro, faq, support, privacy, removal, deletion } = facts[locale];
     const app = await html(pathFor(locale, 'apps/ahti'));
     const help = await html(pathFor(locale, 'apps/ahti/support'));
     const data = await html(pathFor(locale, 'apps/ahti/privacy'));
@@ -235,18 +239,15 @@ test('Ahti marks builds, removed apps, Docker cache, What Grew, duplicates, remo
       assert.equal(blocks.length, 2, `${locale}: "${open}" must stand once`);
       const block = blocks[1].split(close)[0];
       for (const text of texts) assert.ok(block.includes(text), `${locale}: "${open}" missing "${text}"`);
-      // No version, date or install command: what comes next has none yet.
-      if (texts[0] === status) assert.doesNotMatch(block, /\d\.\d|\b20\d\d\b|\bbrew (?:install|upgrade)\b/, `${locale}: "${open}" invents a release`);
     };
-    for (const [title, texts] of Object.entries(cards)) check(app, `<h2>${title}</h2>`, '</div>', [status, ...texts]);
-    for (const [question, texts] of Object.entries(faq)) check(app, `<summary>${question}</summary>`, '</details>', [status, ...texts]);
-    // The released answers about marks and about what cannot be undone name what will change.
-    assert.equal(app.split(inline).length - 1, 2, `${locale}: two released answers point to what is coming`);
-    for (const [title, texts] of support) check(help, `<h2>${title}</h2>`, '</section>', [status, ...texts]);
-    check(help, `<h2>${removal[0]}</h2>`, '</section>', [inline, removal[1]]);
-    check(data, '<p class="lead">', '</p>', [inline, ...intro]);
-    for (const [title, texts] of privacy) check(data, `<h2>${title}</h2>`, '</section>', [status, ...texts]);
-    check(data, `<h2>${deletion[0]}</h2>`, '</section>', [inline, deletion[1]]);
+    for (const [title, texts] of Object.entries(cards)) check(app, `<h2>${title}</h2>`, '</div>', texts);
+    for (const [question, texts] of Object.entries(faq)) check(app, `<summary>${question}</summary>`, '</details>', texts);
+    for (const page of [app, help, data]) assert.doesNotMatch(page, /Coming next|Not released yet|Скоро[:,]|Ещё не выпущено|Незабаром[:,]|Ще не випущено/i, `${locale}: everything on the pages of Ahti is released`);
+    for (const [title, texts] of support) check(help, `<h2>${title}</h2>`, '</section>', texts);
+    check(help, `<h2>${removal[0]}</h2>`, '</section>', [removal[1]]);
+    check(data, '<p class="lead">', '</p>', intro);
+    for (const [title, texts] of privacy) check(data, `<h2>${title}</h2>`, '</section>', texts);
+    check(data, `<h2>${deletion[0]}</h2>`, '</section>', [deletion[1]]);
   }
 });
 

@@ -10,135 +10,142 @@
     "homebrew-tap",
     "lowkey",
     "splash-finish",
+    "taos",
     "ting"
   ],
   "updatedAt": {
-    ".github": "2026-12-28T09:46:21Z",
-    "BobukKit": "2026-12-28T10:07:12Z",
-    "HAScS": "2026-12-26T04:24:35Z",
-    "ahti": "2026-12-28T10:09:44Z",
-    "bobuk-io.github.io": "2026-12-28T10:01:02Z",
-    "groundwork": "2026-12-09T23:22:19Z",
-    "homebrew-tap": "2026-12-28T10:09:47Z",
-    "lowkey": "2026-12-26T04:28:40Z",
-    "splash-finish": "2026-12-09T22:46:13Z",
-    "ting": "2026-12-27T02:34:25Z"
+    ".github": "2027-01-01T06:59:50Z",
+    "BobukKit": "2027-01-01T15:42:12Z",
+    "HAScS": "2027-01-01T19:54:07Z",
+    "ahti": "2027-01-01T20:03:57Z",
+    "bobuk-io.github.io": "2027-01-01T15:07:56Z",
+    "groundwork": "2026-12-29T09:38:03Z",
+    "homebrew-tap": "2027-01-01T20:03:58Z",
+    "lowkey": "2026-12-29T09:20:20Z",
+    "splash-finish": "2026-12-29T09:36:29Z",
+    "taos": "2027-01-01T19:57:56Z",
+    "ting": "2027-01-01T00:14:20Z"
   },
   "releases": {
     "HAScS": {
-      "tag": "v0.3.5",
-      "publishedAt": "2026-12-26T04:24:35Z",
-      "url": "https://github.com/bobuk-io/HAScS/releases/tag/v0.3.5"
+      "tag": "v0.3.7",
+      "publishedAt": "2027-01-01T19:54:07Z",
+      "url": "https://github.com/bobuk-io/HAScS/releases/tag/v0.3.7"
     },
     "ahti": {
-      "tag": "v0.2.0",
-      "publishedAt": "2026-12-28T10:09:44Z",
-      "url": "https://github.com/bobuk-io/ahti/releases/tag/v0.2.0"
+      "tag": "v0.3.0",
+      "publishedAt": "2027-01-01T20:03:57Z",
+      "url": "https://github.com/bobuk-io/ahti/releases/tag/v0.3.0"
     },
     "groundwork": {
-      "tag": "v0.1.0",
-      "publishedAt": "2026-12-09T23:22:19Z",
-      "url": "https://github.com/bobuk-io/groundwork/releases/tag/v0.1.0"
+      "tag": "v0.1.1",
+      "publishedAt": "2026-12-29T09:38:03Z",
+      "url": "https://github.com/bobuk-io/groundwork/releases/tag/v0.1.1"
     },
     "lowkey": {
-      "tag": "v0.1.7",
-      "publishedAt": "2026-12-26T04:28:40Z",
-      "url": "https://github.com/bobuk-io/lowkey/releases/tag/v0.1.7"
+      "tag": "v0.1.8",
+      "publishedAt": "2026-12-29T09:20:20Z",
+      "url": "https://github.com/bobuk-io/lowkey/releases/tag/v0.1.8"
     },
     "splash-finish": {
-      "tag": "v0.4.1",
-      "publishedAt": "2026-12-09T22:46:13Z",
-      "url": "https://github.com/bobuk-io/splash-finish/releases/tag/v0.4.1"
+      "tag": "v0.4.2",
+      "publishedAt": "2026-12-29T09:36:29Z",
+      "url": "https://github.com/bobuk-io/splash-finish/releases/tag/v0.4.2"
+    },
+    "taos": {
+      "tag": "v1.0.1",
+      "publishedAt": "2027-01-01T19:57:56Z",
+      "url": "https://github.com/bobuk-io/taos/releases/tag/v1.0.1"
     },
     "ting": {
-      "tag": "v0.12.0",
-      "publishedAt": "2026-12-27T02:34:25Z",
-      "url": "https://github.com/bobuk-io/ting/releases/tag/v0.12.0"
+      "tag": "v0.16.0",
+      "publishedAt": "2027-01-01T00:14:20Z",
+      "url": "https://github.com/bobuk-io/ting/releases/tag/v0.16.0"
     }
   },
   "installation": {
     "HAScS": {
       "archive": {
-        "version": "0.3.5",
-        "name": "HAScS-0.3.5-universal.zip",
-        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.5/HAScS-0.3.5-universal.zip",
-        "sha256": "cd21af715d2b37a3b85fcfd17930ef6a3d6c9a8fa378abab4cb23a4faa4c901e"
+        "version": "0.3.7",
+        "name": "HAScS-0.3.7-universal.zip",
+        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.7/HAScS-0.3.7-universal.zip",
+        "sha256": "350ed0a7924d35b5a685e0b7577811c5d60c4790ca6234d5865b77566003cd71"
       },
       "cask": {
         "token": "hascs",
-        "version": "0.3.5",
-        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.5/HAScS-0.3.5-universal.zip",
-        "sha256": "cd21af715d2b37a3b85fcfd17930ef6a3d6c9a8fa378abab4cb23a4faa4c901e"
+        "version": "0.3.7",
+        "url": "https://github.com/bobuk-io/HAScS/releases/download/v0.3.7/HAScS-0.3.7-universal.zip",
+        "sha256": "350ed0a7924d35b5a685e0b7577811c5d60c4790ca6234d5865b77566003cd71"
       }
     },
     "ahti": {
       "archive": {
-        "version": "0.2.0",
-        "name": "Ahti-0.2.0-universal.zip",
-        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.2.0/Ahti-0.2.0-universal.zip",
-        "sha256": "a55ed69fa15865c5cbd30e0be97cc34cd5f3978adfb3ae325ae61fddf7f0a450"
+        "version": "0.3.0",
+        "name": "Ahti-0.3.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.3.0/Ahti-0.3.0-universal.zip",
+        "sha256": "984c7d6876bb3cdcc276fe0572bf50143016b06e48c6913fd28c77ab16240220"
       },
       "cask": {
         "token": "ahti",
-        "version": "0.2.0",
-        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.2.0/Ahti-0.2.0-universal.zip",
-        "sha256": "a55ed69fa15865c5cbd30e0be97cc34cd5f3978adfb3ae325ae61fddf7f0a450"
+        "version": "0.3.0",
+        "url": "https://github.com/bobuk-io/ahti/releases/download/v0.3.0/Ahti-0.3.0-universal.zip",
+        "sha256": "984c7d6876bb3cdcc276fe0572bf50143016b06e48c6913fd28c77ab16240220"
       }
     },
     "groundwork": {
       "archive": {
-        "version": "0.1.0",
-        "name": "Groundwork-0.1.0-universal.zip",
-        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.0/Groundwork-0.1.0-universal.zip",
-        "sha256": "7d849ef4138d02c701fff9364e33a649f2f255e596ef2e9985e61982c67382ef"
+        "version": "0.1.1",
+        "name": "Groundwork-0.1.1-universal.zip",
+        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.1/Groundwork-0.1.1-universal.zip",
+        "sha256": "2caa4246eccc7efa11194501e9e886a4f5bfc60de85d6497dd8424bc25cbb8e3"
       },
       "cask": {
         "token": "groundwork",
-        "version": "0.1.0",
-        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.0/Groundwork-0.1.0-universal.zip",
-        "sha256": "7d849ef4138d02c701fff9364e33a649f2f255e596ef2e9985e61982c67382ef"
+        "version": "0.1.1",
+        "url": "https://github.com/bobuk-io/groundwork/releases/download/v0.1.1/Groundwork-0.1.1-universal.zip",
+        "sha256": "2caa4246eccc7efa11194501e9e886a4f5bfc60de85d6497dd8424bc25cbb8e3"
       }
     },
     "lowkey": {
       "archive": {
-        "version": "0.1.7",
-        "name": "lowkey-0.1.7-universal.zip",
-        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.7/lowkey-0.1.7-universal.zip",
-        "sha256": "95a3052e3c4fc83283289ca165e60a65190ddb54b600862f8d10cc13b492ef5a"
+        "version": "0.1.8",
+        "name": "lowkey-0.1.8-universal.zip",
+        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.8/lowkey-0.1.8-universal.zip",
+        "sha256": "adfa8c298dd5d0e410d339038deb205ec9903c9d9fb588acfbd2a5e3eabe6fd9"
       },
       "cask": {
         "token": "lowkey",
-        "version": "0.1.7",
-        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.7/lowkey-0.1.7-universal.zip",
-        "sha256": "95a3052e3c4fc83283289ca165e60a65190ddb54b600862f8d10cc13b492ef5a"
+        "version": "0.1.8",
+        "url": "https://github.com/bobuk-io/lowkey/releases/download/v0.1.8/lowkey-0.1.8-universal.zip",
+        "sha256": "adfa8c298dd5d0e410d339038deb205ec9903c9d9fb588acfbd2a5e3eabe6fd9"
       }
     },
     "splash-finish": {
       "archive": {
-        "version": "0.4.1",
-        "name": "SplashFinish-0.4.1-universal.zip",
-        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.1/SplashFinish-0.4.1-universal.zip",
-        "sha256": "87646548048d65443342f951b160930ca4f3d263440a55e8196351aa9118c25d"
+        "version": "0.4.2",
+        "name": "SplashFinish-0.4.2-universal.zip",
+        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.2/SplashFinish-0.4.2-universal.zip",
+        "sha256": "b187f7a834f77d06379beda158a14784151e4ab3f4d6fd57fd0214a7d8dfc094"
       },
       "cask": {
         "token": "splash-finish",
-        "version": "0.4.1",
-        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.1/SplashFinish-0.4.1-universal.zip",
-        "sha256": "87646548048d65443342f951b160930ca4f3d263440a55e8196351aa9118c25d"
+        "version": "0.4.2",
+        "url": "https://github.com/bobuk-io/splash-finish/releases/download/v0.4.2/SplashFinish-0.4.2-universal.zip",
+        "sha256": "b187f7a834f77d06379beda158a14784151e4ab3f4d6fd57fd0214a7d8dfc094"
       }
     },
     "ting": {
       "archive": {
-        "version": "0.12.0",
-        "name": "Ting-0.12.0-universal.zip",
-        "url": "https://github.com/bobuk-io/ting/releases/download/v0.12.0/Ting-0.12.0-universal.zip",
-        "sha256": "8ebfd7b997c697994d72fcefbe2a7f6546a5ad17a48ae8d7bec88dfcbf48c40a"
+        "version": "0.16.0",
+        "name": "Ting-0.16.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.16.0/Ting-0.16.0-universal.zip",
+        "sha256": "18620a1bab49f049eb3c84991c0989e45332d10c3f1afec1e562910c0748cd12"
       },
       "cask": {
         "token": "ting",
-        "version": "0.12.0",
-        "url": "https://github.com/bobuk-io/ting/releases/download/v0.12.0/Ting-0.12.0-universal.zip",
-        "sha256": "8ebfd7b997c697994d72fcefbe2a7f6546a5ad17a48ae8d7bec88dfcbf48c40a"
+        "version": "0.16.0",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.16.0/Ting-0.16.0-universal.zip",
+        "sha256": "18620a1bab49f049eb3c84991c0989e45332d10c3f1afec1e562910c0748cd12"
       }
     }
   }
