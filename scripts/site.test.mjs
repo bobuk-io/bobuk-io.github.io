@@ -1589,6 +1589,7 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
     en: {
       title: 'Accessibility for chosen apps only (macOS 27.3)', question: 'Paste or keys do nothing with Choose Apps on macOS 27.3', guide: 'When Ting may reach only chosen apps',
       pending: 'Not released yet, coming in the next version after 0.16.0',
+      fix: /(?:directly|straight) to the app you|only to the process of the app you/, limit: 'keys for an app you did not choose still do not arrive',
       app: ['Ting may reach only the apps you choose', 'does not name a blocked app and cannot tell whether a key arrived'],
       support: ['not which apps it may reach', 'With Choose Apps Ting can have the first without the second', 'macOS does not report whether a key arrived', 'did not change does not prove that access is denied', 'Add each app that should get pasted text or keys'],
       privacy: ['Accessibility trust does not show which apps those are', 'never asks for access to all apps by itself', 'macOS does not report whether they arrived'],
@@ -1598,6 +1599,7 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
     ru: {
       title: 'Универсальный доступ только для выбранных приложений (macOS 27.3)', question: 'На macOS 27.3 выбрано Choose Apps', guide: 'Если Ting доступны только выбранные приложения',
       pending: 'Ещё не выпущено, появится в следующей версии после 0.16.0',
+      fix: /прямо в приложение, из которого|только в процесс приложения/, limit: 'в невыбранное приложение клавиши по-прежнему не дойдут',
       app: ['Ting может обращаться только к выбранным приложениям', 'не называет заблокированное приложение и не знает, дошла ли клавиша'],
       support: ['но не говорит, к каким приложениям', 'При Choose Apps первое может быть без второго', 'macOS не сообщает, дошла ли клавиша', 'не изменился, это не доказывает, что доступ запрещён', 'Добавьте каждое приложение, которое должно получать вставленный текст или клавиши'],
       privacy: ['Доверие универсального доступа не показывает, какие это приложения', 'никогда не запрашивает доступ ко всем приложениям', 'macOS не сообщает, дошли ли они'],
@@ -1607,6 +1609,7 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
     uk: {
       title: 'Доступність лише для вибраних застосунків (macOS 27.3)', question: 'На macOS 27.3 вибрано Choose Apps', guide: 'Якщо Ting доступні лише вибрані застосунки',
       pending: 'Ще не випущено, з’явиться в наступній версії після 0.16.0',
+      fix: /прямо в застосунок, з якого|лише в процес застосунку/, limit: 'до невибраного застосунку клавіші, як і раніше, не дійдуть',
       app: ['Ting може звертатися лише до вибраних застосунків', 'не називає заблокований застосунок і не знає, чи дійшла клавіша'],
       support: ['але не каже, до яких застосунків', 'З Choose Apps перше може бути без другого', 'macOS не повідомляє, чи дійшла клавіша', 'не змінився, це не доводить, що доступ заборонено', 'Додайте кожен застосунок, який має отримувати вставлений текст або клавіші'],
       privacy: ['Довіра доступності не показує, які це застосунки', 'ніколи не запитує доступу до всіх застосунків', 'macOS не повідомляє, чи вони дійшли'],
@@ -1650,6 +1653,15 @@ test('Ting documents release 0.6.0 context, keys and paste in every locale', asy
         assert.ok(part.includes(text), `${locale}: missing ${text} in the Choose Apps guidance of the ${page} page`);
       }
       assert.doesNotMatch(part, access.wrong, `${locale}: wrong access claim on the ${page} page`);
+      // The routing fix is never told as released: its label stands before it in the same paragraph, the limit to chosen apps after it.
+      const fixes = part.split('</p>').filter(text => access.fix.test(text));
+      assert.ok(fixes.length, `${locale}: no routing fix on the ${page} page`);
+      for (const text of fixes) {
+        const [before, after] = text.split(access.fix);
+        assert.ok(before.includes(access.pending), `${locale}: the routing fix looks released on the ${page} page`);
+        // The guide names the list of chosen apps in a paragraph of its own, checked above.
+        if (page !== 'micro') assert.ok(after.includes(access.limit), `${locale}: missing the limit to chosen apps on the ${page} page`);
+      }
     }
     for (const text of ['Ask First', 'At Any Time']) for (const page of ['support', 'micro']) assert.ok(current[page].includes(text), `${locale}: missing ${text} on the ${page} page`);
     assert.ok(current.support.includes('How to Allow an App…'), `${locale}: missing the button of Settings`);
