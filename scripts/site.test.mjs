@@ -2445,3 +2445,38 @@ test('the old My Schedule instructions are found in the 0.10.0 history of every 
     }
   }
 });
+
+// Facts come from README.md, docs/CONFIGURING.md and SECURITY.md of bobuk-io/ting. Each is looked for only in its own section.
+test('Ting currency conversion', async () => {
+  const facts = {
+    en: {
+      support: [/currency conversion in launcha$/i, ['500 usd in uah', 'The first line is the target amount and its code', 'the rate of one unit, the source and the date of the rate',
+        'Return copies only the number', 'daily reference rates from https://frankfurter.dev', 'one fixed table of rates to USD and converts any pair on your Mac',
+        'the amount, the query and the selected pair are never sent', 'the next currency query after 12 hours updates them', 'its date is marked cached', 'Exchange rates unavailable', 'launcha.converter']],
+      privacy: [/^Network use$/, ['Lingva with DeepL or Google, App Gallery and the currency rates described below', 'reference rates from Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
+        'calculates the amount on your Mac', 'The amount, the query and the selected pair are never sent', 'learn your IP address', 'currency-rates.json', 'only with a currency query: after 12 hours',
+        'uses the saved rates and shows their date', 'the rates are unavailable', 'launcha.converter']],
+    },
+    ru: {
+      support: [/конвертация валют в launcha$/i, ['500 usd in uah', 'В первой строке — сумма в нужной валюте и её код', 'курс за единицу, источник и дата курса',
+        'Return копирует только число', 'ежедневные справочные, с https://frankfurter.dev', 'одну фиксированную таблицу курсов к USD и пересчитывает любую пару на вашем Mac',
+        'сумма, запрос и выбранная пара никогда не отправляются', 'по прошествии 12 часов обновляет их', 'рядом с датой стоит пометка cached', 'Exchange rates unavailable', 'launcha.converter']],
+      privacy: [/^Когда используется сеть$/, ['Lingva с DeepL или Google, App Gallery и курсов валют, о которых сказано ниже', 'справочные курсы Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
+        'сумму Ting считает на вашем Mac', 'Сумма, запрос и выбранная пара никогда не отправляются', 'узнают ваш IP-адрес', 'currency-rates.json', 'только вместе с запросом с валютами: через 12 часов',
+        'берёт сохранённые курсы и показывает их дату', 'курсы недоступны', 'launcha.converter']],
+    },
+    uk: {
+      support: [/конвертація валют у launcha$/i, ['500 usd in uah', 'У першому рядку — сума в потрібній валюті та її код', 'курс за одиницю, джерело й дата курсу',
+        'Return копіює лише число', 'щоденні довідкові, з https://frankfurter.dev', 'одну фіксовану таблицю курсів до USD і перераховує будь-яку пару на вашому Mac',
+        'сума, запит і вибрана пара ніколи не надсилаються', 'після 12 годин оновлює їх', 'поруч із датою стоїть позначка cached', 'Exchange rates unavailable', 'launcha.converter']],
+      privacy: [/^Коли використовується мережа$/, ['Lingva з DeepL або Google, App Gallery і курсів валют, про які сказано нижче', 'довідкові курси Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
+        'суму Ting обчислює на вашому Mac', 'Сума, запит і вибрана пара ніколи не надсилаються', 'дізнаються вашу IP-адресу', 'currency-rates.json', 'лише разом із запитом із валютами: через 12 годин',
+        'бере збережені курси й показує їхню дату', 'курси недоступні', 'launcha.converter']],
+    },
+  };
+  for (const locale of locales) for (const [route, [heading, texts]] of Object.entries(facts[locale])) {
+    const found = textBlocks(await html(pathFor(locale, `apps/ting/${route}`))).filter(block => !isHistory(block) && heading.test(block.heading));
+    assert.equal(found.length, 1, `${locale} ${route}: ${found.length} sections ${heading}`);
+    for (const text of texts) assert.ok(found[0].text.includes(text), `${locale} ${route}: ${text}`);
+  }
+});
