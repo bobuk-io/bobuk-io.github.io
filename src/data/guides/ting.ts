@@ -359,10 +359,10 @@ const guides: Record<Locale, Guide> = {
         { steps: [
           'Click ⓘ next to Ting and add the destination app, for example your editor.',
           'Choose At Any Time for it. With Ask First, macOS asks you first, and that first paste or key may be lost.',
-          'Run the micro-app again from that app. Restart Ting if the change has no effect.',
+          'Run the micro-app again from that app. Restart Ting if the change has no effect, and after you cut full access down to chosen apps while it runs.',
         ] },
-        'Accessibility trust and global posting access are different things: macOS can trust Ting and still not let it send keys to every app. Not released yet, coming in the next version after 0.16.0: Ting will check both, show such access as Limited in Settings › Micro-apps and send `keys`, `paste`, `to: [app]` and its Command-C directly to the app you came from.',
-        'Ting cannot tell whether a key arrived and does not name a blocked app, so a finished run does not confirm that the text was pasted. A paste that does nothing or a clipboard that did not change does not prove that access is denied either.',
+        'Accessibility trust and global posting access are different things: macOS can trust Ting and still not let it send keys to every app. Since 0.16.1 Ting checks both, shows such access as Limited in Settings › Micro-apps and sends `keys`, `paste`, `to: [app]` and its Command-C directly to the app you came from. On macOS 27.3 only Command-V is confirmed to arrive this way, by @bakurin; other keys and Command-C are not confirmed yet.',
+        'Ting cannot tell whether a key arrived and does not name a blocked app or warn you in advance, so a finished run does not confirm that the text was pasted. A paste that does nothing or a clipboard that did not change does not prove that access is denied either.',
       ] },
       { id: 'libraries', title: 'Libraries', blocks: [
         'Steps that several micro-apps share live once in `~/.config/ting/micro/libs/NAME.yaml`, with `format: ting.microlib/1`. A library has no key and is not listed in launcha.',
@@ -420,7 +420,7 @@ const guides: Record<Locale, Guide> = {
         'A micro-app runs as you, with your full rights and no sandbox: it can read and change your files, use the network and start programs. That is why Ting runs a file only after you approve its exact text, and asks again after any change of the file or of a library it uses. Approve only what you understand, and keep `~/.config/ting/` writable only by your account. A micro-app that presses keys or pastes can do in the app in front what you can do with the keyboard: approve it as carefully as code.',
       ] },
       { id: 'my-schedule', title: 'Built into Ting: My Schedule', blocks: [
-        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.16.0; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
+        'My Schedule is a calendar panel built into Ting, not a micro-app: there is no file to write and nothing to install from the gallery. Open it from launcha, Ting’s menu, a selecta binding or its hotkey. This section is about 0.16.1; for 0.10.0, 0.11.0 and 0.12.0 see the Ting support page.',
         { table: [
           ['View', 'Key', 'Shows'],
           ['Schedule', '`S`', 'A list of days without an end, with the free time between events in green. The first view.'],
@@ -614,10 +614,10 @@ const guides: Record<Locale, Guide> = {
         { steps: [
           'Нажмите ⓘ рядом с Ting и добавьте приложение-получатель, например свой редактор.',
           'Выберите для него At Any Time. С Ask First macOS сначала спросит вас, и эта первая вставка или клавиша может пропасть.',
-          'Запустите микро-приложение из этого приложения ещё раз. Если изменение не подействовало, перезапустите Ting.',
+          'Запустите микро-приложение из этого приложения ещё раз. Перезапустите Ting, если изменение не подействовало или если вы сузили полный доступ до выбранных приложений, пока он работал.',
         ] },
-        'Доверие универсального доступа и право отправлять клавиши глобально — разные вещи: macOS может доверять Ting и всё же не давать ему отправлять клавиши любому приложению. Ещё не выпущено, появится в следующей версии после 0.16.0: Ting будет проверять и то и другое, покажет такой доступ как Limited в Settings › Micro-apps и отправит `keys`, `paste`, `to: [app]` и свой Command-C прямо в приложение, из которого вы пришли.',
-        'Ting не знает, дошла ли клавиша, и не называет заблокированное приложение, поэтому завершённый запуск не подтверждает, что текст вставлен. Если вставка ничего не сделала или буфер обмена не изменился, это тоже не доказывает, что доступ запрещён.',
+        'Доверие универсального доступа и право отправлять клавиши глобально — разные вещи: macOS может доверять Ting и всё же не давать ему отправлять клавиши любому приложению. С версии 0.16.1 Ting проверяет и то и другое, показывает такой доступ как Limited в Settings › Micro-apps и отправляет `keys`, `paste`, `to: [app]` и свой Command-C прямо в приложение, из которого вы пришли. На macOS 27.3 подтверждено только, что так доходит Command-V, это измерения @bakurin; другие клавиши и Command-C пока не подтверждены.',
+        'Ting не знает, дошла ли клавиша, и не называет заблокированное приложение и не предупреждает заранее, поэтому завершённый запуск не подтверждает, что текст вставлен. Если вставка ничего не сделала или буфер обмена не изменился, это тоже не доказывает, что доступ запрещён.',
       ] },
       { id: 'libraries', title: 'Библиотеки', blocks: [
         'Шаги, общие для нескольких микро-приложений, хранятся один раз в `~/.config/ting/micro/libs/NAME.yaml` с `format: ting.microlib/1`. У библиотеки нет клавиши, и в launcha её нет.',
@@ -675,7 +675,7 @@ const guides: Record<Locale, Guide> = {
         'Микро-приложение работает от вашего имени, со всеми вашими правами и без песочницы: оно может читать и менять файлы, работать с сетью и запускать программы. Поэтому Ting запускает файл только после того, как вы одобрите именно этот текст, и спрашивает снова после любого изменения файла или его библиотеки. Одобряйте только то, что понимаете, и оставьте запись в `~/.config/ting/` только своей учётной записи. Микро-приложение, которое нажимает клавиши или вставляет текст, может сделать в переднем приложении всё, что вы делаете клавиатурой: одобряйте его так же внимательно, как код.',
       ] },
       { id: 'my-schedule', title: 'Встроено в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.16.0; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
+        'My Schedule — панель календаря, встроенная в Ting, а не микро-приложение: файл писать не нужно, и устанавливать из галереи нечего. Откройте её из launcha, меню Ting, привязки selecta или своей горячей клавишей. Этот раздел — о версии 0.16.1; о версиях 0.10.0, 0.11.0 и 0.12.0 — на странице поддержки Ting.',
         { table: [
           ['Вид', 'Клавиша', 'Что показывает'],
           ['Schedule', '`S`', 'Бесконечный список дней и свободное время между событиями, зелёным. Открывается первым.'],
@@ -869,10 +869,10 @@ const guides: Record<Locale, Guide> = {
         { steps: [
           'Натисніть ⓘ поруч із Ting і додайте застосунок-отримувач, наприклад свій редактор.',
           'Виберіть для нього At Any Time. З Ask First macOS спершу запитає вас, і це перше вставлення або клавіша може зникнути.',
-          'Запустіть мікрозастосунок із цього застосунку ще раз. Якщо зміна не подіяла, перезапустіть Ting.',
+          'Запустіть мікрозастосунок із цього застосунку ще раз. Перезапустіть Ting, якщо зміна не подіяла або якщо ви звузили повний доступ до вибраних застосунків, поки він працював.',
         ] },
-        'Довіра доступності й право надсилати клавіші глобально — різні речі: macOS може довіряти Ting і все ж не давати йому надсилати клавіші будь-якому застосунку. Ще не випущено, з’явиться в наступній версії після 0.16.0: Ting перевірятиме і те, і те, покаже такий доступ як Limited у Settings › Micro-apps і надішле `keys`, `paste`, `to: [app]` і свій Command-C прямо в застосунок, з якого ви прийшли.',
-        'Ting не знає, чи дійшла клавіша, і не називає заблокований застосунок, тому завершений запуск не підтверджує, що текст вставлено. Якщо вставлення нічого не зробило або буфер обміну не змінився, це теж не доводить, що доступ заборонено.',
+        'Довіра доступності й право надсилати клавіші глобально — різні речі: macOS може довіряти Ting і все ж не давати йому надсилати клавіші будь-якому застосунку. З версії 0.16.1 Ting перевіряє і те, і те, показує такий доступ як Limited у Settings › Micro-apps і надсилає `keys`, `paste`, `to: [app]` і свій Command-C прямо в застосунок, з якого ви прийшли. На macOS 27.3 підтверджено лише, що так доходить Command-V, це виміри @bakurin; інші клавіші й Command-C поки не підтверджено.',
+        'Ting не знає, чи дійшла клавіша, і не називає заблокований застосунок і не попереджає заздалегідь, тому завершений запуск не підтверджує, що текст вставлено. Якщо вставлення нічого не зробило або буфер обміну не змінився, це теж не доводить, що доступ заборонено.',
       ] },
       { id: 'libraries', title: 'Бібліотеки', blocks: [
         'Кроки, спільні для кількох мікрозастосунків, зберігаються один раз у `~/.config/ting/micro/libs/NAME.yaml` з `format: ting.microlib/1`. Бібліотека не має клавіші, і в launcha її немає.',
@@ -930,7 +930,7 @@ const guides: Record<Locale, Guide> = {
         'Мікрозастосунок працює від вашого імені, з усіма вашими правами й без пісочниці: він може читати та змінювати файли, працювати з мережею й запускати програми. Тому Ting запускає файл лише після того, як ви схвалите саме цей текст, і запитує знову після будь-якої зміни файлу чи його бібліотеки. Схвалюйте лише те, що розумієте, і залиште запис у `~/.config/ting/` лише своєму обліковому запису. Мікрозастосунок, який натискає клавіші чи вставляє текст, може зробити в передньому застосунку все, що ви робите клавіатурою: схвалюйте його так само уважно, як код.',
       ] },
       { id: 'my-schedule', title: 'Вбудовано в Ting: My Schedule', blocks: [
-        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.16.0; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
+        'My Schedule — панель календаря, вбудована в Ting, а не мікрозастосунок: файл писати не потрібно, і встановлювати з галереї нічого. Відкрийте її з launcha, меню Ting, прив’язки selecta або власною гарячою клавішею. Цей розділ — про версію 0.16.1; про версії 0.10.0, 0.11.0 і 0.12.0 — на сторінці підтримки Ting.',
         { table: [
           ['Вигляд', 'Клавіша', 'Що показує'],
           ['Schedule', '`S`', 'Нескінченний список днів і вільний час між подіями, зеленим. Відкривається першим.'],
