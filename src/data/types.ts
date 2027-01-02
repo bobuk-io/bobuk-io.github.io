@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n';
-export interface Section { title: string; paragraphs: string[]; items?: string[]; }
+/** `link` is one external link after the text, such as the credit a data source asks for. Paragraphs are plain text. */
+export interface Section { title: string; paragraphs: string[]; items?: string[]; link?: { text: string; href: string }; }
 /** A real screenshot of the released app with demo data. `alt` describes it; `caption` is the short visible line. */
 export interface Shot { src: string; width: number; height: number; alt: string; caption: string; }
 /**

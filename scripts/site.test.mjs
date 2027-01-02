@@ -2448,35 +2448,52 @@ test('the old My Schedule instructions are found in the 0.10.0 history of every 
 
 // Facts come from README.md, docs/CONFIGURING.md and SECURITY.md of bobuk-io/ting. Each is looked for only in its own section.
 test('Ting currency conversion', async () => {
+  // The same in every language: what one types, the codes, the answers of launcha, the addresses and the files.
+  const common = {
+    support: ['500 usd in uah', '0.05 btc in usd', '500 usd in eth', '1 eth in btc', '100 usdt to uah', '10 usd in btc', '0.0001', '20000 UAH', '1 USD = 40 UAH',
+      '1 ton in kg', '1 ton in usd', 'https://frankfurter.dev', 'CoinLore', 'retrieved', 'snapshot', 'cached', 'Loading exchange rates…', 'Exchange rates unavailable', 'launcha.converter',
+      'BTC, ETH, USDT, USDC, BNB, SOL, XRP, TON, DOGE, ADA, TRX'],
+    privacy: ['500 usd in uah', '0.05 btc in usd', '100 usdt to uah', 'https://api.frankfurter.dev/v2/rates?base=USD',
+      'https://api.coinlore.net/api/v2/price/?ids=90,80,518,33285,2710,48543,58,54683,2,257,2713,1', '~/Library/Application Support/Ting/', 'TING_CONFIG',
+      'currency-rates.json', 'coin-rates.json', 'cookies', 'cached', 'launcha.converter'],
+  };
   const facts = {
     en: {
-      support: [/currency conversion in launcha$/i, ['500 usd in uah', 'The first line is the target amount and its code', 'the rate of one unit, the source and the date of the rate',
-        'Return copies only the number', 'daily reference rates from https://frankfurter.dev', 'one fixed table of rates to USD and converts any pair on your Mac',
-        'the amount, the query and the selected pair are never sent', 'the next currency query after 12 hours updates them', 'its date is marked cached', 'Exchange rates unavailable', 'launcha.converter']],
-      privacy: [/^Network use$/, ['Lingva with DeepL or Google, App Gallery and the currency rates described below', 'reference rates from Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
-        'calculates the amount on your Mac', 'The amount, the query and the selected pair are never sent', 'learn your IP address', 'currency-rates.json', 'only with a currency query: after 12 hours',
-        'uses the saved rates and shows their date', 'the rates are unavailable', 'launcha.converter']],
+      support: [/^Coming next: currency and cryptocurrency conversion in launcha$/, ['Not released yet: this comes in the next version of Ting, after 0.17.0', 'The first line is the target amount and its code',
+        'at most two decimal places', 'up to eight significant digits', 'Return copies only the number', 'A unit wins over a coin', 'the rate of one unit and the lines of each source with its time',
+        'the date of the rate and, after the word retrieved, the date and time of the download', 'the time zone of your Mac', 'daily reference rates', 'market prices in US dollars', 'not exactly one dollar', 'not equally fresh',
+        'converts any pair on your Mac', 'the amount, the query and the selected pair are never sent', 'saves the two tables separately', 'the currency rates after 12 hours and the coin prices after 5 minutes', 'Nothing is updated in the background']],
+      privacy: [/^Network use$/, ['Lingva with DeepL or Google, App Gallery and the currency rates and coin prices described below', 'in versions after 0.17.0', 'ask only Frankfurter', 'ask only CoinLore', 'ask both', 'Only a complete query',
+        'no requests in the background', 'calculates the amount on your Mac', 'The amount, the query and the selected pair are never sent', 'follows no redirects', 'learn your IP address and the time of the request',
+        'Frankfurter after 12 hours, or at least 30 seconds after a failed download', 'CoinLore at most once in 5 minutes, also after an error or a restart', 'the rates are unavailable']],
     },
     ru: {
-      support: [/конвертация валют в launcha$/i, ['500 usd in uah', 'В первой строке — сумма в нужной валюте и её код', 'курс за единицу, источник и дата курса',
-        'Return копирует только число', 'ежедневные справочные, с https://frankfurter.dev', 'одну фиксированную таблицу курсов к USD и пересчитывает любую пару на вашем Mac',
-        'сумма, запрос и выбранная пара никогда не отправляются', 'по прошествии 12 часов обновляет их', 'рядом с датой стоит пометка cached', 'Exchange rates unavailable', 'launcha.converter']],
-      privacy: [/^Когда используется сеть$/, ['Lingva с DeepL или Google, App Gallery и курсов валют, о которых сказано ниже', 'справочные курсы Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
-        'сумму Ting считает на вашем Mac', 'Сумма, запрос и выбранная пара никогда не отправляются', 'узнают ваш IP-адрес', 'currency-rates.json', 'только вместе с запросом с валютами: через 12 часов',
-        'берёт сохранённые курсы и показывает их дату', 'курсы недоступны', 'launcha.converter']],
+      support: [/^Скоро: конвертация валют и криптовалют в launcha$/, ['Ещё не выпущено: это появится в следующей версии Ting, после 0.17.0', 'В первой строке — сумма в нужной валюте и её код',
+        'не более чем до двух знаков после запятой', 'до восьми значащих цифр', 'Return копирует только число', 'побеждает единица', 'курс за единицу и строки каждого источника с его временем',
+        'дату курса и, после слова retrieved, дату и время загрузки', 'в часовом поясе вашего Mac', 'ежедневные справочные курсы', 'рыночные цены в долларах США', 'не ровно один доллар', 'Свежесть у источников разная',
+        'пересчитывает любую пару на вашем Mac', 'сумма, запрос и выбранная пара никогда не отправляются', 'Две таблицы Ting хранит отдельно', 'курсы валют по прошествии 12 часов, а цены криптовалют — по прошествии 5 минут', 'В фоне ничего не обновляется']],
+      privacy: [/^Когда используется сеть$/, ['Lingva с DeepL или Google, App Gallery и курсов валют и криптовалют, о которых сказано ниже', 'в версиях после 0.17.0', 'лишь к Frankfurter', 'лишь к CoinLore', 'к обоим', 'только полностью набранный запрос',
+        'в фоне обращений нет', 'а сумму считает на вашем Mac', 'Сумма, запрос и выбранная пара никогда не отправляются', 'перенаправлениям Ting не следует', 'узнают ваш IP-адрес и время обращения',
+        'к Frankfurter — через 12 часов или не раньше чем через 30 секунд после неудачной загрузки', 'к CoinLore — не чаще одного раза в 5 минут, в том числе после ошибки или перезапуска', 'курсы недоступны']],
     },
     uk: {
-      support: [/конвертація валют у launcha$/i, ['500 usd in uah', 'У першому рядку — сума в потрібній валюті та її код', 'курс за одиницю, джерело й дата курсу',
-        'Return копіює лише число', 'щоденні довідкові, з https://frankfurter.dev', 'одну фіксовану таблицю курсів до USD і перераховує будь-яку пару на вашому Mac',
-        'сума, запит і вибрана пара ніколи не надсилаються', 'після 12 годин оновлює їх', 'поруч із датою стоїть позначка cached', 'Exchange rates unavailable', 'launcha.converter']],
-      privacy: [/^Коли використовується мережа$/, ['Lingva з DeepL або Google, App Gallery і курсів валют, про які сказано нижче', 'довідкові курси Frankfurter', 'https://api.frankfurter.dev/v2/rates?base=USD',
-        'суму Ting обчислює на вашому Mac', 'Сума, запит і вибрана пара ніколи не надсилаються', 'дізнаються вашу IP-адресу', 'currency-rates.json', 'лише разом із запитом із валютами: через 12 годин',
-        'бере збережені курси й показує їхню дату', 'курси недоступні', 'launcha.converter']],
+      support: [/^Незабаром: конвертація валют і криптовалют у launcha$/, ['Ще не випущено: це з’явиться в наступній версії Ting, після 0.17.0', 'У першому рядку — сума в потрібній валюті та її код',
+        'щонайбільше до двох знаків після коми', 'до восьми значущих цифр', 'Return копіює лише число', 'перемагає одиниця', 'курс за одиницю та рядки кожного джерела з його часом',
+        'дату курсу та, після слова retrieved, дату й час завантаження', 'в часовому поясі вашого Mac', 'щоденні довідкові курси', 'ринкові ціни в доларах США', 'не рівно один долар', 'Свіжість у джерел різна',
+        'перераховує будь-яку пару на вашому Mac', 'сума, запит і вибрана пара ніколи не надсилаються', 'Дві таблиці Ting зберігає окремо', 'курси валют після 12 годин, а ціни криптовалют — після 5 хвилин', 'У фоні нічого не оновлюється']],
+      privacy: [/^Коли використовується мережа$/, ['Lingva з DeepL або Google, App Gallery і курсів валют та криптовалют, про які сказано нижче', 'у версіях після 0.17.0', 'тільки до Frankfurter', 'тільки до CoinLore', 'до обох', 'лише повністю набраний запит',
+        'у фоні звернень немає', 'а суму обчислює на вашому Mac', 'Сума, запит і вибрана пара ніколи не надсилаються', 'за перенаправленнями Ting не йде', 'дізнаються вашу IP-адресу та час звернення',
+        'до Frankfurter — через 12 годин або не раніше ніж через 30 секунд після невдалого завантаження', 'до CoinLore — не частіше одного разу на 5 хвилин, зокрема після помилки або перезапуску', 'курси недоступні']],
     },
   };
   for (const locale of locales) for (const [route, [heading, texts]] of Object.entries(facts[locale])) {
-    const found = textBlocks(await html(pathFor(locale, `apps/ting/${route}`))).filter(block => !isHistory(block) && heading.test(block.heading));
+    const page = await html(pathFor(locale, `apps/ting/${route}`));
+    const found = textBlocks(page).filter(block => !isHistory(block) && heading.test(block.heading));
     assert.equal(found.length, 1, `${locale} ${route}: ${found.length} sections ${heading}`);
-    for (const text of texts) assert.ok(found[0].text.includes(text), `${locale} ${route}: ${text}`);
+    for (const text of [...common[route], ...texts]) assert.ok(found[0].text.includes(text), `${locale} ${route}: ${text}`);
+    // CoinLore asks for a visible credit with a link; it is an anchor of the same section, not text or markup shown as text.
+    const section = page.match(/<section\b[^>]*>.*?<\/section>/gs).find(part => part.includes(`>${found[0].heading}</h2>`));
+    const credit = [...section.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)].filter(([, , text]) => text.includes('CoinLore'));
+    assert.deepEqual(credit.map(([, attributes]) => attributes.match(/\bhref="([^"]*)"/)?.[1]), ['https://www.coinlore.com/'], `${locale} ${route}: the link to CoinLore`);
   }
 });

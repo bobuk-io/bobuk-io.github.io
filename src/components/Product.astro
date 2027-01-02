@@ -30,7 +30,7 @@ const shownFeatures = 4;
   <section class="faq wrap"><h2>{t.faq}</h2><div>{copy.faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
 </> : section === 'guide' && guide ? <Guide guide={guide} app={app} locale={locale} /> : <article class="prose wrap">
   <p class="eyebrow">{app.name} / {section === 'privacy' ? t.privacyEyebrow : t.supportEyebrow}</p><h1>{section === 'privacy' ? copy.privacyTitle : t.supportTitle}</h1><p class="lead">{section === 'privacy' ? copy.privacyIntro : copy.supportIntro}</p>
-  {sections.map(s => <section><h2>{s.title}</h2>{s.paragraphs.map(text => <p>{text}</p>)}{s.items && <ol>{s.items.map(text => <li>{text}</li>)}</ol>}</section>)}
+  {sections.map(s => <section><h2>{s.title}</h2>{s.paragraphs.map(text => <p>{text}</p>)}{s.items && <ol>{s.items.map(text => <li>{text}</li>)}</ol>}{s.link && <p><a href={s.link.href}>{s.link.text} ↗</a></p>}</section>)}
   {section === 'support' ? <>{guide && <p class="document-link"><a href={guidePath}>{guide.title} →</a></p>}<p class="small">{t.issueWarning}</p><a class="button" href={`${app.repo}/issues/new`}>{t.openIssue} ↗</a><p class="document-link"><a href={`${app.repo}#readme`}>{t.fullDocs} ↗</a></p></> : <><p class="document-link"><a href={localPath(locale, `${route}/support`)}>{t.support} →</a></p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{t.hostingPrivacy} ↗</a></p><p class="small privacy-note">{t.privacyNote} <a href={`${app.repo}#readme`}>{t.fullDocs} ↗</a></p></>}
 </article>}
 <script>
