@@ -18,13 +18,13 @@
     "BobukKit": "2027-01-01T20:31:43Z",
     "HAScS": "2027-01-01T19:54:07Z",
     "ahti": "2027-01-01T20:03:57Z",
-    "bobuk-io.github.io": "2027-01-02T00:22:53Z",
+    "bobuk-io.github.io": "2027-01-02T14:24:19Z",
     "groundwork": "2026-12-29T09:38:03Z",
-    "homebrew-tap": "2027-01-02T10:08:56Z",
+    "homebrew-tap": "2027-01-02T16:40:02Z",
     "lowkey": "2026-12-29T09:20:20Z",
     "splash-finish": "2026-12-29T09:36:29Z",
     "taos": "2027-01-01T19:57:56Z",
-    "ting": "2027-01-02T10:08:53Z"
+    "ting": "2027-01-02T16:39:59Z"
   },
   "releases": {
     "HAScS": {
@@ -58,9 +58,9 @@
       "url": "https://github.com/bobuk-io/taos/releases/tag/v1.0.1"
     },
     "ting": {
-      "tag": "v0.17.0",
-      "publishedAt": "2027-01-02T10:08:53Z",
-      "url": "https://github.com/bobuk-io/ting/releases/tag/v0.17.0"
+      "tag": "v0.18.0",
+      "publishedAt": "2027-01-02T16:39:59Z",
+      "url": "https://github.com/bobuk-io/ting/releases/tag/v0.18.0"
     }
   },
   "installation": {
@@ -136,16 +136,16 @@
     },
     "ting": {
       "archive": {
-        "version": "0.17.0",
-        "name": "Ting-0.17.0-universal.zip",
-        "url": "https://github.com/bobuk-io/ting/releases/download/v0.17.0/Ting-0.17.0-universal.zip",
-        "sha256": "4b6251631d6b675a60a89b58b0639bec1c1eeb27dc351173167f6d579829cd15"
+        "version": "0.18.0",
+        "name": "Ting-0.18.0-universal.zip",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.18.0/Ting-0.18.0-universal.zip",
+        "sha256": "7d51b44265d8476b43796bc4427b65898a4df255b7249ee7e9ba05e35cfbf391"
       },
       "cask": {
         "token": "ting",
-        "version": "0.17.0",
-        "url": "https://github.com/bobuk-io/ting/releases/download/v0.17.0/Ting-0.17.0-universal.zip",
-        "sha256": "4b6251631d6b675a60a89b58b0639bec1c1eeb27dc351173167f6d579829cd15"
+        "version": "0.18.0",
+        "url": "https://github.com/bobuk-io/ting/releases/download/v0.18.0/Ting-0.18.0-universal.zip",
+        "sha256": "7d51b44265d8476b43796bc4427b65898a4df255b7249ee7e9ba05e35cfbf391"
       }
     }
   }
